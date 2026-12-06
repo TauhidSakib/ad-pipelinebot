@@ -50,3 +50,32 @@ Note: the Methods sentence reads "11 CADRO categories include …" but goes on t
 - **Not evaluable.** Per-agent *repurposed* status is not given in the tables (the report derives it from DrugBank and reports only
   totals), so it is not part of the gold set.
 - **Trial vs. agent labels.** The report labels agents. We evaluate per trial, using the label of the agent that the trial tests.
+
+---
+
+# Gold set: 2024 report (held-out year)
+
+**Source.** Cummings J, Zhou Y, Lee G, Zhong K, Fonseca J, Cheng F. *Alzheimer's disease drug development pipeline: 2024.*
+Alzheimer's Dement (N Y). 2024;10(2):e12465. PMC11040692 · PMID 38659717. Open access. In this edition, Tables 1–3 (Phase 3/2/1)
+are inline in the article. They are parsed from the Europe PMC JATS XML (`make gold-source` saves it to `data/gold/source2024/jats.xml`).
+
+`python src/build_gold.py --year 2024` → `gold_2024.csv`.
+
+**Sanity check:** 164 trials and 127 agents; trials by phase 48 / 90 / 26 and agents by phase 32 / 81 / 25 (Phase 3 / 2 / 1). All match the
+2024 abstract exactly.
+
+**Manual decisions (2024):**
+
+| # | Decision | Why |
+|---|---|---|
+| 7 | Purpose `Disease-modifying biologic` / `Disease-modifying small molecule` → `DTT` + molecule type | the 2025 report renamed DMT to DTT ("named according to their intention"); same category |
+| 8 | Purpose `Neuropsychiatric symptom` → `Neuropsychiatric symptom treatment` | shorter wording of the same category |
+| 9 | CADRO capitalisation unified, matched case-insensitively against `schema.json` (e.g. `ApoE, lipids and lipoprotein receptors`, `Oxidative stress`) | spelling only |
+| 10 | Unicode hyphens (U+2010) → `-` | encoding only |
+
+**Held-out split.** 120 trials appear in both reports. The **44 trials that appear only in the 2024 report** are the held-out set.
+Prompt v2 was frozen before the 2024 tables were parsed, and v3 was frozen before any 2024 evaluation.
+
+**Expert cross-year consistency.** On the 120 trials in both reports, the 2024 and 2025 labels agree for phase 99%, purpose 96%,
+molecule type 94% and CADRO 93% (`results/summary.json`). For example, sirolimus is *Proteostasis/Proteinopathies* in 2024 and
+*Vasculature* in 2025. This gives a rough ceiling for automatic agreement, and shows that some category boundaries are genuinely ambiguous.

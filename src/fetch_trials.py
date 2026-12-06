@@ -52,7 +52,30 @@ def fetch_ids(ids: list[str]) -> list[dict]:
     return [_get(f"{API}/{nct}", {"format": "json"}) for nct in ids]
 
 
+def add_missing() -> None:
+    """Append records for gold IDs (any gold_*.csv) missing from the current snapshot. Existing records are untouched."""
+    snap = (ROOT / "data/raw/SNAPSHOT").read_text().strip()
+    path = ROOT / "data/raw" / snap / "studies_gold.jsonl"
+    have = {json.loads(l)["protocolSection"]["identificationModule"]["nctId"] for l in open(path)}
+    want = set()
+    for g in sorted((ROOT / "data/gold").glob("gold_20??.csv")):
+        want |= set(pd.read_csv(g).nct_id)
+    missing = sorted(want - have)
+    with open(path, "a") as f:
+        for s in fetch_ids(missing):
+            f.write(json.dumps(s) + "\n")
+    meta_p = ROOT / "data/raw" / snap / "snapshot_meta.json"
+    meta = json.load(open(meta_p))
+    meta.setdefault("appended", []).append({"date": dt.date.today().isoformat(), "n_records": len(missing),
+                                            "reason": "gold IDs from additional report years"})
+    json.dump(meta, open(meta_p, "w"), indent=1)
+    print(f"appended {len(missing)} records to {path}")
+
+
 def main() -> None:
+    import sys
+    if "--add-missing" in sys.argv:
+        return add_missing()
     cfg = yaml.safe_load(open(ROOT / "config.yaml"))
     date = dt.date.today().isoformat()
     out = ROOT / "data/raw" / date

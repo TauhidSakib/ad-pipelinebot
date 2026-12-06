@@ -37,3 +37,26 @@ def test_record_text_contains_core_fields():
     t = record_text(study)
     assert "NCT00000001" in t and "PHASE2, PHASE3" in t and "DRUG: Foo" in t
     assert verify_quote("Phase: PHASE2, PHASE3", t)
+
+
+def _study():
+    return {"protocolSection": {
+        "identificationModule": {"nctId": "NCT00000002", "officialTitle": "Trial of Drug Z"},
+        "designModule": {"phases": ["PHASE2"]},
+        "armsInterventionsModule": {"interventions": [{"type": "DRUG", "name": "Drug Z", "description": "an anti-tau antibody"}]},
+        "descriptionModule": {"briefSummary": "Drug Z is tested."},
+        "eligibilityModule": {"eligibilityCriteria": "Amyloid positivity by PET"},
+        "outcomesModule": {"primaryOutcomes": [{"measure": "Change in CDR-SB"}]}}}
+
+
+def test_sections_split_agent_from_eligibility():
+    from verify import record_sections, record_text, record_text_v3, verify_quote_in_section_a
+    a, b = record_sections(_study())
+    assert "anti-tau antibody" in a and "Amyloid positivity" not in a
+    assert "Amyloid positivity" in b and "CDR-SB" in b
+    assert verify_quote_in_section_a("an anti-tau antibody", _study())
+    assert not verify_quote_in_section_a("Amyloid positivity by PET", _study())  # eligibility is rejected
+    v3 = record_text_v3(_study())
+    assert "SECTION A" in v3 and "SECTION B" in v3
+    # v3 has the same record lines as v2, only regrouped under section headers
+    assert set(record_text(_study()).split("\n")) <= set(v3.split("\n"))

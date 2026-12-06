@@ -66,3 +66,28 @@ def record_text(study: dict, max_desc: int = 3000, max_elig: int = 1200) -> str:
     if elig.get("eligibilityCriteria"):
         lines.append(f"Eligibility: {_trunc(normalise_ws(elig['eligibilityCriteria']), max_elig)}")
     return "\n".join(lines)
+
+
+SECTION_A = "### SECTION A - TRIAL AND INVESTIGATIONAL AGENT"
+SECTION_B = ("### SECTION B - ELIGIBILITY AND OUTCOMES (who is enrolled and what is measured; "
+             "this is NOT evidence about the drug's target or type)")
+
+
+def record_sections(study: dict) -> tuple[str, str]:
+    """Split the v2 record text into (A: title/phase/conditions/interventions/summary/description,
+    B: primary outcomes + eligibility). Used by prompt v3 and section-aware verification."""
+    lines = record_text(study).split("\n")
+    a = [l for l in lines if not l.startswith(("Primary outcome:", "Eligibility:"))]
+    b = [l for l in lines if l.startswith(("Primary outcome:", "Eligibility:"))]
+    return "\n".join(a), "\n".join(b)
+
+
+def record_text_v3(study: dict) -> str:
+    """Model-facing record for prompt v3: same content as record_text, in two labelled sections."""
+    a, b = record_sections(study)
+    return f"{SECTION_A}\n{a}\n{SECTION_B}\n{b}"
+
+
+def verify_quote_in_section_a(quote: str | None, study: dict) -> bool:
+    """Section-aware check: the quote must be an exact substring of Section A (agent/trial description)."""
+    return verify_quote(quote, record_sections(study)[0])

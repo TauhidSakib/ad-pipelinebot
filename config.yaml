@@ -17,5 +17,5 @@ paths:
   schema: data/gold/schema.json
   raw: data/raw
   cache: data/outputs/llm_cache
-  labels: data/outputs/labels.jsonl
+  labels: data/outputs/labels_llama3.1-8b_v2.jsonl
   results: results

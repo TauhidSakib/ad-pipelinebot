@@ -4,5 +4,12 @@
  "condition_query": "Alzheimer Disease",
  "n_condition_studies": 4366,
  "n_gold_fetched": 182,
- "n_gold_in_condition_query": 180
+ "n_gold_in_condition_query": 180,
+ "appended": [
+  {
+   "date": "2026-12-06",
+   "n_records": 44,
+   "reason": "gold IDs from additional report years"
+  }
+ ]
 }

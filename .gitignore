@@ -4,3 +4,4 @@ __pycache__/
 data/gold/source/
 .DS_Store
 data/raw/*/studies_cond.jsonl
+data/gold/source2024/

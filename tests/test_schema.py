@@ -17,11 +17,12 @@ def test_loads_all_fields():
 def test_gold_labels_are_in_schema():
     import pandas as pd
     s = load_schema()
-    gold = pd.read_csv(Path(__file__).resolve().parents[1] / "data/gold/gold_2025.csv", keep_default_na=False)
-    for f in FIELDS:
-        for v in gold[f]:
-            for part in (v[6:].split(" | ") if v.startswith("MULTI:") else [v]):
-                assert part in ("", "NA") or part in s[f].labels, (f, part)
+    for year in (2024, 2025):
+        gold = pd.read_csv(Path(__file__).resolve().parents[1] / f"data/gold/gold_{year}.csv", keep_default_na=False)
+        for f in FIELDS:
+            for v in gold[f]:
+                for part in (v[6:].split(" | ") if v.startswith("MULTI:") else [v]):
+                    assert part in ("", "NA") or part in s[f].labels, (year, f, part)
 
 
 def test_normalise_label():

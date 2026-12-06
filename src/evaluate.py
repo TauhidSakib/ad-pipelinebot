@@ -10,11 +10,13 @@ report rows give several labels (MULTI:...; one trial, DIAN-TU), any listed labe
 """
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import sys
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import yaml
 from sklearn.metrics import f1_score
@@ -111,17 +113,52 @@ def field_metrics(df: pd.DataFrame, field: str, labels: list[str]) -> dict:
     return out
 
 
+def bootstrap_ci(df: pd.DataFrame, fields: list[str], n_boot: int = 2000, seed: int = 0) -> dict:
+    """95% percentile bootstrap CI (resampling trials) for coverage and agreement-on-accepted, pooled over `fields`."""
+    rng = np.random.default_rng(seed)
+    per = []  # per trial: (n evaluable cells, n accepted, n accepted & correct)
+    for _, r in df.iterrows():
+        cells = [(r[f"gold_{f}"], r[f"pred_{f}"]) for f in fields if evaluable(r[f"gold_{f}"])]
+        acc = [(g, p) for g, p in cells if p != ABSTAIN]
+        per.append((len(cells), len(acc), sum(gold_ok(g, p) for g, p in acc)))
+    a = np.array(per, dtype=float)
+    covs, accs = [], []
+    for _ in range(n_boot):
+        b = a[rng.integers(0, len(a), len(a))]
+        covs.append(b[:, 1].sum() / max(1, b[:, 0].sum()))
+        accs.append(b[:, 2].sum() / max(1, b[:, 1].sum()))
+    q = lambda x: [float(np.percentile(x, 2.5)), float(np.percentile(x, 97.5))]  # noqa: E731
+    return {"coverage_95ci": q(covs), "accuracy_on_accepted_95ci": q(accs), "n_boot": n_boot}
+
+
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--labels", default=None, help="labels jsonl (default: config paths.labels)")
+    ap.add_argument("--year", type=int, default=2025, help="gold report year")
+    ap.add_argument("--subset", default="all", choices=["all", "heldout", "overlap"],
+                    help="heldout = trials of this year NOT in the other year's report (2024 only)")
+    ap.add_argument("--out", default=None, help="results dir (default: config paths.results)")
+    args = ap.parse_args()
     cfg = yaml.safe_load(open(ROOT / "config.yaml"))
     schema = load_schema(ROOT / cfg["paths"]["schema"])
-    gold = pd.read_csv(ROOT / cfg["paths"]["gold"], keep_default_na=False).set_index("nct_id")
-    preds = [json.loads(l) for l in open(ROOT / cfg["paths"]["labels"])]
+    gold = pd.read_csv(ROOT / f"data/gold/gold_{args.year}.csv", keep_default_na=False).set_index("nct_id")
+    keep = set(gold.index)
+    if args.subset != "all":
+        other = set(pd.read_csv(ROOT / f"data/gold/gold_{2025 if args.year == 2024 else 2024}.csv").nct_id)
+        keep = keep - other if args.subset == "heldout" else keep & other
+    labels_path = Path(args.labels) if args.labels else ROOT / cfg["paths"]["labels"]
+    preds = [p for p in (json.loads(l) for l in open(labels_path)) if p["nct_id"] in keep]
+    missing = keep - {p["nct_id"] for p in preds}
+    if missing:
+        raise SystemExit(f"{len(missing)} gold trials have no labels in {labels_path}")
     studies = load_snapshot()
+    index_date = f"{args.year}-01-01"
     rows = []
     for p in preds:
         g = gold.loc[p["nct_id"]]
         text = record_text(studies[p["nct_id"]])
-        row = {"nct_id": p["nct_id"], "agent": g.agent,
+        upd = studies[p["nct_id"]]["protocolSection"]["statusModule"].get("lastUpdatePostDateStruct", {}).get("date", "")
+        row = {"nct_id": p["nct_id"], "agent": g.agent, "updated_after_index": upd > index_date,
                "rule_cadro": rule_label(text, CADRO_RULES, "Neurotransmitter Receptors"),
                "rule_therapeutic_purpose": rule_label(text, PURPOSE_RULES, "Cognitive enhancement")}
         for f in FIELDS:
@@ -130,11 +167,14 @@ def main() -> None:
                         f"top_{f}": pf["top_label"], f"votes_{f}": pf["votes"], f"evidence_{f}": pf["evidence_quote"]})
         rows.append(row)
     df = pd.DataFrame(rows)
-    res = ROOT / cfg["paths"]["results"]
-    res.mkdir(exist_ok=True)
+    res = Path(args.out) if args.out else ROOT / cfg["paths"]["results"]
+    res.mkdir(parents=True, exist_ok=True)
     df.to_csv(res / "per_trial.csv", index=False)
 
-    metrics = {"model": cfg["model"], "n_trials_labelled": len(df), "schema_version": cfg["schema_version"],
+    metrics = {"model": preds[0].get("model", cfg["model"]), "prompt_version": preds[0].get("prompt_version"),
+               "labels_file": str(labels_path.relative_to(ROOT)) if labels_path.is_relative_to(ROOT) else str(labels_path),
+               "gold_year": args.year, "subset": args.subset,
+               "n_trials_labelled": len(df), "schema_version": cfg["schema_version"],
                "snapshot": (ROOT / "data/raw/SNAPSHOT").read_text().strip(), "fields": {}}
     for f in FIELDS:
         metrics["fields"][f] = field_metrics(df, f, list(schema[f].labels))
@@ -158,6 +198,18 @@ def main() -> None:
         "accuracy_on_accepted": sum(gold_ok(g, p) for g, p in hard_acc) / max(1, len(hard_acc)),
         "flagged_for_review": 1 - len(hard_acc) / len(hard),
     }
+    hard_fields = [f for f in FIELDS if f != "phase"]
+    metrics["pooled_excluding_phase"]["bootstrap"] = bootstrap_ci(df, hard_fields)
+    metrics["fields"]["cadro"]["bootstrap"] = bootstrap_ci(df, ["cadro"])
+    # Registry drift: same metric for trials whose record changed after the report's index date vs not.
+    by_upd = {}
+    for flag, sub in df.groupby("updated_after_index"):
+        cells = [(r[f"gold_{f}"], r[f"pred_{f}"]) for _, r in sub.iterrows() for f in hard_fields if evaluable(r[f"gold_{f}"])]
+        acc = [(g, p) for g, p in cells if p != ABSTAIN]
+        by_upd["updated_after_index" if flag else "not_updated_since_index"] = {
+            "n_trials": len(sub), "coverage": len(acc) / max(1, len(cells)),
+            "accuracy_on_accepted": sum(gold_ok(g, p) for g, p in acc) / max(1, len(acc))}
+    metrics["registry_drift_stratified_excluding_phase"] = by_upd
     # Trials fully automatic: every evaluable field accepted.
     def fully(r: pd.Series) -> bool:
         return all(r[f"pred_{f}"] != ABSTAIN for f in FIELDS if evaluable(r[f"gold_{f}"]))

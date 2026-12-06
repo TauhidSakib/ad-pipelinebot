@@ -18,6 +18,9 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 from pathlib import Path
 
+import argparse
+import html as htmllib
+
 import pandas as pd
 
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
@@ -29,6 +32,33 @@ TABLES = {  # file -> (phase, table label in the paper)
     "TRC2-11-e70098-s004.docx": ("Phase 1", "Table S3"),
 }
 NCT_RE = re.compile(r"NCT\d{8}")
+# 2024 report: Tables 1-3 are inline in the article (JATS XML from Europe PMC, PMC11040692).
+JATS_2024 = ROOT / "data/gold/source2024/jats.xml"
+TABLES_2024 = {"trc212465-tbl-0001": ("Phase 3", "Table 1"), "trc212465-tbl-0002": ("Phase 2", "Table 2"),
+               "trc212465-tbl-0003": ("Phase 1", "Table 3")}
+
+
+def _clean(s: str) -> str:
+    """Unescape HTML, unify Unicode hyphens (U+2010/2011/2013) to '-', collapse whitespace."""
+    s = htmllib.unescape(s)
+    for h in ("\u2010", "\u2011", "\u2013"):
+        s = s.replace(h, "-")
+    return " ".join(s.split())
+
+
+def read_jats_tables(path: Path) -> dict[str, list[list[list[str]]]]:
+    """Parse the 2024 inline tables into table id -> rows -> cells -> text parts."""
+    t = path.read_text()
+    out = {}
+    for tid in TABLES_2024:
+        seg = t[t.find(f'id="{tid}"'):]
+        seg = seg[: seg.find("</table-wrap>")]
+        rows = []
+        for tr in re.findall(r"<tr.*?</tr>", seg, re.S):
+            cells = re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, re.S)
+            rows.append([[x for x in (_clean(p) for p in re.split(r"<[^>]+>", c)) if x] for c in cells])
+        out[tid] = rows
+    return out
 
 
 def _cell_paragraphs(tc: ET.Element) -> list[str]:
@@ -63,6 +93,9 @@ def split_purpose(purpose: str) -> tuple[str, str, str]:
     if low.startswith("undisclosed"):
         # MANUAL: 'Undisclosed' / 'Undisclosed biologic' -> purpose not evaluable (NA)
         return "NA", ("biologic" if "biologic" in low else ""), ""
+    if low.startswith("disease-modifying") or low.startswith("disease modifying"):
+        # MANUAL (2024): the 2024 report says 'Disease-modifying ...'; the 2025 report renamed DMT to DTT.
+        low = "dtt" + low[len("disease-modifying"):]
     if low.startswith("dtt"):
         mol = "biologic" if "biologic" in low else "small molecule" if "small" in low else "UNSPECIFIED"
         return "DTT", mol, ""
@@ -86,25 +119,45 @@ CADRO_CANON = {
 
 
 def canon_cadro(c: str) -> str:
-    """Map a table CADRO string to its canonical form (see CADRO_CANON)."""
-    return CADRO_CANON.get(c.strip().lower(), c.strip())
+    """Map a table CADRO string to its canonical form: CADRO_CANON, else a case-insensitive schema match."""
+    key = _clean(c).lower()
+    if key in CADRO_CANON:
+        return CADRO_CANON[key]
+    labels = json.loads((ROOT / "data/gold/schema.json").read_text())["fields"]["cadro"]["labels"]
+    for lab in labels:
+        if lab.lower() == key:
+            return lab
+    return _clean(c)
 
 
-def build() -> tuple[pd.DataFrame, list]:
-    """Build gold_2025.csv (one row per agent x trial) and return it."""
+def _tables(year: int):
+    """Yield (phase, table label, rows) for a report year."""
+    if year == 2025:
+        for fname, (phase, label) in TABLES.items():
+            yield phase, label, read_docx_table(SUPP / fname)
+    elif year == 2024:
+        parsed = read_jats_tables(JATS_2024)
+        for tid, (phase, label) in TABLES_2024.items():
+            yield phase, label, parsed[tid]
+    else:
+        raise ValueError(year)
+
+
+def build(year: int = 2025) -> tuple[pd.DataFrame, list]:
+    """Build the agent x trial gold table for one report year."""
     records, log = [], []
-    for fname, (phase, label) in TABLES.items():
-        rows = read_docx_table(SUPP / fname)
-        header = [" ".join(c) for c in rows[0]]
-        assert header[:5] == ["Agent", "Therapeutic Purpose", "CADRO", "Mechanism of Action", "Clinical Trial"], header
+    for phase, label, rows in _tables(year):
+        header = [" ".join(c).lower() for c in rows[0]]
+        assert header[0] == "agent" and header[1] == "therapeutic purpose" and header[2].startswith("cadro") \
+            and header[4] == "clinical trial", header
         for i, r in enumerate(rows[1:], start=2):
             if len(r) < 5 or not r[0]:
                 log.append({"table": label, "row": i, "issue": "empty or short row skipped", "cells": r})
                 continue
-            agent = " ".join(r[0])
-            purpose = " ".join(r[1])
-            cadro = " ".join(r[2])
-            moa = " ".join(r[3])
+            agent = _clean(" ".join(r[0]))
+            purpose = _clean(" ".join(r[1]))
+            cadro = _clean(" ".join(r[2]))
+            moa = _clean(" ".join(r[3]))
             ncts = NCT_RE.findall(" ".join(r[4]))
             if not ncts:
                 log.append({"table": label, "row": i, "agent": agent, "issue": "no NCT ID in row"})
@@ -121,9 +174,12 @@ def build() -> tuple[pd.DataFrame, list]:
 
 
 def main() -> None:
-    df, log = build()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--year", type=int, default=2025, choices=[2024, 2025])
+    year = ap.parse_args().year
+    df, log = build(year)
     out = ROOT / "data/gold"
-    df.to_csv(out / "gold_2025_agent_trial.csv", index=False)
+    df.to_csv(out / f"gold_{year}_agent_trial.csv", index=False)
 
     # Trial-level gold: one row per NCT ID. A trial testing >1 agent (combination)
     # gets its labels only if all its agent rows agree; otherwise the field is marked MULTI.
@@ -135,8 +191,8 @@ def main() -> None:
               "mechanism_of_action", "source_table"]
     trial = df.groupby("nct_id")[fields].agg(agg).reset_index()
     trial["n_agent_rows"] = df.groupby("nct_id").size().values
-    trial.to_csv(out / "gold_2025.csv", index=False)
-    json.dump(log, open(out / "build_log.json", "w"), indent=1)
+    trial.to_csv(out / f"gold_{year}.csv", index=False)
+    json.dump(log, open(out / (f"build_log_{year}.json" if year != 2025 else "build_log.json"), "w"), indent=1)
 
     print(f"agent-trial rows: {len(df)}; unique trials: {trial.nct_id.nunique()}; unique agents: {df.agent.nunique()}")
     print("by phase (trials):", trial.phase.value_counts().to_dict())

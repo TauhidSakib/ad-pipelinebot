@@ -1,5 +1,9 @@
 {
   "model": "llama3.1:8b",
+  "prompt_version": null,
+  "labels_file": "data/outputs/labels_llama3.1-8b_v2.jsonl",
+  "gold_year": 2025,
+  "subset": "all",
   "n_trials_labelled": 182,
   "schema_version": "2025.1",
   "snapshot": "2026-12-06",
@@ -136,7 +140,18 @@
           "coverage": 0.9832402234636871,
           "accuracy_on_accepted": 0.44886363636363635
         }
-      ]
+      ],
+      "bootstrap": {
+        "coverage_95ci": [
+          0.5277777777777778,
+          0.6722222222222223
+        ],
+        "accuracy_on_accepted_95ci": [
+          0.38981925903704817,
+          0.5775909961685823
+        ],
+        "n_boot": 2000
+      }
     }
   },
   "pooled": {
@@ -149,7 +164,30 @@
     "n_cells": 489,
     "coverage": 0.6789366053169734,
     "accuracy_on_accepted": 0.6566265060240963,
-    "flagged_for_review": 0.3210633946830266
+    "flagged_for_review": 0.3210633946830266,
+    "bootstrap": {
+      "coverage_95ci": [
+        0.6339454398439305,
+        0.723240946045824
+      ],
+      "accuracy_on_accepted_95ci": [
+        0.6039597007453554,
+        0.7080749829461818
+      ],
+      "n_boot": 2000
+    }
+  },
+  "registry_drift_stratified_excluding_phase": {
+    "not_updated_since_index": {
+      "n_trials": 21,
+      "coverage": 0.6666666666666666,
+      "accuracy_on_accepted": 0.5555555555555556
+    },
+    "updated_after_index": {
+      "n_trials": 161,
+      "coverage": 0.6804597701149425,
+      "accuracy_on_accepted": 0.668918918918919
+    }
   },
   "trial_level": {
     "fraction_trials_all_fields_accepted": 0.35714285714285715,

@@ -25,7 +25,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from schema import FIELDS, Field, load_schema, normalise_label  # noqa: E402
-from verify import record_text, verify_quote  # noqa: E402
+from verify import record_text, record_text_v3, verify_quote, verify_quote_in_section_a  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 ABSTAIN = "ABSTAIN"
@@ -34,6 +34,14 @@ SYSTEM = (
     "You are an expert curator of Alzheimer's disease clinical trials. You label one "
     "ClinicalTrials.gov record using fixed category definitions. Base every label only on the "
     "record text. For each field, copy an evidence_quote VERBATIM from the record (a short "
+    "contiguous span, 3-30 words, exact characters) that best supports the label. Output JSON only."
+)
+
+
+SYSTEM_V3 = (
+    "You are an expert curator of Alzheimer's disease clinical trials. You label one "
+    "ClinicalTrials.gov record using fixed category definitions, using the record and your knowledge of the "
+    "named investigational agent. For each field, copy an evidence_quote VERBATIM from the record (a short "
     "contiguous span, 3-30 words, exact characters) that best supports the label. Output JSON only."
 )
 
@@ -50,6 +58,21 @@ PURPOSE_GLOSS_V2 = (
 )
 
 
+# Prompt v3 (frozen before the 2024 held-out evaluation): the record is split into Section A (agent) and
+# Section B (eligibility/outcomes). Mechanism-type fields must quote Section A; this targets the main v2 error
+# (eligibility biomarkers quoted as the drug's target). The model may use its own knowledge of the named agent,
+# as human curators do, but the quote must still come from Section A.
+SECTION_FIELDS = ("therapeutic_purpose", "molecule_type", "cadro")
+V3_RULES = (
+    "EVIDENCE RULES: For therapeutic_purpose, molecule_type and cadro, the evidence_quote must be copied from "
+    "SECTION A and must describe the investigational agent (its name, mechanism, target or nature). Quotes from "
+    "SECTION B are rejected: eligibility biomarkers (e.g. amyloid positivity) and outcome scales describe the "
+    "participants and measurements, not the drug. The evidence_quote must be copied character-for-character from "
+    "the record; never paraphrase or add words. You may use your knowledge of the named agent's mechanism to choose "
+    "the label: put that knowledge in 'rationale' (max 25 words), not in the quote. For phase, quote the Phase line.\n"
+)
+
+
 def build_prompt(text: str, schema: dict[str, Field], prompt_version: int = 2) -> str:
     """Prompt = field definitions + allowed labels + the record. Contains no gold information."""
     parts = ["FIELDS TO LABEL (choose exactly one allowed label per field):\n"]
@@ -62,22 +85,33 @@ def build_prompt(text: str, schema: dict[str, Field], prompt_version: int = 2) -
     for name in FIELDS:
         f = schema[name]
         parts.append(f"## {name}\nAllowed labels: {json.dumps(list(f.labels))}\nDefinition: {f.definition}\n{hints[name]}\n")
+    if prompt_version >= 3:
+        parts.append(V3_RULES)
     parts.append("TRIAL RECORD:\n<<<\n" + text + "\n>>>\n")
-    parts.append('Return JSON: {"phase": {"evidence_quote": ..., "label": ..., "confidence": 0-1}, '
-                 '"therapeutic_purpose": {...}, "molecule_type": {...}, "cadro": {...}}')
+    if prompt_version >= 3:
+        parts.append('Return JSON: {"phase": {"evidence_quote": ..., "rationale": ..., "label": ..., "confidence": 0-1}, '
+                     '"therapeutic_purpose": {...}, "molecule_type": {...}, "cadro": {...}}')
+    else:
+        parts.append('Return JSON: {"phase": {"evidence_quote": ..., "label": ..., "confidence": 0-1}, '
+                     '"therapeutic_purpose": {...}, "molecule_type": {...}, "cadro": {...}}')
     return "\n".join(parts)
 
 
-def json_schema(schema: dict[str, Field]) -> dict:
-    """Ollama structured-output schema: label constrained to the allowed enum."""
+def json_schema(schema: dict[str, Field], prompt_version: int = 2) -> dict:
+    """Ollama structured-output schema: label constrained to the allowed enum.
+
+    v3 adds a short unverified 'rationale' (where the model may use its knowledge of the agent) so that
+    'evidence_quote' stays a verbatim copy; on 10 development trials v3 without it paraphrased knowledge as quotes.
+    """
     def field(f: Field) -> dict:
         # evidence_quote first: constrained decoding follows property order, so the model
         # commits to evidence before choosing the label.
-        return {"type": "object", "properties": {
-            "evidence_quote": {"type": "string"},
-            "label": {"type": "string", "enum": list(f.labels)},
-            "confidence": {"type": "number"}},
-            "required": ["evidence_quote", "label", "confidence"]}
+        props = {"evidence_quote": {"type": "string"}}
+        if prompt_version >= 3:
+            props["rationale"] = {"type": "string"}
+        props["label"] = {"type": "string", "enum": list(f.labels)}
+        props["confidence"] = {"type": "number"}
+        return {"type": "object", "properties": props, "required": list(props)}
     return {"type": "object", "properties": {n: field(schema[n]) for n in FIELDS}, "required": list(FIELDS)}
 
 
@@ -88,13 +122,13 @@ class LLM:
         self.model, self.url = cfg["model"], cfg["ollama_url"]
         self.cache = ROOT / cfg["paths"]["cache"]
         self.cache.mkdir(parents=True, exist_ok=True)
-        self.fmt = json_schema(schema)
+        self.fmt = json_schema(schema, cfg.get("prompt_version", 2))
         self.num_ctx = cfg["sampling"]["num_ctx"]
         self.calls = self.hits = self.timeouts = 0
 
-    def __call__(self, prompt: str, temperature: float, seed: int) -> str:
+    def __call__(self, prompt: str, temperature: float, seed: int, system: str = SYSTEM) -> str:
         opts = {"temperature": temperature, "seed": seed, "num_ctx": self.num_ctx}
-        key = hashlib.sha256(json.dumps([self.model, SYSTEM, prompt, opts, self.fmt], sort_keys=True).encode()).hexdigest()
+        key = hashlib.sha256(json.dumps([self.model, system, prompt, opts, self.fmt], sort_keys=True).encode()).hexdigest()
         path = self.cache / f"{key}.json"
         if path.exists():
             self.hits += 1
@@ -102,7 +136,7 @@ class LLM:
         try:
             r = requests.post(f"{self.url}/api/chat", timeout=300, json={
                 "model": self.model, "stream": False, "format": self.fmt, "options": opts,
-                "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]})
+                "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}]})
             r.raise_for_status()
         except requests.exceptions.Timeout:
             # Runaway generation: treat as an invalid sample (caller retries with another seed). Not cached.
@@ -127,20 +161,23 @@ def parse_sample(raw: str, schema: dict[str, Field]) -> dict | None:
             return None
         lab = normalise_label(schema[name], v.get("label", ""))
         out[name] = {"label": lab, "evidence_quote": v.get("evidence_quote"), "confidence": v.get("confidence")}
+        if "rationale" in v:
+            out[name]["rationale"] = v.get("rationale")
     return out
 
 
 def label_trial(study: dict, llm: LLM, schema: dict[str, Field], cfg: dict) -> dict:
     """Draw 4 samples for one trial and aggregate per field with abstention."""
     s = cfg["sampling"]
-    text = record_text(study)
-    prompt = build_prompt(text, schema, cfg.get("prompt_version", 1))
+    pv = cfg.get("prompt_version", 1)
+    text = record_text_v3(study) if pv >= 3 else record_text(study)
+    prompt = build_prompt(text, schema, pv)
     plan = [(s["temperature_greedy"], cfg["seed"])] + [(s["temperature_hot"], cfg["seed"] + 1 + i) for i in range(s["n_hot"])]
     samples = []
     for temp, seed in plan:
         parsed = None
         for retry in range(s["max_retries"] + 1):
-            parsed = parse_sample(llm(prompt, temp, seed + 1000 * retry), schema)
+            parsed = parse_sample(llm(prompt, temp, seed + 1000 * retry, SYSTEM_V3 if pv >= 3 else SYSTEM), schema)
             if parsed:
                 break
         samples.append(parsed)
@@ -153,7 +190,10 @@ def label_trial(study: dict, llm: LLM, schema: dict[str, Field], cfg: dict) -> d
                 per.append({"label": None, "evidence_quote": None, "verified": False})
                 continue
             d = dict(x[name])
-            d["verified"] = d["label"] is not None and verify_quote(d["evidence_quote"], text)
+            if pv >= 3 and name in SECTION_FIELDS:
+                d["verified"] = d["label"] is not None and verify_quote_in_section_a(d["evidence_quote"], study)
+            else:
+                d["verified"] = d["label"] is not None and verify_quote(d["evidence_quote"], text)
             per.append(d)
         votes = Counter(d["label"] for d in per if d["verified"])
         top, n = votes.most_common(1)[0] if votes else (None, 0)
@@ -164,6 +204,11 @@ def label_trial(study: dict, llm: LLM, schema: dict[str, Field], cfg: dict) -> d
                                "greedy_label": greedy, "greedy_verified": per[0]["verified"],
                                "samples": per}
     return res
+
+
+def run_name(model: str, prompt_version: int) -> str:
+    """File-safe run id, e.g. 'llama3.1-8b_v3'."""
+    return f"{model.replace(':', '-')}_v{prompt_version}"
 
 
 def load_snapshot() -> dict[str, dict]:
@@ -180,14 +225,23 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=None, help="label only the first N gold trials")
     ap.add_argument("--workers", type=int, default=4, help="concurrent trials (match OLLAMA_NUM_PARALLEL)")
+    ap.add_argument("--model", default=None, help="override config model")
+    ap.add_argument("--prompt-version", type=int, default=None, help="override config prompt_version")
+    ap.add_argument("--years", default="2025", help="comma-separated gold years whose trial IDs to label")
+    ap.add_argument("--out", default=None, help="output jsonl (default: labels_<model>_v<pv>.jsonl)")
     args = ap.parse_args()
     cfg = yaml.safe_load(open(ROOT / "config.yaml"))
+    if args.model:
+        cfg["model"] = args.model
+    if args.prompt_version:
+        cfg["prompt_version"] = args.prompt_version
     schema = load_schema(ROOT / cfg["paths"]["schema"])
-    ids = sorted(pd.read_csv(ROOT / cfg["paths"]["gold"], usecols=["nct_id"]).nct_id)  # IDs only
+    ids = sorted({n for y in args.years.split(",")  # IDs only, never labels
+                  for n in pd.read_csv(ROOT / f"data/gold/gold_{y}.csv", usecols=["nct_id"]).nct_id})
     ids = ids[: args.limit] if args.limit else ids
     studies = load_snapshot()
     llm = LLM(cfg, schema)
-    out = ROOT / cfg["paths"]["labels"]
+    out = Path(args.out) if args.out else ROOT / "data/outputs" / f"labels_{run_name(cfg['model'], cfg['prompt_version'])}.jsonl"
     results: dict[str, dict] = {}
     # Trials are independent; with OLLAMA_NUM_PARALLEL>1 the server batches concurrent requests.
     # Results are identical to a sequential run (fixed seeds, per-call cache); output is sorted by NCT ID.
@@ -196,6 +250,7 @@ def main() -> None:
         for i, fut in enumerate(cf.as_completed(futs), 1):
             r = fut.result()
             r["model"] = cfg["model"]
+            r["prompt_version"] = cfg["prompt_version"]
             results[r["nct_id"]] = r
             summ = " ".join(f"{k}={v['label']}" for k, v in r["fields"].items())
             print(f"[{i}/{len(ids)}] {r['nct_id']} {summ} (calls={llm.calls} cache_hits={llm.hits} timeouts={llm.timeouts})", flush=True)
