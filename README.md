@@ -18,10 +18,15 @@ at least 3 of 4 samples agree on it with a verified quote; otherwise the field i
 automatically with 73% agreement with the expert report (95% CI 66–80%); the remaining 24% are flagged for human review.**
 On the 2025 report the figures are 81% coverage and 74% agreement.
 
-Purpose and molecule type are largely solved: 84–94% agreement on accepted labels. **CADRO mechanism category is not
-solved:** 35–44% agreement on accepted labels, against 92.5% consistency between the experts' own 2024 and 2025 labels
-for the same trials. In a manual review of Qwen's 20 most confident CADRO disagreements, 10 were ambiguous
-category boundaries rather than clear model errors.
+A section-aware prompt (v3) was frozen before the held-out evaluation. It keeps eligibility and outcome text apart from
+the drug description, and mechanism quotes must come from the drug description. With it, Llama 3.1 8B reaches **76% agreement
+(95% CI 67–85%) at 63% coverage** on the held-out trials, up from 55% with prompt v2. Held-out CADRO agreement rises from
+24% to 50%.
+
+Purpose and molecule type are largely solved: 72–94% agreement on accepted labels for the two best configurations (Qwen v2, Llama v3). **CADRO mechanism category is not
+solved:** 35–62% agreement on accepted labels, depending on model and set, against 92.5% consistency between the
+experts' own 2024 and 2025 labels for the same trials. In a manual review of Qwen's 20 most confident CADRO
+disagreements, 10 were ambiguous category boundaries rather than clear model errors.
 
 ![Model comparison](results/figures/comparison.png)
 
@@ -37,12 +42,15 @@ same CADRO label to the same trial (n=120).*
 |---|---|---|---|---|---|---|---|
 | **Qwen 2.5 7B, prompt v2** | **2024 held-out (44)** | **76%** | **73% [66–80%]** | 45% | 35% [15–57%] | 76% | 94% |
 | Qwen 2.5 7B, prompt v2 | 2025 dev (182) | 81% | 74% [70–78%] | 65% | 44% [34–53%] | 84% | 90% |
+| **Llama 3.1 8B, prompt v3** | **2024 held-out (44)** | **63%** | **76% [67–85%]** | 36% | 50% [25–75%] | 72% | 91% |
+| Llama 3.1 8B, prompt v3 | 2025 dev (182) | 63% | 79% [74–83%] | 44% | 62% [51–72%] | 86% | 83% |
 | Llama 3.1 8B, prompt v2 | 2024 held-out (44) | 67% | 55% [45–66%] | 57% | 24% [8–42%] | 58% | 78% |
 | Llama 3.1 8B, prompt v2 | 2025 dev (182) | 68% | 66% [60–71%] | 60% | 48% [39–58%] | 68% | 80% |
 | Llama 3.1 8B, prompt v1 | 2025 dev (182) | 65% | 54% [49–59%] | 56% | 44% [35–54%] | 36% | 78% |
 
-Agreement is measured on accepted labels only. Phase is omitted from the pooled columns: it is 98–100% for every run, because the registry
-states it directly.
+Agreement is measured on accepted labels only. Phase is omitted from the pooled columns: its agreement is 98–100% for every run, because the registry
+states it directly. The two best configurations sit at different operating points: Qwen v2 labels more (higher coverage), while
+Llama v3 is right more often when it does label. Running Qwen with prompt v3 is the obvious next run.
 
 ### Primary run in detail: Qwen 2.5 7B on the 2025 report (`results/metrics.json`)
 
@@ -94,14 +102,32 @@ one reviewer's hypotheses, not findings.
   *Cognitive enhancement* (purpose agreement 36%). v2 adds one paragraph glossing the three purpose labels with the
   report's own definitions. This change was made after seeing 2025 results, which is why the 2025 report is called the
   **development set**. The 2024 tables were parsed only after v2 was frozen.
-- **v3** (section-aware evidence: Section A for the agent, Section B for eligibility and outcomes; mechanism fields must
-  quote Section A) was frozen before any 2024 evaluation. On 10 development trials it produced paraphrased "quotes"
-  when allowed to use drug knowledge, so a separate unverified `rationale` field was added. See
-  [v3 results](#prompt-v3-section-aware-evidence) below.
+- **v3** (section-aware evidence) was designed after reviewing v2's errors on 2025, and frozen before any 2024 evaluation.
+  On 10 development trials, an early version paraphrased drug knowledge as "quotes", so a separate unverified
+  `rationale` field was added before the full run. See [prompt v3](#prompt-v3-section-aware-evidence) below.
 
 ### Prompt v3: section-aware evidence
 
-*Run in progress (Llama 3.1 8B, 226 trials); results will be added to the table above when complete.*
+Prompt v3 splits each record into **Section A** (title, phase, conditions, interventions, summary, description) and
+**Section B** (eligibility, primary outcomes). The quote for purpose, molecule type or CADRO must be a verbatim substring of
+Section A, so an eligibility criterion such as "amyloid positivity by PET" can no longer count as evidence of the drug's target.
+The model may use its knowledge of the named agent, in a separate, unverified `rationale` field. v3 was frozen before
+any 2024 evaluation and was run once on all 226 trials.
+
+| Llama 3.1 8B | v2 held-out | v3 held-out | v2 2025 | v3 2025 |
+|---|---|---|---|---|
+| Coverage (purpose+mol.+CADRO) | 67% | 63% | 68% | 63% |
+| Agreement on accepted | 55% | **76%** | 66% | **79%** |
+| CADRO agreement on accepted | 24% | **50%** | 48% | **62%** |
+| CADRO agreement, no abstention | 25% | 36% | 45% | 50% |
+
+Is the gain real or a shortcut? Two checks:
+- **The gain also holds without abstention** (CADRO 25% → 36% on held-out), so it is not just stricter filtering.
+- **The quotes did not get weaker.** Accepted mechanism labels whose evidence is only the drug's name: 7% with v3, against 9%
+  with v2 on 2025 (`evidence.fraction_accepted_mechanism_evidence_is_agent_name_only`).
+
+The cost: fewer quotes verify (82% vs 88% of samples), mainly because the model still sometimes paraphrases.
+The `rationale` field is not verified, and labels drawn from the model's own knowledge of a drug are only as reliable as that knowledge.
 
 ### Secondary task: which trials are in the pipeline?
 
@@ -146,7 +172,7 @@ make all          # gold sets → labels (from cache) → metrics → figures �
 `make all` runs offline from the committed snapshot and LLM cache in about a minute; no GPU is needed. To recompute the labels,
 delete `data/outputs/llm_cache/`, then run `ollama pull qwen2.5:7b llama3.1:8b`, set `OLLAMA_NUM_PARALLEL=4`, and run `make label-all`.
 On the hardware used (Apple M6, 16 GB RAM), the measured wall-clock times were 38 min for Llama 3.1 8B v2 on 182 trials
-(728 calls), plus 8 min for the 44 held-out trials, and 42 min for Qwen 2.5 7B v2 on all 226 trials (904 calls). Parallel GPU batching is not bit-exact, so regenerated outputs may differ slightly from the cache.
+(728 calls), plus 8 min for the 44 held-out trials, 42 min for Qwen 2.5 7B v2 on all 226 trials (904 calls), and 60 min for Llama 3.1 8B v3 on all 226 trials. Parallel GPU batching is not bit-exact, so regenerated outputs may differ slightly from the cache.
 `make data` downloads a new dated registry snapshot.
 
 ```
@@ -165,7 +191,7 @@ What this version addresses, and what remains:
 | One model | **Addressed:** two open models compared (Qwen 2.5 7B, Llama 3.1 8B) |
 | One year; prompt revised on the test set | **Addressed:** the 2024 report gives a held-out set of 44 trials, never used for prompt design. It is small, so the CIs are wide (CADRO ±20 points) |
 | No sense of the achievable ceiling | **Addressed:** expert cross-year consistency measured (CADRO 92.5%) |
-| Quote verification checks existence, not support | **Partly addressed:** prompt v3 rejects quotes from eligibility/outcome sections. A quote can still be irrelevant to the label |
+| Quote verification checks existence, not support | **Partly addressed:** prompt v3 rejects quotes from eligibility/outcome sections, which raised held-out agreement from 55% to 76% (Llama). A Section A quote can still be irrelevant, and the knowledge-based `rationale` is not verified |
 | Registry drift | **Measured, not removed.** 161 of 182 records were updated after 2025-01-01. ClinicalTrials.gov's version-history endpoint refuses automated clients, so historical records were not retrieved. Agreement is not lower for updated records (75% vs 64%, n=161 vs 21) |
 
 Still open:
@@ -177,11 +203,12 @@ Still open:
 
 ## Next steps
 
-1. **More report years.** Add 2020–2023 as gold years, giving several hundred held-out trials and tighter CIs.
-2. **Larger open models** (e.g. 70B-class models on a GPU cluster) with the same cache and evaluation, to see how much of the CADRO gap is model size.
-3. **Evidence beyond the registry.** Linked PubMed abstracts and sponsor pipeline pages, with the same verbatim-quote verification.
-4. **Inclusion step.** Reproduce the report's trial selection with registry history once a permitted source is available (e.g. AACT snapshots).
-5. **Other diseases** (Parkinson's disease, ALS), and **release the benchmark** (trial IDs, labels, verified evidence) within the source licences.
+1. **Qwen 2.5 7B with prompt v3** (≈45 min on this laptop), combining the higher-coverage model with the better prompt.
+2. **More report years.** Add 2020–2023 as gold years, giving several hundred held-out trials and tighter CIs.
+3. **Larger open models** (e.g. 70B-class models on a GPU cluster) with the same cache and evaluation, to see how much of the CADRO gap is model size.
+4. **Evidence beyond the registry.** Linked PubMed abstracts and sponsor pipeline pages, with the same verbatim-quote verification.
+5. **Inclusion step.** Reproduce the report's trial selection with registry history once a permitted source is available (e.g. AACT snapshots).
+6. **Other diseases** (Parkinson's disease, ALS), and **release the benchmark** (trial IDs, labels, verified evidence) within the source licences.
 
 ## Sources and licence
 

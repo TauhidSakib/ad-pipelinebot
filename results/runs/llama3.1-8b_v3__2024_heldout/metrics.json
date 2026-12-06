@@ -1,0 +1,220 @@
+{
+  "model": "llama3.1:8b",
+  "prompt_version": 3,
+  "labels_file": "data/outputs/labels_llama3.1-8b_v3.jsonl",
+  "gold_year": 2024,
+  "subset": "heldout",
+  "n_trials_labelled": 44,
+  "schema_version": "2025.1",
+  "snapshot": "2026-12-06",
+  "fields": {
+    "phase": {
+      "n_evaluable": 44,
+      "coverage": 0.8409090909090909,
+      "accuracy_all_abstain_wrong": 0.8409090909090909,
+      "accuracy_on_accepted": 1.0,
+      "n_accepted": 37,
+      "baseline_llm_no_abstention_accuracy": 1.0,
+      "majority_class": "Phase 2",
+      "baseline_majority_accuracy": 0.7272727272727273,
+      "coverage_accuracy_curve": [
+        {
+          "min_votes": 4,
+          "coverage": 0.3409090909090909,
+          "accuracy_on_accepted": 1.0
+        },
+        {
+          "min_votes": 3,
+          "coverage": 0.8409090909090909,
+          "accuracy_on_accepted": 1.0
+        },
+        {
+          "min_votes": 2,
+          "coverage": 0.9318181818181818,
+          "accuracy_on_accepted": 1.0
+        },
+        {
+          "min_votes": 1,
+          "coverage": 0.9545454545454546,
+          "accuracy_on_accepted": 1.0
+        }
+      ]
+    },
+    "therapeutic_purpose": {
+      "n_evaluable": 44,
+      "coverage": 0.6590909090909091,
+      "accuracy_all_abstain_wrong": 0.4772727272727273,
+      "accuracy_on_accepted": 0.7241379310344828,
+      "n_accepted": 29,
+      "baseline_llm_no_abstention_accuracy": 0.6590909090909091,
+      "majority_class": "DTT",
+      "baseline_majority_accuracy": 0.7954545454545454,
+      "baseline_rule_accuracy": 0.4090909090909091,
+      "coverage_accuracy_curve": [
+        {
+          "min_votes": 4,
+          "coverage": 0.25,
+          "accuracy_on_accepted": 0.8181818181818182
+        },
+        {
+          "min_votes": 3,
+          "coverage": 0.6590909090909091,
+          "accuracy_on_accepted": 0.7241379310344828
+        },
+        {
+          "min_votes": 2,
+          "coverage": 0.8863636363636364,
+          "accuracy_on_accepted": 0.7435897435897436
+        },
+        {
+          "min_votes": 1,
+          "coverage": 1.0,
+          "accuracy_on_accepted": 0.7045454545454546
+        }
+      ]
+    },
+    "molecule_type": {
+      "n_evaluable": 35,
+      "coverage": 0.9428571428571428,
+      "accuracy_all_abstain_wrong": 0.8571428571428571,
+      "accuracy_on_accepted": 0.9090909090909091,
+      "n_accepted": 33,
+      "baseline_llm_no_abstention_accuracy": 0.8285714285714286,
+      "majority_class": "small molecule",
+      "baseline_majority_accuracy": 0.6285714285714286,
+      "coverage_accuracy_curve": [
+        {
+          "min_votes": 4,
+          "coverage": 0.8,
+          "accuracy_on_accepted": 0.8928571428571429
+        },
+        {
+          "min_votes": 3,
+          "coverage": 0.9428571428571428,
+          "accuracy_on_accepted": 0.9090909090909091
+        },
+        {
+          "min_votes": 2,
+          "coverage": 1.0,
+          "accuracy_on_accepted": 0.8571428571428571
+        },
+        {
+          "min_votes": 1,
+          "coverage": 1.0,
+          "accuracy_on_accepted": 0.8571428571428571
+        }
+      ]
+    },
+    "cadro": {
+      "n_evaluable": 44,
+      "coverage": 0.36363636363636365,
+      "accuracy_all_abstain_wrong": 0.18181818181818182,
+      "accuracy_on_accepted": 0.5,
+      "n_accepted": 16,
+      "baseline_llm_no_abstention_accuracy": 0.36363636363636365,
+      "majority_class": "Inflammation",
+      "baseline_majority_accuracy": 0.18181818181818182,
+      "baseline_rule_accuracy": 0.20454545454545456,
+      "macro_f1_accepted_abstain_wrong": 0.17841880341880342,
+      "macro_f1_llm_no_abstention": 0.3324404761904762,
+      "macro_f1_rule": 0.13422619047619047,
+      "macro_f1_note": "over the gold classes present; MULTI trial excluded; ABSTAIN counts as wrong",
+      "coverage_accuracy_curve": [
+        {
+          "min_votes": 4,
+          "coverage": 0.20454545454545456,
+          "accuracy_on_accepted": 0.3333333333333333
+        },
+        {
+          "min_votes": 3,
+          "coverage": 0.36363636363636365,
+          "accuracy_on_accepted": 0.5
+        },
+        {
+          "min_votes": 2,
+          "coverage": 0.7272727272727273,
+          "accuracy_on_accepted": 0.40625
+        },
+        {
+          "min_votes": 1,
+          "coverage": 1.0,
+          "accuracy_on_accepted": 0.36363636363636365
+        }
+      ],
+      "bootstrap": {
+        "coverage_95ci": [
+          0.22727272727272727,
+          0.5
+        ],
+        "accuracy_on_accepted_95ci": [
+          0.25,
+          0.75
+        ],
+        "n_boot": 2000
+      }
+    }
+  },
+  "pooled": {
+    "n_cells": 167,
+    "coverage": 0.688622754491018,
+    "accuracy_on_accepted": 0.8347826086956521,
+    "flagged_for_review": 0.31137724550898205
+  },
+  "pooled_excluding_phase": {
+    "n_cells": 123,
+    "coverage": 0.6341463414634146,
+    "accuracy_on_accepted": 0.7564102564102564,
+    "flagged_for_review": 0.36585365853658536,
+    "bootstrap": {
+      "coverage_95ci": [
+        0.5384453781512605,
+        0.7209397636294318
+      ],
+      "accuracy_on_accepted_95ci": [
+        0.6666666666666666,
+        0.8484848484848485
+      ],
+      "n_boot": 2000
+    }
+  },
+  "registry_drift_stratified_excluding_phase": {
+    "not_updated_since_index": {
+      "n_trials": 6,
+      "coverage": 0.375,
+      "accuracy_on_accepted": 0.6666666666666666
+    },
+    "updated_after_index": {
+      "n_trials": 38,
+      "coverage": 0.6728971962616822,
+      "accuracy_on_accepted": 0.7638888888888888
+    }
+  },
+  "trial_level": {
+    "fraction_trials_all_fields_accepted": 0.2727272727272727,
+    "fraction_of_those_with_all_fields_matching_report": 0.3333333333333333
+  },
+  "evidence": {
+    "n_field_samples": 704,
+    "fraction_valid_label": 1.0,
+    "fraction_quote_verified": 0.8210227272727273,
+    "fraction_trials_all_4_samples_valid_json": 1.0,
+    "n_accepted_mechanism_field_labels": 87,
+    "fraction_accepted_mechanism_evidence_is_agent_name_only": 0.04597701149425287
+  },
+  "headline_cadro": "On 36% of trials the model labels the CADRO category automatically with 50% agreement with the expert report; the remaining 64% are flagged for human review.",
+  "headline_pooled": "Across 4 fields x 44 trials, the model labels 69% of cells automatically with 83% agreement with the expert report; the remaining 31% are flagged for human review.",
+  "registry_drift": {
+    "report_index_date": "2025-01-01",
+    "n_gold_trials_updated_after_index": 27,
+    "n_gold_trials": 44
+  },
+  "headline_excluding_phase": "Excluding phase (purpose, molecule type, CADRO; 123 trial-field cells), the model labels 63% automatically with 76% agreement with the expert report; the remaining 37% are flagged for human review.",
+  "disagreements": {
+    "n_confident_disagreements": 19,
+    "by_field": {
+      "therapeutic_purpose": 8,
+      "cadro": 8,
+      "molecule_type": 3
+    }
+  }
+}

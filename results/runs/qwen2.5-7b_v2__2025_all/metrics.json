@@ -197,7 +197,9 @@
     "n_field_samples": 2912,
     "fraction_valid_label": 1.0,
     "fraction_quote_verified": 0.9347527472527473,
-    "fraction_trials_all_4_samples_valid_json": 1.0
+    "fraction_trials_all_4_samples_valid_json": 1.0,
+    "n_accepted_mechanism_field_labels": 448,
+    "fraction_accepted_mechanism_evidence_is_agent_name_only": 0.05357142857142857
   },
   "headline_cadro": "On 65% of trials the model labels the CADRO category automatically with 44% agreement with the expert report; the remaining 35% are flagged for human review.",
   "headline_pooled": "Across 4 fields x 182 trials, the model labels 86% of cells automatically with 82% agreement with the expert report; the remaining 14% are flagged for human review.",

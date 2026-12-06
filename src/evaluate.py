@@ -24,7 +24,7 @@ from sklearn.metrics import f1_score
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from label import ABSTAIN, load_snapshot  # noqa: E402
 from schema import FIELDS, load_schema  # noqa: E402
-from verify import record_text  # noqa: E402
+from verify import normalise_ws, record_text  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -219,12 +219,26 @@ def main() -> None:
         "fraction_trials_all_fields_accepted": len(full) / len(df),
         "fraction_of_those_with_all_fields_matching_report": float(full_ok.mean()) if len(full) else None,
     }
+    # How often accepted mechanism-field evidence is only the intervention's name (weak evidence).
+    n_mech = n_name = 0
+    for p in preds:
+        ivs = studies[p["nct_id"]]["protocolSection"].get("armsInterventionsModule", {}).get("interventions", [])
+        names = [normalise_ws(x).lower() for iv in ivs for x in [iv.get("name", "")] + iv.get("otherNames", []) if x]
+        for f in ("therapeutic_purpose", "molecule_type", "cadro"):
+            q = p["fields"][f]["evidence_quote"]
+            if p["fields"][f]["label"] == ABSTAIN or not q:
+                continue
+            n_mech += 1
+            core = normalise_ws(q).lower().replace("drug:", "").replace("biological:", "").strip(" -.")
+            n_name += any(core == x or (x in core and len(core) <= len(x) + 12) for x in names)
     samples = [s for p in preds for f in FIELDS for s in p["fields"][f]["samples"]]
     metrics["evidence"] = {
         "n_field_samples": len(samples),
         "fraction_valid_label": sum(s["label"] is not None for s in samples) / len(samples),
         "fraction_quote_verified": sum(bool(s["verified"]) for s in samples) / len(samples),
         "fraction_trials_all_4_samples_valid_json": sum(p["n_valid_samples"] == 4 for p in preds) / len(preds),
+        "n_accepted_mechanism_field_labels": n_mech,
+        "fraction_accepted_mechanism_evidence_is_agent_name_only": n_name / max(1, n_mech),
     }
     m = metrics["fields"]["cadro"]
     metrics["headline_cadro"] = (
