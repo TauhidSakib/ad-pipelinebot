@@ -38,14 +38,26 @@ SYSTEM = (
 )
 
 
-def build_prompt(text: str, schema: dict[str, Field]) -> str:
+# Prompt v2 (added after the v1 evaluation, see README "Prompt revision"): v1 showed the bare label
+# "DTT" without expansion and the model labelled most DTT trials "Cognitive enhancement". v2 glosses each
+# purpose label with the report's own definition. No CADRO/phase/molecule wording changed.
+PURPOSE_GLOSS_V2 = (
+    'Label meanings: "DTT" = disease-targeted therapy: the agent is intended to change a specific aspect of '
+    "AD pathophysiology with the intention of slowing clinical decline. \"Cognitive enhancement\" = symptomatic "
+    "therapy intended to improve cognitive symptoms present at baseline. \"Neuropsychiatric symptom treatment\" = "
+    "symptomatic therapy intended to reduce neuropsychiatric symptoms (e.g., agitation, psychosis, apathy, depression). "
+    "Both DTT and symptomatic trials usually measure cognition; decide by the agent's intended mechanism, not by the outcome scale."
+)
+
+
+def build_prompt(text: str, schema: dict[str, Field], prompt_version: int = 2) -> str:
     """Prompt = field definitions + allowed labels + the record. Contains no gold information."""
     parts = ["FIELDS TO LABEL (choose exactly one allowed label per field):\n"]
     hints = {
         "phase": "If the record spans two phases, use the higher one.",
         "molecule_type": "Classify the investigational agent itself as biologic or small molecule, whatever its purpose.",
         "cadro": "The target process (CADRO category) of the investigational agent.",
-        "therapeutic_purpose": "",
+        "therapeutic_purpose": PURPOSE_GLOSS_V2 if prompt_version >= 2 else "",
     }
     for name in FIELDS:
         f = schema[name]
@@ -78,7 +90,7 @@ class LLM:
         self.cache.mkdir(parents=True, exist_ok=True)
         self.fmt = json_schema(schema)
         self.num_ctx = cfg["sampling"]["num_ctx"]
-        self.calls = self.hits = 0
+        self.calls = self.hits = self.timeouts = 0
 
     def __call__(self, prompt: str, temperature: float, seed: int) -> str:
         opts = {"temperature": temperature, "seed": seed, "num_ctx": self.num_ctx}
@@ -87,10 +99,15 @@ class LLM:
         if path.exists():
             self.hits += 1
             return json.loads(path.read_text())["content"]
-        r = requests.post(f"{self.url}/api/chat", timeout=600, json={
-            "model": self.model, "stream": False, "format": self.fmt, "options": opts,
-            "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]})
-        r.raise_for_status()
+        try:
+            r = requests.post(f"{self.url}/api/chat", timeout=300, json={
+                "model": self.model, "stream": False, "format": self.fmt, "options": opts,
+                "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}]})
+            r.raise_for_status()
+        except requests.exceptions.Timeout:
+            # Runaway generation: treat as an invalid sample (caller retries with another seed). Not cached.
+            self.timeouts += 1
+            return ""
         content = r.json()["message"]["content"]
         path.write_text(json.dumps({"model": self.model, "options": opts, "content": content}))
         self.calls += 1
@@ -117,7 +134,7 @@ def label_trial(study: dict, llm: LLM, schema: dict[str, Field], cfg: dict) -> d
     """Draw 4 samples for one trial and aggregate per field with abstention."""
     s = cfg["sampling"]
     text = record_text(study)
-    prompt = build_prompt(text, schema)
+    prompt = build_prompt(text, schema, cfg.get("prompt_version", 1))
     plan = [(s["temperature_greedy"], cfg["seed"])] + [(s["temperature_hot"], cfg["seed"] + 1 + i) for i in range(s["n_hot"])]
     samples = []
     for temp, seed in plan:
@@ -181,7 +198,7 @@ def main() -> None:
             r["model"] = cfg["model"]
             results[r["nct_id"]] = r
             summ = " ".join(f"{k}={v['label']}" for k, v in r["fields"].items())
-            print(f"[{i}/{len(ids)}] {r['nct_id']} {summ} (calls={llm.calls} cache_hits={llm.hits})", flush=True)
+            print(f"[{i}/{len(ids)}] {r['nct_id']} {summ} (calls={llm.calls} cache_hits={llm.hits} timeouts={llm.timeouts})", flush=True)
     with open(out, "w") as f:
         for n in ids:
             f.write(json.dumps(results[n]) + "\n")

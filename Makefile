@@ -1,7 +1,7 @@
 PY := .venv/bin/python
-.PHONY: all env gold-source gold data label label10 eval figures test clean-results
+.PHONY: all env gold-source gold data label label10 eval figures inclusion test
 
-all: gold eval figures test        ## offline rebuild from snapshot + cached LLM calls (label is cache-backed)
+all: gold eval figures inclusion test   ## offline rebuild: snapshot + committed LLM cache (no GPU needed if cache is complete)
 
 env:
 	python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
@@ -31,3 +31,6 @@ figures:
 
 test:
 	$(PY) -m pytest -q tests
+
+inclusion:                         ## secondary task; needs studies_cond.jsonl (not in git: run `make data`)
+	@if ls data/raw/*/studies_cond.jsonl >/dev/null 2>&1; then $(PY) src/inclusion.py; else echo "skip inclusion: no condition snapshot"; fi

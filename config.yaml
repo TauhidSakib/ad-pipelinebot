@@ -9,6 +9,7 @@ sampling:
   max_retries: 2      # on invalid JSON
   num_ctx: 8192
 schema_version: "2025.1"
+prompt_version: 2   # 1 = original prompt (results/v1_prompt), 2 = purpose labels glossed
 data:
   condition_query: Alzheimer Disease
 paths:

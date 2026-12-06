@@ -148,6 +148,16 @@ def main() -> None:
         "accuracy_on_accepted": sum(gold_ok(g, p) for g, p in acc_cells) / max(1, len(acc_cells)),
         "flagged_for_review": 1 - len(acc_cells) / len(cells),
     }
+    # Same, excluding phase (phase is copied almost verbatim from a structured registry field and inflates the pool).
+    hard = [(g, p) for _, r in df.iterrows() for f in FIELDS if f != "phase" and evaluable(r[f"gold_{f}"])
+            for g, p in [(r[f"gold_{f}"], r[f"pred_{f}"])]]
+    hard_acc = [(g, p) for g, p in hard if p != ABSTAIN]
+    metrics["pooled_excluding_phase"] = {
+        "n_cells": len(hard),
+        "coverage": len(hard_acc) / len(hard),
+        "accuracy_on_accepted": sum(gold_ok(g, p) for g, p in hard_acc) / max(1, len(hard_acc)),
+        "flagged_for_review": 1 - len(hard_acc) / len(hard),
+    }
     # Trials fully automatic: every evaluable field accepted.
     def fully(r: pd.Series) -> bool:
         return all(r[f"pred_{f}"] != ABSTAIN for f in FIELDS if evaluable(r[f"gold_{f}"]))
@@ -156,6 +166,13 @@ def main() -> None:
     metrics["trial_level"] = {
         "fraction_trials_all_fields_accepted": len(full) / len(df),
         "fraction_of_those_with_all_fields_matching_report": float(full_ok.mean()) if len(full) else None,
+    }
+    samples = [s for p in preds for f in FIELDS for s in p["fields"][f]["samples"]]
+    metrics["evidence"] = {
+        "n_field_samples": len(samples),
+        "fraction_valid_label": sum(s["label"] is not None for s in samples) / len(samples),
+        "fraction_quote_verified": sum(bool(s["verified"]) for s in samples) / len(samples),
+        "fraction_trials_all_4_samples_valid_json": sum(p["n_valid_samples"] == 4 for p in preds) / len(preds),
     }
     m = metrics["fields"]["cadro"]
     metrics["headline_cadro"] = (
@@ -167,6 +184,16 @@ def main() -> None:
         f"Across {len(FIELDS)} fields x {len(df)} trials, the model labels {pm['coverage']:.0%} of cells automatically "
         f"with {pm['accuracy_on_accepted']:.0%} agreement with the expert report; the remaining "
         f"{pm['flagged_for_review']:.0%} are flagged for human review.")
+    upd = [s["protocolSection"]["statusModule"].get("lastUpdatePostDateStruct", {}).get("date", "")
+           for n, s in studies.items() if n in set(df.nct_id)]
+    metrics["registry_drift"] = {"report_index_date": "2025-01-01",
+                                 "n_gold_trials_updated_after_index": sum(d > "2025-01-01" for d in upd),
+                                 "n_gold_trials": len(upd)}
+    ph = metrics["pooled_excluding_phase"]
+    metrics["headline_excluding_phase"] = (
+        f"Excluding phase (purpose, molecule type, CADRO; {ph['n_cells']} trial-field cells), the model labels "
+        f"{ph['coverage']:.0%} automatically with {ph['accuracy_on_accepted']:.0%} agreement with the expert report; "
+        f"the remaining {ph['flagged_for_review']:.0%} are flagged for human review.")
     json.dump(metrics, open(res / "metrics.json", "w"), indent=2)
 
     # Disagreements: accepted (confident) labels that differ from gold.
@@ -183,6 +210,16 @@ def main() -> None:
         rv = pd.read_csv(review, keep_default_na=False)[["nct_id", "field", "model_label", "likely_cause", "note"]]
         dis_df = dis_df.merge(rv, on=["nct_id", "field", "model_label"], how="left")
     dis_df.to_csv(res / "disagreements.csv", index=False)
+    metrics["disagreements"] = {"n_confident_disagreements": len(dis_df),
+                                "by_field": dis_df.field.value_counts().to_dict()}
+    if "likely_cause" in dis_df:
+        rev = dis_df[dis_df.likely_cause.fillna("") != ""]
+        metrics["disagreements"]["n_manually_reviewed"] = len(rev)
+        metrics["disagreements"]["reviewed_likely_cause"] = rev.likely_cause.value_counts().to_dict()
+        lab = ROOT / "results/disagreements_review.csv"
+        n_lab = len(pd.read_csv(lab)) if lab.exists() else 0
+        metrics["disagreements"]["review_rows_not_matched_in_this_run"] = n_lab - len(rev)
+    json.dump(metrics, open(res / "metrics.json", "w"), indent=2)
     print(json.dumps({k: metrics[k] for k in ("headline_cadro", "headline_pooled", "trial_level")}, indent=1))
     for f in FIELDS:
         print(f, {k: v for k, v in metrics["fields"][f].items() if k != "coverage_accuracy_curve"})
