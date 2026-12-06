@@ -91,3 +91,17 @@ def record_text_v3(study: dict) -> str:
 def verify_quote_in_section_a(quote: str | None, study: dict) -> bool:
     """Section-aware check: the quote must be an exact substring of Section A (agent/trial description)."""
     return verify_quote(quote, record_sections(study)[0])
+
+
+SECTION_C = ("### SECTION C - CHEMBL MECHANISM RECORD (curated drug database; matched by exact drug name from the "
+             "interventions above; may be empty or incomplete)")
+
+
+def record_text_v4(study: dict, chembl_text: str) -> str:
+    """Prompt v4 record: v3 sections A and B plus SECTION C with the trial's ChEMBL mechanism lines."""
+    return f"{record_text_v3(study)}\n{SECTION_C}\n{chembl_text}"
+
+
+def verify_quote_in_a_or_c(quote: str | None, study: dict, chembl_text: str) -> bool:
+    """v4 check for mechanism fields: exact substring of Section A (trial/agent) or Section C (ChEMBL)."""
+    return verify_quote(quote, record_sections(study)[0]) or verify_quote(quote, chembl_text)

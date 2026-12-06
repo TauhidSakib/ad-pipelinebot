@@ -25,7 +25,8 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from schema import FIELDS, Field, load_schema, normalise_label  # noqa: E402
-from verify import record_text, record_text_v3, verify_quote, verify_quote_in_section_a  # noqa: E402
+from verify import (record_text, record_text_v3, record_text_v4, verify_quote,  # noqa: E402
+                    verify_quote_in_a_or_c, verify_quote_in_section_a)
 
 ROOT = Path(__file__).resolve().parents[1]
 ABSTAIN = "ABSTAIN"
@@ -73,6 +74,28 @@ V3_RULES = (
 )
 
 
+# Prompt v4 (designed on 2025 only, frozen before the held-out run): v3 + SECTION C, the trial's ChEMBL mechanism
+# record (src/mechanism.py). Mechanism-field quotes may come from SECTION A or SECTION C.
+V4_RULES = (
+    "EVIDENCE RULES: For therapeutic_purpose, molecule_type and cadro, the evidence_quote must be copied from "
+    "SECTION A or SECTION C and must describe the investigational agent (its name, mechanism, target or nature). "
+    "SECTION C is the drug's curated ChEMBL mechanism record; when it is present, prefer it as evidence for cadro "
+    "and molecule_type and map its mechanism/target to the closest CADRO category. Quotes from SECTION B are "
+    "rejected: eligibility biomarkers (e.g. amyloid positivity) and outcome scales describe the participants, not "
+    "the drug. The evidence_quote must be copied character-for-character; never paraphrase. Put any reasoning or "
+    "knowledge in 'rationale' (max 25 words). For phase, quote the Phase line.\n"
+)
+_CHEMBL: dict | None = None
+
+
+def chembl_text(nct: str) -> str:
+    """ChEMBL SECTION C text for a trial (data/raw/chembl/mechanisms.json, built by mechanism.py)."""
+    global _CHEMBL
+    if _CHEMBL is None:
+        _CHEMBL = json.loads((ROOT / "data/raw/chembl/mechanisms.json").read_text())
+    return _CHEMBL.get(nct, {}).get("text", "No ChEMBL match for the record's intervention names.")
+
+
 def build_prompt(text: str, schema: dict[str, Field], prompt_version: int = 2) -> str:
     """Prompt = field definitions + allowed labels + the record. Contains no gold information."""
     parts = ["FIELDS TO LABEL (choose exactly one allowed label per field):\n"]
@@ -85,7 +108,9 @@ def build_prompt(text: str, schema: dict[str, Field], prompt_version: int = 2) -
     for name in FIELDS:
         f = schema[name]
         parts.append(f"## {name}\nAllowed labels: {json.dumps(list(f.labels))}\nDefinition: {f.definition}\n{hints[name]}\n")
-    if prompt_version >= 3:
+    if prompt_version >= 4:
+        parts.append(V4_RULES)
+    elif prompt_version >= 3:
         parts.append(V3_RULES)
     parts.append("TRIAL RECORD:\n<<<\n" + text + "\n>>>\n")
     if prompt_version >= 3:
@@ -170,7 +195,9 @@ def label_trial(study: dict, llm: LLM, schema: dict[str, Field], cfg: dict) -> d
     """Draw 4 samples for one trial and aggregate per field with abstention."""
     s = cfg["sampling"]
     pv = cfg.get("prompt_version", 1)
-    text = record_text_v3(study) if pv >= 3 else record_text(study)
+    nct = study["protocolSection"]["identificationModule"]["nctId"]
+    ctext = chembl_text(nct) if pv >= 4 else ""
+    text = record_text_v4(study, ctext) if pv >= 4 else record_text_v3(study) if pv >= 3 else record_text(study)
     prompt = build_prompt(text, schema, pv)
     plan = [(s["temperature_greedy"], cfg["seed"])] + [(s["temperature_hot"], cfg["seed"] + 1 + i) for i in range(s["n_hot"])]
     samples = []
@@ -190,7 +217,9 @@ def label_trial(study: dict, llm: LLM, schema: dict[str, Field], cfg: dict) -> d
                 per.append({"label": None, "evidence_quote": None, "verified": False})
                 continue
             d = dict(x[name])
-            if pv >= 3 and name in SECTION_FIELDS:
+            if pv >= 4 and name in SECTION_FIELDS:
+                d["verified"] = d["label"] is not None and verify_quote_in_a_or_c(d["evidence_quote"], study, ctext)
+            elif pv >= 3 and name in SECTION_FIELDS:
                 d["verified"] = d["label"] is not None and verify_quote_in_section_a(d["evidence_quote"], study)
             else:
                 d["verified"] = d["label"] is not None and verify_quote(d["evidence_quote"], text)

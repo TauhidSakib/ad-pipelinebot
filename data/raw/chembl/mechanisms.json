@@ -1,0 +1,3490 @@
+{
+ "NCT01760005": {
+  "names_tried": [
+   "Gantenerumab",
+   "RO4909832",
+   "Solanezumab",
+   "LY2062430",
+   "E2814",
+   "Lecanemab",
+   "BAN2401"
+  ],
+  "molecules": [
+   {
+    "query": "Gantenerumab",
+    "chembl_id": "CHEMBL1743025",
+    "pref_name": "GANTENERUMAB",
+    "molecule_type": "Antibody",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Amyloid-beta A4 protein binding agent",
+      "action_type": "BINDING AGENT",
+      "target_chembl_id": "CHEMBL2487",
+      "target_name": "Amyloid-beta precursor protein"
+     }
+    ]
+   },
+   {
+    "query": "Solanezumab",
+    "chembl_id": "CHEMBL1743072",
+    "pref_name": "SOLANEZUMAB",
+    "molecule_type": "Antibody",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Amyloid-beta A4 protein binding agent",
+      "action_type": "BINDING AGENT",
+      "target_chembl_id": "CHEMBL2487",
+      "target_name": "Amyloid-beta precursor protein"
+     }
+    ]
+   },
+   {
+    "query": "E2814",
+    "chembl_id": "CHEMBL6068452",
+    "pref_name": "ETALANETUG",
+    "molecule_type": "Antibody",
+    "mechanisms": []
+   },
+   {
+    "query": "Lecanemab",
+    "chembl_id": "CHEMBL3833321",
+    "pref_name": "LECANEMAB",
+    "molecule_type": "Antibody",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Amyloid-beta A4 protein inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL2487",
+      "target_name": "Amyloid-beta precursor protein"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL1743025 GANTENERUMAB (matched record name 'Gantenerumab'; type Antibody): mechanism of action: Amyloid-beta A4 protein binding agent; action type: BINDING AGENT; target: Amyloid-beta precursor protein\nChEMBL CHEMBL1743072 SOLANEZUMAB (matched record name 'Solanezumab'; type Antibody): mechanism of action: Amyloid-beta A4 protein binding agent; action type: BINDING AGENT; target: Amyloid-beta precursor protein\nChEMBL CHEMBL6068452 ETALANETUG (matched record name 'E2814'; type Antibody): no mechanism annotated in ChEMBL\nChEMBL CHEMBL3833321 LECANEMAB (matched record name 'Lecanemab'; type Antibody): mechanism of action: Amyloid-beta A4 protein inhibitor; action type: INHIBITOR; target: Amyloid-beta precursor protein"
+ },
+ "NCT01767311": {
+  "names_tried": [
+   "Lecanemab",
+   "BAN2401"
+  ],
+  "molecules": [
+   {
+    "query": "Lecanemab",
+    "chembl_id": "CHEMBL3833321",
+    "pref_name": "LECANEMAB",
+    "molecule_type": "Antibody",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Amyloid-beta A4 protein inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL2487",
+      "target_name": "Amyloid-beta precursor protein"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL3833321 LECANEMAB (matched record name 'Lecanemab'; type Antibody): mechanism of action: Amyloid-beta A4 protein inhibitor; action type: INHIBITOR; target: Amyloid-beta precursor protein"
+ },
+ "NCT02085265": {
+  "names_tried": [
+   "Perindopril",
+   "Coversyl",
+   "Telmisartan",
+   "Micardis"
+  ],
+  "molecules": [
+   {
+    "query": "Perindopril",
+    "chembl_id": "CHEMBL1581",
+    "pref_name": "PERINDOPRIL",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   },
+   {
+    "query": "Telmisartan",
+    "chembl_id": "CHEMBL1017",
+    "pref_name": "TELMISARTAN",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Type-1 angiotensin II receptor antagonist",
+      "action_type": "ANTAGONIST",
+      "target_chembl_id": "CHEMBL227",
+      "target_name": "Type-1 angiotensin II receptor"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL1581 PERINDOPRIL (matched record name 'Perindopril'; type Small molecule): no mechanism annotated in ChEMBL\nChEMBL CHEMBL1017 TELMISARTAN (matched record name 'Telmisartan'; type Small molecule): mechanism of action: Type-1 angiotensin II receptor antagonist; action type: ANTAGONIST; target: Type-1 angiotensin II receptor"
+ },
+ "NCT02380573": {
+  "names_tried": [
+   "Methylene Blue",
+   "Phenothiazin-5-ium",
+   "7-bis -chloride",
+   "trihydrate",
+   "FD&C Blue # 2",
+   "Phenazopyridine hydrochloride",
+   "Azo"
+  ],
+  "molecules": [
+   {
+    "query": "Methylene Blue",
+    "chembl_id": "CHEMBL191083",
+    "pref_name": "METHYLENE BLUE CATION",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   },
+   {
+    "query": "Phenazopyridine hydrochloride",
+    "chembl_id": "CHEMBL1242",
+    "pref_name": "PHENAZOPYRIDINE",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL191083 METHYLENE BLUE CATION (matched record name 'Methylene Blue'; type Small molecule): no mechanism annotated in ChEMBL\nChEMBL CHEMBL1242 PHENAZOPYRIDINE (matched record name 'Phenazopyridine hydrochloride'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT02446132": {
+  "names_tried": [
+   "AVP-786"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT02720445": {
+  "names_tried": [
+   "Nicotine Transdermal Patch"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT02792257": {
+  "names_tried": [
+   "Dronabinol"
+  ],
+  "molecules": [
+   {
+    "query": "Dronabinol",
+    "chembl_id": "CHEMBL465",
+    "pref_name": "DRONABINOL",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Cannabinoid CB1 receptor agonist",
+      "action_type": "AGONIST",
+      "target_chembl_id": "CHEMBL218",
+      "target_name": "Cannabinoid receptor 1"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL465 DRONABINOL (matched record name 'Dronabinol'; type Small molecule): mechanism of action: Cannabinoid CB1 receptor agonist; action type: AGONIST; target: Cannabinoid receptor 1"
+ },
+ "NCT03062449": {
+  "names_tried": [
+   "L-Serine"
+  ],
+  "molecules": [
+   {
+    "query": "L-Serine",
+    "chembl_id": "CHEMBL11298",
+    "pref_name": "SERINE",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL11298 SERINE (matched record name 'L-Serine'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT03108846": {
+  "names_tried": [
+   "Escitalopram",
+   "Lexapro",
+   "non-applicable"
+  ],
+  "molecules": [
+   {
+    "query": "Escitalopram",
+    "chembl_id": "CHEMBL1508",
+    "pref_name": "ESCITALOPRAM",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL1508 ESCITALOPRAM (matched record name 'Escitalopram'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT03116126": {
+  "names_tried": [
+   "Guanfacine"
+  ],
+  "molecules": [
+   {
+    "query": "Guanfacine",
+    "chembl_id": "CHEMBL862",
+    "pref_name": "GUANFACINE",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL862 GUANFACINE (matched record name 'Guanfacine'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT03282916": {
+  "names_tried": [
+   "Valacyclovir",
+   "Valtrex"
+  ],
+  "molecules": [
+   {
+    "query": "Valacyclovir",
+    "chembl_id": "CHEMBL1349",
+    "pref_name": "VALACYCLOVIR",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL1349 VALACYCLOVIR (matched record name 'Valacyclovir'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT03393520": {
+  "names_tried": [
+   "AVP-786"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT03402503": {
+  "names_tried": [
+   "Montelukast buccal film"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT03507790": {
+  "names_tried": [
+   "CT1812",
+   "Study Drug",
+   "zervimesine"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT03613844": {
+  "names_tried": [
+   "DHA"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT03634007": {
+  "names_tried": [
+   "LX1001",
+   "AAVrh.10hAPOE2"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT03649724": {
+  "names_tried": [
+   "Eligard"
+  ],
+  "molecules": [
+   {
+    "query": "Eligard",
+    "chembl_id": "CHEMBL1201199",
+    "pref_name": "LEUPROLIDE",
+    "molecule_type": "Protein",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL1201199 LEUPROLIDE (matched record name 'Eligard'; type Protein): no mechanism annotated in ChEMBL"
+ },
+ "NCT03748303": {
+  "names_tried": [
+   "Allopregnanolone",
+   "Allo"
+  ],
+  "molecules": [
+   {
+    "query": "Allopregnanolone",
+    "chembl_id": "CHEMBL207538",
+    "pref_name": "BREXANOLONE",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "GABA-A receptor; anion channel positive allosteric modulator",
+      "action_type": "POSITIVE ALLOSTERIC MODULATOR",
+      "target_chembl_id": "CHEMBL2093872",
+      "target_name": "GABA-A receptor; anion channel"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL207538 BREXANOLONE (matched record name 'Allopregnanolone'; type Small molecule): mechanism of action: GABA-A receptor; anion channel positive allosteric modulator; action type: POSITIVE ALLOSTERIC MODULATOR; target: GABA-A receptor; anion channel"
+ },
+ "NCT03806478": {
+  "names_tried": [
+   "APH-1105"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT03875638": {
+  "names_tried": [
+   "Levetiracetam"
+  ],
+  "molecules": [
+   {
+    "query": "Levetiracetam",
+    "chembl_id": "CHEMBL1286",
+    "pref_name": "LEVETIRACETAM",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Synaptic vesicle glycoprotein 2A modulator",
+      "action_type": "MODULATOR",
+      "target_chembl_id": "CHEMBL1998",
+      "target_name": "Synaptic vesicle glycoprotein 2A"
+     },
+     {
+      "mechanism_of_action": "Voltage-gated N-type calcium channel alpha-1B subunit blocker",
+      "action_type": "BLOCKER",
+      "target_chembl_id": "CHEMBL4478",
+      "target_name": "Voltage-dependent N-type calcium channel subunit alpha-1B"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL1286 LEVETIRACETAM (matched record name 'Levetiracetam'; type Small molecule): mechanism of action: Synaptic vesicle glycoprotein 2A modulator; action type: MODULATOR; target: Synaptic vesicle glycoprotein 2A\nChEMBL CHEMBL1286 LEVETIRACETAM (matched record name 'Levetiracetam'; type Small molecule): mechanism of action: Voltage-gated N-type calcium channel alpha-1B subunit blocker; action type: BLOCKER; target: Voltage-dependent N-type calcium channel subunit alpha-1B"
+ },
+ "NCT03887455": {
+  "names_tried": [
+   "Lecanemab IV",
+   "BAN2401",
+   "Lecanemab SC"
+  ],
+  "molecules": [
+   {
+    "query": "BAN2401",
+    "chembl_id": "CHEMBL3833321",
+    "pref_name": "LECANEMAB",
+    "molecule_type": "Antibody",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Amyloid-beta A4 protein inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL2487",
+      "target_name": "Amyloid-beta precursor protein"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL3833321 LECANEMAB (matched record name 'BAN2401'; type Antibody): mechanism of action: Amyloid-beta A4 protein inhibitor; action type: INHIBITOR; target: Amyloid-beta precursor protein"
+ },
+ "NCT03919162": {
+  "names_tried": [
+   "PQ912",
+   "Varoglutamstat"
+  ],
+  "molecules": [
+   {
+    "query": "PQ912",
+    "chembl_id": "CHEMBL3659477",
+    "pref_name": "VAROGLUTAMSTAT",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL3659477 VAROGLUTAMSTAT (matched record name 'PQ912'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT04004702": {
+  "names_tried": [
+   "Levetiracetam",
+   "Keppra"
+  ],
+  "molecules": [
+   {
+    "query": "Levetiracetam",
+    "chembl_id": "CHEMBL1286",
+    "pref_name": "LEVETIRACETAM",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Synaptic vesicle glycoprotein 2A modulator",
+      "action_type": "MODULATOR",
+      "target_chembl_id": "CHEMBL1998",
+      "target_name": "Synaptic vesicle glycoprotein 2A"
+     },
+     {
+      "mechanism_of_action": "Voltage-gated N-type calcium channel alpha-1B subunit blocker",
+      "action_type": "BLOCKER",
+      "target_chembl_id": "CHEMBL4478",
+      "target_name": "Voltage-dependent N-type calcium channel subunit alpha-1B"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL1286 LEVETIRACETAM (matched record name 'Levetiracetam'; type Small molecule): mechanism of action: Synaptic vesicle glycoprotein 2A modulator; action type: MODULATOR; target: Synaptic vesicle glycoprotein 2A\nChEMBL CHEMBL1286 LEVETIRACETAM (matched record name 'Levetiracetam'; type Small molecule): mechanism of action: Voltage-gated N-type calcium channel alpha-1B subunit blocker; action type: BLOCKER; target: Voltage-dependent N-type calcium channel subunit alpha-1B"
+ },
+ "NCT04032626": {
+  "names_tried": [
+   "Lenalidomide",
+   "Lenalid"
+  ],
+  "molecules": [
+   {
+    "query": "Lenalidomide",
+    "chembl_id": "CHEMBL848",
+    "pref_name": "LENALIDOMIDE",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "CRL4(CRBN) E3 ubiquitin ligase inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL3833061",
+      "target_name": "CRL4(CRBN) E3 ubiquitin ligase"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL848 LENALIDOMIDE (matched record name 'Lenalidomide'; type Small molecule): mechanism of action: CRL4(CRBN) E3 ubiquitin ligase inhibitor; action type: INHIBITOR; target: CRL4(CRBN) E3 ubiquitin ligase"
+ },
+ "NCT04075435": {
+  "names_tried": [
+   "high CBD",
+   "low THC sublingual solution"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT04098666": {
+  "names_tried": [
+   "extended release metformin",
+   "Metformin"
+  ],
+  "molecules": [
+   {
+    "query": "Metformin",
+    "chembl_id": "CHEMBL1431",
+    "pref_name": "METFORMIN",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL1431 METFORMIN (matched record name 'Metformin'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT04123314": {
+  "names_tried": [
+   "Psilocybin"
+  ],
+  "molecules": [
+   {
+    "query": "Psilocybin",
+    "chembl_id": "CHEMBL194378",
+    "pref_name": "PSILOCYBIN",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Serotonin 2a (5-HT2a) receptor agonist",
+      "action_type": "AGONIST",
+      "target_chembl_id": "CHEMBL224",
+      "target_name": "5-hydroxytryptamine receptor 2A"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL194378 PSILOCYBIN (matched record name 'Psilocybin'; type Small molecule): mechanism of action: Serotonin 2a (5-HT2a) receptor agonist; action type: AGONIST; target: 5-hydroxytryptamine receptor 2A"
+ },
+ "NCT04129060": {
+  "names_tried": [
+   "Cholinergic antagonist"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT04241068": {
+  "names_tried": [
+   "Aducanumab",
+   "BIIB037"
+  ],
+  "molecules": [
+   {
+    "query": "Aducanumab",
+    "chembl_id": "CHEMBL3039540",
+    "pref_name": "ADUCANUMAB",
+    "molecule_type": "Antibody",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Amyloid-beta A4 protein binding agent",
+      "action_type": "BINDING AGENT",
+      "target_chembl_id": "CHEMBL2487",
+      "target_name": "Amyloid-beta precursor protein"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL3039540 ADUCANUMAB (matched record name 'Aducanumab'; type Antibody): mechanism of action: Amyloid-beta A4 protein binding agent; action type: BINDING AGENT; target: Amyloid-beta precursor protein"
+ },
+ "NCT04314934": {
+  "names_tried": [
+   "ANAVEX2-73",
+   "Blarcamesine"
+  ],
+  "molecules": [
+   {
+    "query": "ANAVEX2-73",
+    "chembl_id": "CHEMBL4297224",
+    "pref_name": "BLARCAMESINE",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL4297224 BLARCAMESINE (matched record name 'ANAVEX2-73'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT04381468": {
+  "names_tried": [
+   "Pepinemab"
+  ],
+  "molecules": [
+   {
+    "query": "Pepinemab",
+    "chembl_id": "CHEMBL4297884",
+    "pref_name": "PEPINEMAB",
+    "molecule_type": "Antibody",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Semaphorin-4D inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL4630887",
+      "target_name": "Semaphorin-4D"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL4297884 PEPINEMAB (matched record name 'Pepinemab'; type Antibody): mechanism of action: Semaphorin-4D inhibitor; action type: INHIBITOR; target: Semaphorin-4D"
+ },
+ "NCT04390646": {
+  "names_tried": [
+   "GnRH",
+   "gonadorelin acetate",
+   "Lutrelef",
+   "0.9% NaCl"
+  ],
+  "molecules": [
+   {
+    "query": "GnRH",
+    "chembl_id": "CHEMBL1007",
+    "pref_name": "GONADORELIN",
+    "molecule_type": "Protein",
+    "mechanisms": []
+   },
+   {
+    "query": "0.9% NaCl",
+    "chembl_id": "CHEMBL1200574",
+    "pref_name": "SODIUM CHLORIDE",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL1007 GONADORELIN (matched record name 'GnRH'; type Protein): no mechanism annotated in ChEMBL\nChEMBL CHEMBL1200574 SODIUM CHLORIDE (matched record name '0.9% NaCl'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT04408755": {
+  "names_tried": [
+   "AVP-786"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT04430517": {
+  "names_tried": [
+   "Nicotinamide riboside",
+   "Chromadex NIAGEN"
+  ],
+  "molecules": [
+   {
+    "query": "Nicotinamide riboside",
+    "chembl_id": "CHEMBL438497",
+    "pref_name": "NICOTINAMIDE RIBOSIDE",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL438497 NICOTINAMIDE RIBOSIDE (matched record name 'Nicotinamide riboside'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT04436081": {
+  "names_tried": [
+   "THC-free CBD Oil"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT04437511": {
+  "names_tried": [
+   "Donanemab",
+   "LY3002813"
+  ],
+  "molecules": [
+   {
+    "query": "Donanemab",
+    "chembl_id": "CHEMBL4297245",
+    "pref_name": "DONANEMAB",
+    "molecule_type": "Antibody",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Amyloid-beta A4 protein disrupting agent",
+      "action_type": "DISRUPTING AGENT",
+      "target_chembl_id": "CHEMBL2487",
+      "target_name": "Amyloid-beta precursor protein"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL4297245 DONANEMAB (matched record name 'Donanemab'; type Antibody): mechanism of action: Amyloid-beta A4 protein disrupting agent; action type: DISRUPTING AGENT; target: Amyloid-beta precursor protein"
+ },
+ "NCT04451408": {
+  "names_tried": [
+   "LY3372993"
+  ],
+  "molecules": [
+   {
+    "query": "LY3372993",
+    "chembl_id": "CHEMBL5095484",
+    "pref_name": "REMTERNETUG",
+    "molecule_type": "Antibody",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL5095484 REMTERNETUG (matched record name 'LY3372993'; type Antibody): no mechanism annotated in ChEMBL"
+ },
+ "NCT04464564": {
+  "names_tried": [
+   "AVP-786"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT04468659": {
+  "names_tried": [
+   "Lecanemab",
+   "BAN2401"
+  ],
+  "molecules": [
+   {
+    "query": "Lecanemab",
+    "chembl_id": "CHEMBL3833321",
+    "pref_name": "LECANEMAB",
+    "molecule_type": "Antibody",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Amyloid-beta A4 protein inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL2487",
+      "target_name": "Amyloid-beta precursor protein"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL3833321 LECANEMAB (matched record name 'Lecanemab'; type Antibody): mechanism of action: Amyloid-beta A4 protein inhibitor; action type: INHIBITOR; target: Amyloid-beta precursor protein"
+ },
+ "NCT04488419": {
+  "names_tried": [
+   "ATH-1017"
+  ],
+  "molecules": [
+   {
+    "query": "ATH-1017",
+    "chembl_id": "CHEMBL5095419",
+    "pref_name": "FOSGONIMETON",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL5095419 FOSGONIMETON (matched record name 'ATH-1017'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT04498650": {
+  "names_tried": [
+   "PQ912",
+   "varoglutamstat"
+  ],
+  "molecules": [
+   {
+    "query": "PQ912",
+    "chembl_id": "CHEMBL3659477",
+    "pref_name": "VAROGLUTAMSTAT",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL3659477 VAROGLUTAMSTAT (matched record name 'PQ912'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT04500847": {
+  "names_tried": [
+   "Emtriva Capsule",
+   "Emtricitabine",
+   "Capsule manufactured to mimic Emtriva"
+  ],
+  "molecules": [
+   {
+    "query": "Emtricitabine",
+    "chembl_id": "CHEMBL885",
+    "pref_name": "EMTRICITABINE",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Human immunodeficiency virus type 1 reverse transcriptase inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL247",
+      "target_name": "Human immunodeficiency virus type 1 reverse transcriptase"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL885 EMTRICITABINE (matched record name 'Emtricitabine'; type Small molecule): mechanism of action: Human immunodeficiency virus type 1 reverse transcriptase inhibitor; action type: INHIBITOR; target: Human immunodeficiency virus type 1 reverse transcriptase"
+ },
+ "NCT04516057": {
+  "names_tried": [
+   "Nabilone",
+   "Cesamet"
+  ],
+  "molecules": [
+   {
+    "query": "Nabilone",
+    "chembl_id": "CHEMBL2218896",
+    "pref_name": "NABILONE",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Cannabinoid CB1 receptor agonist",
+      "action_type": "AGONIST",
+      "target_chembl_id": "CHEMBL218",
+      "target_name": "Cannabinoid receptor 1"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL2218896 NABILONE (matched record name 'Nabilone'; type Small molecule): mechanism of action: Cannabinoid CB1 receptor agonist; action type: AGONIST; target: Cannabinoid receptor 1"
+ },
+ "NCT04552795": {
+  "names_tried": [
+   "3TC",
+   "Epivir",
+   "lamivudine"
+  ],
+  "molecules": [
+   {
+    "query": "3TC",
+    "chembl_id": "CHEMBL141",
+    "pref_name": "LAMIVUDINE",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Human immunodeficiency virus type 1 reverse transcriptase inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL247",
+      "target_name": "Human immunodeficiency virus type 1 reverse transcriptase"
+     },
+     {
+      "mechanism_of_action": "DNA inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL2363048",
+      "target_name": "DNA"
+     },
+     {
+      "mechanism_of_action": "DNA inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL2363046",
+      "target_name": "DNA"
+     },
+     {
+      "mechanism_of_action": "DNA inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL2363047",
+      "target_name": "DNA"
+     },
+     {
+      "mechanism_of_action": "DNA polymerase/reverse transcriptase inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL2362994",
+      "target_name": "DNA polymerase/reverse transcriptase"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL141 LAMIVUDINE (matched record name '3TC'; type Small molecule): mechanism of action: Human immunodeficiency virus type 1 reverse transcriptase inhibitor; action type: INHIBITOR; target: Human immunodeficiency virus type 1 reverse transcriptase\nChEMBL CHEMBL141 LAMIVUDINE (matched record name '3TC'; type Small molecule): mechanism of action: DNA inhibitor; action type: INHIBITOR; target: DNA\nChEMBL CHEMBL141 LAMIVUDINE (matched record name '3TC'; type Small molecule): mechanism of action: DNA inhibitor; action type: INHIBITOR; target: DNA\nChEMBL CHEMBL141 LAMIVUDINE (matched record name '3TC'; type Small molecule): mechanism of action: DNA inhibitor; action type: INHIBITOR; target: DNA\nChEMBL CHEMBL141 LAMIVUDINE (matched record name '3TC'; type Small molecule): mechanism of action: DNA polymerase/reverse transcriptase inhibitor; action type: INHIBITOR; target: DNA polymerase/reverse transcriptase"
+ },
+ "NCT04570085": {
+  "names_tried": [
+   "Caffeine"
+  ],
+  "molecules": [
+   {
+    "query": "Caffeine",
+    "chembl_id": "CHEMBL113",
+    "pref_name": "CAFFEINE",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Adenosine receptor antagonist",
+      "action_type": "ANTAGONIST",
+      "target_chembl_id": "CHEMBL2111329",
+      "target_name": "Adenosine receptor"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL113 CAFFEINE (matched record name 'Caffeine'; type Small molecule): mechanism of action: Adenosine receptor antagonist; action type: ANTAGONIST; target: Adenosine receptor"
+ },
+ "NCT04592874": {
+  "names_tried": [
+   "AL002"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT04601038": {
+  "names_tried": [
+   "CORT108297"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT04619420": {
+  "names_tried": [
+   "JNJ-63733657"
+  ],
+  "molecules": [
+   {
+    "query": "JNJ-63733657",
+    "chembl_id": "CHEMBL4650402",
+    "pref_name": "POSDINEMAB",
+    "molecule_type": "Antibody",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Microtubule-associated protein tau inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL1293224",
+      "target_name": "Microtubule-associated protein tau"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL4650402 POSDINEMAB (matched record name 'JNJ-63733657'; type Antibody): mechanism of action: Microtubule-associated protein tau inhibitor; action type: INHIBITOR; target: Microtubule-associated protein tau"
+ },
+ "NCT04629495": {
+  "names_tried": [
+   "Rapamycin",
+   "Sirolimus",
+   "RAPA"
+  ],
+  "molecules": [
+   {
+    "query": "Rapamycin",
+    "chembl_id": "CHEMBL413",
+    "pref_name": "SIROLIMUS",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "FK506-binding protein 1A inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL1902",
+      "target_name": "Peptidyl-prolyl cis-trans isomerase FKBP1A"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL413 SIROLIMUS (matched record name 'Rapamycin'; type Small molecule): mechanism of action: FK506-binding protein 1A inhibitor; action type: INHIBITOR; target: Peptidyl-prolyl cis-trans isomerase FKBP1A"
+ },
+ "NCT04629547": {
+  "names_tried": [
+   "Suvorexant",
+   "Belsomra",
+   "inactive pill",
+   "sugar pill"
+  ],
+  "molecules": [
+   {
+    "query": "Suvorexant",
+    "chembl_id": "CHEMBL1083659",
+    "pref_name": "SUVOREXANT",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Orexin receptor antagonist",
+      "action_type": "ANTAGONIST",
+      "target_chembl_id": "CHEMBL3307226",
+      "target_name": "Orexin receptor"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL1083659 SUVOREXANT (matched record name 'Suvorexant'; type Small molecule): mechanism of action: Orexin receptor antagonist; action type: ANTAGONIST; target: Orexin receptor"
+ },
+ "NCT04639050": {
+  "names_tried": [
+   "RO7126209",
+   "Trontinemab",
+   "RG6102",
+   "RO727-5887",
+   "F01-01"
+  ],
+  "molecules": [
+   {
+    "query": "RO7126209",
+    "chembl_id": "CHEMBL5095377",
+    "pref_name": "TRONTINEMAB",
+    "molecule_type": "Antibody",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL5095377 TRONTINEMAB (matched record name 'RO7126209'; type Antibody): no mechanism annotated in ChEMBL"
+ },
+ "NCT04661280": {
+  "names_tried": [
+   "Donepezil",
+   "Aricept"
+  ],
+  "molecules": [
+   {
+    "query": "Donepezil",
+    "chembl_id": "CHEMBL502",
+    "pref_name": "DONEPEZIL",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL502 DONEPEZIL (matched record name 'Donepezil'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT04685590": {
+  "names_tried": [
+   "Dasatinib",
+   "Quercetin"
+  ],
+  "molecules": [
+   {
+    "query": "Dasatinib",
+    "chembl_id": "CHEMBL1421",
+    "pref_name": "DASATINIB ANHYDROUS",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Tyrosine-protein kinase ABL inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL1862",
+      "target_name": "Tyrosine-protein kinase ABL1"
+     },
+     {
+      "mechanism_of_action": "Platelet-derived growth factor receptor beta inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL1913",
+      "target_name": "Platelet-derived growth factor receptor beta"
+     },
+     {
+      "mechanism_of_action": "Stem cell growth factor receptor inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL1936",
+      "target_name": "Mast/stem cell growth factor receptor Kit"
+     },
+     {
+      "mechanism_of_action": "Ephrin type-A receptor 2 inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL2068",
+      "target_name": "Ephrin type-A receptor 2"
+     },
+     {
+      "mechanism_of_action": "SRC inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL2363074",
+      "target_name": "SRC"
+     },
+     {
+      "mechanism_of_action": "Bcr/Abl fusion protein inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL2096618",
+      "target_name": "Bcr/Abl fusion protein"
+     }
+    ]
+   },
+   {
+    "query": "Quercetin",
+    "chembl_id": "CHEMBL50",
+    "pref_name": "QUERCETIN",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL1421 DASATINIB ANHYDROUS (matched record name 'Dasatinib'; type Small molecule): mechanism of action: Tyrosine-protein kinase ABL inhibitor; action type: INHIBITOR; target: Tyrosine-protein kinase ABL1\nChEMBL CHEMBL1421 DASATINIB ANHYDROUS (matched record name 'Dasatinib'; type Small molecule): mechanism of action: Platelet-derived growth factor receptor beta inhibitor; action type: INHIBITOR; target: Platelet-derived growth factor receptor beta\nChEMBL CHEMBL1421 DASATINIB ANHYDROUS (matched record name 'Dasatinib'; type Small molecule): mechanism of action: Stem cell growth factor receptor inhibitor; action type: INHIBITOR; target: Mast/stem cell growth factor receptor Kit\nChEMBL CHEMBL1421 DASATINIB ANHYDROUS (matched record name 'Dasatinib'; type Small molecule): mechanism of action: Ephrin type-A receptor 2 inhibitor; action type: INHIBITOR; target: Ephrin type-A receptor 2\nChEMBL CHEMBL1421 DASATINIB ANHYDROUS (matched record name 'Dasatinib'; type Small molecule): mechanism of action: SRC inhibitor; action type: INHIBITOR; target: SRC\nChEMBL CHEMBL1421 DASATINIB ANHYDROUS (matched record name 'Dasatinib'; type Small molecule): mechanism of action: Bcr/Abl fusion protein inhibitor; action type: INHIBITOR; target: Bcr/Abl fusion protein\nChEMBL CHEMBL50 QUERCETIN (matched record name 'Quercetin'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT04693520": {
+  "names_tried": [
+   "ALZ-801"
+  ],
+  "molecules": [
+   {
+    "query": "ALZ-801",
+    "chembl_id": "CHEMBL4650301",
+    "pref_name": "VALILTRAMIPROSATE",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Amyloid-beta A4 protein stabiliser",
+      "action_type": "STABILISER",
+      "target_chembl_id": "CHEMBL2487",
+      "target_name": "Amyloid-beta precursor protein"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL4650301 VALILTRAMIPROSATE (matched record name 'ALZ-801'; type Small molecule): mechanism of action: Amyloid-beta A4 protein stabiliser; action type: STABILISER; target: Amyloid-beta precursor protein"
+ },
+ "NCT04770220": {
+  "names_tried": [
+   "Experimental: ALZ-801",
+   "valiltramiprosate",
+   "tramiprosate prodrug"
+  ],
+  "molecules": [
+   {
+    "query": "valiltramiprosate",
+    "chembl_id": "CHEMBL4650301",
+    "pref_name": "VALILTRAMIPROSATE",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Amyloid-beta A4 protein stabiliser",
+      "action_type": "STABILISER",
+      "target_chembl_id": "CHEMBL2487",
+      "target_name": "Amyloid-beta precursor protein"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL4650301 VALILTRAMIPROSATE (matched record name 'valiltramiprosate'; type Small molecule): mechanism of action: Amyloid-beta A4 protein stabiliser; action type: STABILISER; target: Amyloid-beta precursor protein"
+ },
+ "NCT04777396": {
+  "names_tried": [
+   "Semagludtide"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT04777409": {
+  "names_tried": [
+   "Semaglutide"
+  ],
+  "molecules": [
+   {
+    "query": "Semaglutide",
+    "chembl_id": "CHEMBL2108724",
+    "pref_name": "SEMAGLUTIDE",
+    "molecule_type": "Protein",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Glucagon-like peptide 1 receptor agonist",
+      "action_type": "AGONIST",
+      "target_chembl_id": "CHEMBL1784",
+      "target_name": "Glucagon-like peptide 1 receptor"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL2108724 SEMAGLUTIDE (matched record name 'Semaglutide'; type Protein): mechanism of action: Glucagon-like peptide 1 receptor agonist; action type: AGONIST; target: Glucagon-like peptide 1 receptor"
+ },
+ "NCT04780399": {
+  "names_tried": [
+   "Yangxue Qingnao pills"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT04785300": {
+  "names_tried": [
+   "Dasatinib",
+   "Quercetin"
+  ],
+  "molecules": [
+   {
+    "query": "Dasatinib",
+    "chembl_id": "CHEMBL1421",
+    "pref_name": "DASATINIB ANHYDROUS",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Tyrosine-protein kinase ABL inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL1862",
+      "target_name": "Tyrosine-protein kinase ABL1"
+     },
+     {
+      "mechanism_of_action": "Platelet-derived growth factor receptor beta inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL1913",
+      "target_name": "Platelet-derived growth factor receptor beta"
+     },
+     {
+      "mechanism_of_action": "Stem cell growth factor receptor inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL1936",
+      "target_name": "Mast/stem cell growth factor receptor Kit"
+     },
+     {
+      "mechanism_of_action": "Ephrin type-A receptor 2 inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL2068",
+      "target_name": "Ephrin type-A receptor 2"
+     },
+     {
+      "mechanism_of_action": "SRC inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL2363074",
+      "target_name": "SRC"
+     },
+     {
+      "mechanism_of_action": "Bcr/Abl fusion protein inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL2096618",
+      "target_name": "Bcr/Abl fusion protein"
+     }
+    ]
+   },
+   {
+    "query": "Quercetin",
+    "chembl_id": "CHEMBL50",
+    "pref_name": "QUERCETIN",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL1421 DASATINIB ANHYDROUS (matched record name 'Dasatinib'; type Small molecule): mechanism of action: Tyrosine-protein kinase ABL inhibitor; action type: INHIBITOR; target: Tyrosine-protein kinase ABL1\nChEMBL CHEMBL1421 DASATINIB ANHYDROUS (matched record name 'Dasatinib'; type Small molecule): mechanism of action: Platelet-derived growth factor receptor beta inhibitor; action type: INHIBITOR; target: Platelet-derived growth factor receptor beta\nChEMBL CHEMBL1421 DASATINIB ANHYDROUS (matched record name 'Dasatinib'; type Small molecule): mechanism of action: Stem cell growth factor receptor inhibitor; action type: INHIBITOR; target: Mast/stem cell growth factor receptor Kit\nChEMBL CHEMBL1421 DASATINIB ANHYDROUS (matched record name 'Dasatinib'; type Small molecule): mechanism of action: Ephrin type-A receptor 2 inhibitor; action type: INHIBITOR; target: Ephrin type-A receptor 2\nChEMBL CHEMBL1421 DASATINIB ANHYDROUS (matched record name 'Dasatinib'; type Small molecule): mechanism of action: SRC inhibitor; action type: INHIBITOR; target: SRC\nChEMBL CHEMBL1421 DASATINIB ANHYDROUS (matched record name 'Dasatinib'; type Small molecule): mechanism of action: Bcr/Abl fusion protein inhibitor; action type: INHIBITOR; target: Bcr/Abl fusion protein\nChEMBL CHEMBL50 QUERCETIN (matched record name 'Quercetin'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT04795466": {
+  "names_tried": [
+   "Canakinumab",
+   "ACZ885"
+  ],
+  "molecules": [
+   {
+    "query": "Canakinumab",
+    "chembl_id": "CHEMBL1201834",
+    "pref_name": "CANAKINUMAB",
+    "molecule_type": "Antibody",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Interleukin-1 beta inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL1909490",
+      "target_name": "Interleukin-1 beta"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL1201834 CANAKINUMAB (matched record name 'Canakinumab'; type Antibody): mechanism of action: Interleukin-1 beta inhibitor; action type: INHIBITOR; target: Interleukin-1 beta"
+ },
+ "NCT04804241": {
+  "names_tried": [
+   "Senicapoc",
+   "TRAM-34"
+  ],
+  "molecules": [
+   {
+    "query": "Senicapoc",
+    "chembl_id": "CHEMBL405821",
+    "pref_name": "SENICAPOC",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Intermediate conductance calcium-activated potassium channel protein 4 blocker",
+      "action_type": "BLOCKER",
+      "target_chembl_id": "CHEMBL4305",
+      "target_name": "Intermediate conductance calcium-activated potassium channel protein 4"
+     }
+    ]
+   },
+   {
+    "query": "TRAM-34",
+    "chembl_id": "CHEMBL498270",
+    "pref_name": null,
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL405821 SENICAPOC (matched record name 'Senicapoc'; type Small molecule): mechanism of action: Intermediate conductance calcium-activated potassium channel protein 4 blocker; action type: BLOCKER; target: Intermediate conductance calcium-activated potassium channel protein 4\nChEMBL CHEMBL498270 None (matched record name 'TRAM-34'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT04838301": {
+  "names_tried": [
+   "Allopregnanolone",
+   "Allo"
+  ],
+  "molecules": [
+   {
+    "query": "Allopregnanolone",
+    "chembl_id": "CHEMBL207538",
+    "pref_name": "BREXANOLONE",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "GABA-A receptor; anion channel positive allosteric modulator",
+      "action_type": "POSITIVE ALLOSTERIC MODULATOR",
+      "target_chembl_id": "CHEMBL2093872",
+      "target_name": "GABA-A receptor; anion channel"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL207538 BREXANOLONE (matched record name 'Allopregnanolone'; type Small molecule): mechanism of action: GABA-A receptor; anion channel positive allosteric modulator; action type: POSITIVE ALLOSTERIC MODULATOR; target: GABA-A receptor; anion channel"
+ },
+ "NCT04867616": {
+  "names_tried": [
+   "Bepranemab"
+  ],
+  "molecules": [
+   {
+    "query": "Bepranemab",
+    "chembl_id": "CHEMBL4594612",
+    "pref_name": "BEPRANEMAB",
+    "molecule_type": "Antibody",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Microtubule-associated protein tau inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL1293224",
+      "target_name": "Microtubule-associated protein tau"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL4594612 BEPRANEMAB (matched record name 'Bepranemab'; type Antibody): mechanism of action: Microtubule-associated protein tau inhibitor; action type: INHIBITOR; target: Microtubule-associated protein tau"
+ },
+ "NCT04886063": {
+  "names_tried": [
+   "ATH-1017"
+  ],
+  "molecules": [
+   {
+    "query": "ATH-1017",
+    "chembl_id": "CHEMBL5095419",
+    "pref_name": "FOSGONIMETON",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL5095419 FOSGONIMETON (matched record name 'ATH-1017'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT04902703": {
+  "names_tried": [
+   "Sargramostim",
+   "Leukine",
+   "Granulocyte Macrophage Colony Stimulating Factor",
+   "Sterile solution of sodium chloride in water"
+  ],
+  "molecules": [
+   {
+    "query": "Sargramostim",
+    "chembl_id": "CHEMBL1201670",
+    "pref_name": "SARGRAMOSTIM",
+    "molecule_type": "Protein",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Granulocyte-macrophage colony-stimulating factor receptor agonist",
+      "action_type": "AGONIST",
+      "target_chembl_id": "CHEMBL2364169",
+      "target_name": "Granulocyte-macrophage colony-stimulating factor receptor"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL1201670 SARGRAMOSTIM (matched record name 'Sargramostim'; type Protein): mechanism of action: Granulocyte-macrophage colony-stimulating factor receptor agonist; action type: AGONIST; target: Granulocyte-macrophage colony-stimulating factor receptor"
+ },
+ "NCT04947553": {
+  "names_tried": [
+   "AXS-05"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT04971733": {
+  "names_tried": [
+   "E2814"
+  ],
+  "molecules": [
+   {
+    "query": "E2814",
+    "chembl_id": "CHEMBL6068452",
+    "pref_name": "ETALANETUG",
+    "molecule_type": "Antibody",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL6068452 ETALANETUG (matched record name 'E2814'; type Antibody): no mechanism annotated in ChEMBL"
+ },
+ "NCT04994483": {
+  "names_tried": [
+   "Simufilam",
+   "PTI-125"
+  ],
+  "molecules": [
+   {
+    "query": "Simufilam",
+    "chembl_id": "CHEMBL4650230",
+    "pref_name": "SIMUFILAM",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Filamin-A positive modulator",
+      "action_type": "POSITIVE MODULATOR",
+      "target_chembl_id": "CHEMBL4804243",
+      "target_name": "Filamin-A"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL4650230 SIMUFILAM (matched record name 'Simufilam'; type Small molecule): mechanism of action: Filamin-A positive modulator; action type: POSITIVE MODULATOR; target: Filamin-A"
+ },
+ "NCT05004688": {
+  "names_tried": [
+   "Biological",
+   "Vaccine: Bacillus Calmette-Guerin",
+   "BCG"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05006599": {
+  "names_tried": [
+   "Insulin",
+   "Insulin Diluent"
+  ],
+  "molecules": [
+   {
+    "query": "Insulin",
+    "chembl_id": "CHEMBL1201631",
+    "pref_name": "INSULIN HUMAN",
+    "molecule_type": "Protein",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Insulin receptor agonist",
+      "action_type": "AGONIST",
+      "target_chembl_id": "CHEMBL1981",
+      "target_name": "Insulin receptor"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL1201631 INSULIN HUMAN (matched record name 'Insulin'; type Protein): mechanism of action: Insulin receptor agonist; action type: AGONIST; target: Insulin receptor"
+ },
+ "NCT05026177": {
+  "names_tried": [
+   "Simufilam",
+   "PTI-125"
+  ],
+  "molecules": [
+   {
+    "query": "Simufilam",
+    "chembl_id": "CHEMBL4650230",
+    "pref_name": "SIMUFILAM",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Filamin-A positive modulator",
+      "action_type": "POSITIVE MODULATOR",
+      "target_chembl_id": "CHEMBL4804243",
+      "target_name": "Filamin-A"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL4650230 SIMUFILAM (matched record name 'Simufilam'; type Small molecule): mechanism of action: Filamin-A positive modulator; action type: POSITIVE MODULATOR; target: Filamin-A"
+ },
+ "NCT05026866": {
+  "names_tried": [
+   "Donanemab",
+   "LY3002813"
+  ],
+  "molecules": [
+   {
+    "query": "Donanemab",
+    "chembl_id": "CHEMBL4297245",
+    "pref_name": "DONANEMAB",
+    "molecule_type": "Antibody",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Amyloid-beta A4 protein disrupting agent",
+      "action_type": "DISRUPTING AGENT",
+      "target_chembl_id": "CHEMBL2487",
+      "target_name": "Amyloid-beta precursor protein"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL4297245 DONANEMAB (matched record name 'Donanemab'; type Antibody): mechanism of action: Amyloid-beta A4 protein disrupting agent; action type: DISRUPTING AGENT; target: Amyloid-beta precursor protein"
+ },
+ "NCT05040321": {
+  "names_tried": [
+   "MIB-626"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05063539": {
+  "names_tried": [
+   "LY3372689"
+  ],
+  "molecules": [
+   {
+    "query": "LY3372689",
+    "chembl_id": "CHEMBL5095251",
+    "pref_name": "CEPEROGNASTAT",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL5095251 CEPEROGNASTAT (matched record name 'LY3372689'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT05063851": {
+  "names_tried": [
+   "Memantine Hydrochloride Tablets"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05068830": {
+  "names_tried": [
+   "ExPlas",
+   "Octaplasma"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05081219": {
+  "names_tried": [
+   "Insulin",
+   "Empagliflozin"
+  ],
+  "molecules": [
+   {
+    "query": "Insulin",
+    "chembl_id": "CHEMBL1201631",
+    "pref_name": "INSULIN HUMAN",
+    "molecule_type": "Protein",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Insulin receptor agonist",
+      "action_type": "AGONIST",
+      "target_chembl_id": "CHEMBL1981",
+      "target_name": "Insulin receptor"
+     }
+    ]
+   },
+   {
+    "query": "Empagliflozin",
+    "chembl_id": "CHEMBL2107830",
+    "pref_name": "EMPAGLIFLOZIN",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Sodium/glucose cotransporter 2 inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL3884",
+      "target_name": "Sodium/glucose cotransporter 2"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL1201631 INSULIN HUMAN (matched record name 'Insulin'; type Protein): mechanism of action: Insulin receptor agonist; action type: AGONIST; target: Insulin receptor\nChEMBL CHEMBL2107830 EMPAGLIFLOZIN (matched record name 'Empagliflozin'; type Small molecule): mechanism of action: Sodium/glucose cotransporter 2 inhibitor; action type: INHIBITOR; target: Sodium/glucose cotransporter 2"
+ },
+ "NCT05104463": {
+  "names_tried": [],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05143528": {
+  "names_tried": [
+   "Nilotinib BE"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05183516": {
+  "names_tried": [
+   "tetanus toxoid",
+   "reduced diphtheria toxoid",
+   "acellular pertussis vaccine",
+   "Tdap"
+  ],
+  "molecules": [
+   {
+    "query": "tetanus toxoid",
+    "chembl_id": "CHEMBL2108875",
+    "pref_name": "TETANUS TOXOID",
+    "molecule_type": "Vaccine component",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Tetanus toxoid vaccine antigen",
+      "action_type": "VACCINE ANTIGEN",
+      "target_chembl_id": "CHEMBL5500295",
+      "target_name": "Tetanus toxoid"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL2108875 TETANUS TOXOID (matched record name 'tetanus toxoid'; type Vaccine component): mechanism of action: Tetanus toxoid vaccine antigen; action type: VACCINE ANTIGEN; target: Tetanus toxoid"
+ },
+ "NCT05189106": {
+  "names_tried": [
+   "Baricitinib",
+   "Olumiant",
+   "INCB28050",
+   "LY3009104"
+  ],
+  "molecules": [
+   {
+    "query": "Baricitinib",
+    "chembl_id": "CHEMBL2105759",
+    "pref_name": "BARICITINIB",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Tyrosine-protein kinase JAK1 inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL2835",
+      "target_name": "Tyrosine-protein kinase JAK1"
+     },
+     {
+      "mechanism_of_action": "Tyrosine-protein kinase JAK2 inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL2971",
+      "target_name": "Tyrosine-protein kinase JAK2"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL2105759 BARICITINIB (matched record name 'Baricitinib'; type Small molecule): mechanism of action: Tyrosine-protein kinase JAK1 inhibitor; action type: INHIBITOR; target: Tyrosine-protein kinase JAK1\nChEMBL CHEMBL2105759 BARICITINIB (matched record name 'Baricitinib'; type Small molecule): mechanism of action: Tyrosine-protein kinase JAK2 inhibitor; action type: INHIBITOR; target: Tyrosine-protein kinase JAK2"
+ },
+ "NCT05189210": {
+  "names_tried": [
+   "GV1001",
+   "Tertomotide"
+  ],
+  "molecules": [
+   {
+    "query": "GV1001",
+    "chembl_id": "CHEMBL2108308",
+    "pref_name": "TERTOMOTIDE",
+    "molecule_type": "Protein",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL2108308 TERTOMOTIDE (matched record name 'GV1001'; type Protein): no mechanism annotated in ChEMBL"
+ },
+ "NCT05194163": {
+  "names_tried": [
+   "MW150",
+   "MW01-18-150SRM"
+  ],
+  "molecules": [
+   {
+    "query": "MW150",
+    "chembl_id": "CHEMBL4129018",
+    "pref_name": "MW-150",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL4129018 MW-150 (matched record name 'MW150'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT05231785": {
+  "names_tried": [
+   "ALN-APP",
+   "mivelsiran"
+  ],
+  "molecules": [
+   {
+    "query": "mivelsiran",
+    "chembl_id": "CHEMBL5314850",
+    "pref_name": "MIVELSIRAN",
+    "molecule_type": "Oligonucleotide",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL5314850 MIVELSIRAN (matched record name 'mivelsiran'; type Oligonucleotide): no mechanism annotated in ChEMBL"
+ },
+ "NCT05239390": {
+  "names_tried": [
+   "SCI -110",
+   "Dronabinol",
+   "PEA"
+  ],
+  "molecules": [
+   {
+    "query": "Dronabinol",
+    "chembl_id": "CHEMBL465",
+    "pref_name": "DRONABINOL",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Cannabinoid CB1 receptor agonist",
+      "action_type": "AGONIST",
+      "target_chembl_id": "CHEMBL218",
+      "target_name": "Cannabinoid receptor 1"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL465 DRONABINOL (matched record name 'Dronabinol'; type Small molecule): mechanism of action: Cannabinoid CB1 receptor agonist; action type: AGONIST; target: Cannabinoid receptor 1"
+ },
+ "NCT05267535": {
+  "names_tried": [
+   "Piromelatine",
+   "Neu-P11"
+  ],
+  "molecules": [
+   {
+    "query": "Piromelatine",
+    "chembl_id": "CHEMBL4297523",
+    "pref_name": "PIROMELATINE",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Melatonin receptor agonist",
+      "action_type": "AGONIST",
+      "target_chembl_id": "CHEMBL2094268",
+      "target_name": "Melatonin receptor"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL4297523 PIROMELATINE (matched record name 'Piromelatine'; type Small molecule): mechanism of action: Melatonin receptor agonist; action type: AGONIST; target: Melatonin receptor"
+ },
+ "NCT05269173": {
+  "names_tried": [
+   "Flos gossypii flavonoids tablet"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05269394": {
+  "names_tried": [
+   "E2814",
+   "Lecanemab",
+   "BAN2401"
+  ],
+  "molecules": [
+   {
+    "query": "E2814",
+    "chembl_id": "CHEMBL6068452",
+    "pref_name": "ETALANETUG",
+    "molecule_type": "Antibody",
+    "mechanisms": []
+   },
+   {
+    "query": "Lecanemab",
+    "chembl_id": "CHEMBL3833321",
+    "pref_name": "LECANEMAB",
+    "molecule_type": "Antibody",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Amyloid-beta A4 protein inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL2487",
+      "target_name": "Amyloid-beta precursor protein"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL6068452 ETALANETUG (matched record name 'E2814'; type Antibody): no mechanism annotated in ChEMBL\nChEMBL CHEMBL3833321 LECANEMAB (matched record name 'Lecanemab'; type Antibody): mechanism of action: Amyloid-beta A4 protein inhibitor; action type: INHIBITOR; target: Amyloid-beta precursor protein"
+ },
+ "NCT05282550": {
+  "names_tried": [
+   "Trazodone",
+   "Desyrel"
+  ],
+  "molecules": [
+   {
+    "query": "Trazodone",
+    "chembl_id": "CHEMBL621",
+    "pref_name": "TRAZODONE",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL621 TRAZODONE (matched record name 'Trazodone'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT05291234": {
+  "names_tried": [
+   "ABBV-916"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05303701": {
+  "names_tried": [
+   "GV1001",
+   "Tertomotide"
+  ],
+  "molecules": [
+   {
+    "query": "GV1001",
+    "chembl_id": "CHEMBL2108308",
+    "pref_name": "TERTOMOTIDE",
+    "molecule_type": "Protein",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL2108308 TERTOMOTIDE (matched record name 'GV1001'; type Protein): no mechanism annotated in ChEMBL"
+ },
+ "NCT05307692": {
+  "names_tried": [
+   "Seltorexant",
+   "JNJ-42847922"
+  ],
+  "molecules": [
+   {
+    "query": "Seltorexant",
+    "chembl_id": "CHEMBL3597971",
+    "pref_name": "SELTOREXANT",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Orexin receptor 2 antagonist",
+      "action_type": "ANTAGONIST",
+      "target_chembl_id": "CHEMBL4792",
+      "target_name": "Orexin receptor type 2"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL3597971 SELTOREXANT (matched record name 'Seltorexant'; type Small molecule): mechanism of action: Orexin receptor 2 antagonist; action type: ANTAGONIST; target: Orexin receptor type 2"
+ },
+ "NCT05310071": {
+  "names_tried": [
+   "Aducanumab",
+   "BIIB037",
+   "Aducanumab-avwa",
+   "Aduhelm"
+  ],
+  "molecules": [
+   {
+    "query": "Aducanumab",
+    "chembl_id": "CHEMBL3039540",
+    "pref_name": "ADUCANUMAB",
+    "molecule_type": "Antibody",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Amyloid-beta A4 protein binding agent",
+      "action_type": "BINDING AGENT",
+      "target_chembl_id": "CHEMBL2487",
+      "target_name": "Amyloid-beta precursor protein"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL3039540 ADUCANUMAB (matched record name 'Aducanumab'; type Antibody): mechanism of action: Amyloid-beta A4 protein binding agent; action type: BINDING AGENT; target: Amyloid-beta precursor protein"
+ },
+ "NCT05318976": {
+  "names_tried": [
+   "XPro1595",
+   "INB03",
+   "XPro\u2122",
+   "XENP1595",
+   "DN-TNF"
+  ],
+  "molecules": [
+   {
+    "query": "XPro1595",
+    "chembl_id": "CHEMBL4802208",
+    "pref_name": "PEGIPANERMIN",
+    "molecule_type": "Protein",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL4802208 PEGIPANERMIN (matched record name 'XPro1595'; type Protein): no mechanism annotated in ChEMBL"
+ },
+ "NCT05323812": {
+  "names_tried": [
+   "TW001",
+   "Edaravone"
+  ],
+  "molecules": [
+   {
+    "query": "Edaravone",
+    "chembl_id": "CHEMBL290916",
+    "pref_name": "EDARAVONE",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Unknown",
+      "action_type": null,
+      "target_chembl_id": null,
+      "target_name": null
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL290916 EDARAVONE (matched record name 'Edaravone'; type Small molecule): mechanism of action: Unknown; action type: None; target: None"
+ },
+ "NCT05328115": {
+  "names_tried": [
+   "ALZ-101"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05344989": {
+  "names_tried": [
+   "APNmAb005"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05345509": {
+  "names_tried": [
+   "Aricept Tablet",
+   "IVL3003"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05352763": {
+  "names_tried": [
+   "simufilam",
+   "PTI-125"
+  ],
+  "molecules": [
+   {
+    "query": "simufilam",
+    "chembl_id": "CHEMBL4650230",
+    "pref_name": "SIMUFILAM",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Filamin-A positive modulator",
+      "action_type": "POSITIVE MODULATOR",
+      "target_chembl_id": "CHEMBL4804243",
+      "target_name": "Filamin-A"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL4650230 SIMUFILAM (matched record name 'simufilam'; type Small molecule): mechanism of action: Filamin-A positive modulator; action type: POSITIVE MODULATOR; target: Filamin-A"
+ },
+ "NCT05386914": {
+  "names_tried": [
+   "Sirolimus"
+  ],
+  "molecules": [
+   {
+    "query": "Sirolimus",
+    "chembl_id": "CHEMBL413",
+    "pref_name": "SIROLIMUS",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "FK506-binding protein 1A inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL1902",
+      "target_name": "Peptidyl-prolyl cis-trans isomerase FKBP1A"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL413 SIROLIMUS (matched record name 'Sirolimus'; type Small molecule): mechanism of action: FK506-binding protein 1A inhibitor; action type: INHIBITOR; target: Peptidyl-prolyl cis-trans isomerase FKBP1A"
+ },
+ "NCT05397639": {
+  "names_tried": [
+   "Masupirdine",
+   "SUVN-502"
+  ],
+  "molecules": [
+   {
+    "query": "Masupirdine",
+    "chembl_id": "CHEMBL4117187",
+    "pref_name": "MASUPIRDINE",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Serotonin 6 (5-HT6) receptor antagonist",
+      "action_type": "ANTAGONIST",
+      "target_chembl_id": "CHEMBL3371",
+      "target_name": "5-hydroxytryptamine receptor 6"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL4117187 MASUPIRDINE (matched record name 'Masupirdine'; type Small molecule): mechanism of action: Serotonin 6 (5-HT6) receptor antagonist; action type: ANTAGONIST; target: 5-hydroxytryptamine receptor 6"
+ },
+ "NCT05399888": {
+  "names_tried": [
+   "Diranersen",
+   "ISIS 814907",
+   "BIIB080"
+  ],
+  "molecules": [
+   {
+    "query": "BIIB080",
+    "chembl_id": "CHEMBL5315012",
+    "pref_name": "BIIB-080",
+    "molecule_type": "Unknown",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL5315012 BIIB-080 (matched record name 'BIIB080'; type Unknown): no mechanism annotated in ChEMBL"
+ },
+ "NCT05400330": {
+  "names_tried": [
+   "LX1001",
+   "AAVrh.10hAPOE2"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05413655": {
+  "names_tried": [
+   "EX039"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05422885": {
+  "names_tried": [
+   "Dasatinib",
+   "Sprycel",
+   "Quercetin"
+  ],
+  "molecules": [
+   {
+    "query": "Dasatinib",
+    "chembl_id": "CHEMBL1421",
+    "pref_name": "DASATINIB ANHYDROUS",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Tyrosine-protein kinase ABL inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL1862",
+      "target_name": "Tyrosine-protein kinase ABL1"
+     },
+     {
+      "mechanism_of_action": "Platelet-derived growth factor receptor beta inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL1913",
+      "target_name": "Platelet-derived growth factor receptor beta"
+     },
+     {
+      "mechanism_of_action": "Stem cell growth factor receptor inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL1936",
+      "target_name": "Mast/stem cell growth factor receptor Kit"
+     },
+     {
+      "mechanism_of_action": "Ephrin type-A receptor 2 inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL2068",
+      "target_name": "Ephrin type-A receptor 2"
+     },
+     {
+      "mechanism_of_action": "SRC inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL2363074",
+      "target_name": "SRC"
+     },
+     {
+      "mechanism_of_action": "Bcr/Abl fusion protein inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL2096618",
+      "target_name": "Bcr/Abl fusion protein"
+     }
+    ]
+   },
+   {
+    "query": "Quercetin",
+    "chembl_id": "CHEMBL50",
+    "pref_name": "QUERCETIN",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL1421 DASATINIB ANHYDROUS (matched record name 'Dasatinib'; type Small molecule): mechanism of action: Tyrosine-protein kinase ABL inhibitor; action type: INHIBITOR; target: Tyrosine-protein kinase ABL1\nChEMBL CHEMBL1421 DASATINIB ANHYDROUS (matched record name 'Dasatinib'; type Small molecule): mechanism of action: Platelet-derived growth factor receptor beta inhibitor; action type: INHIBITOR; target: Platelet-derived growth factor receptor beta\nChEMBL CHEMBL1421 DASATINIB ANHYDROUS (matched record name 'Dasatinib'; type Small molecule): mechanism of action: Stem cell growth factor receptor inhibitor; action type: INHIBITOR; target: Mast/stem cell growth factor receptor Kit\nChEMBL CHEMBL1421 DASATINIB ANHYDROUS (matched record name 'Dasatinib'; type Small molecule): mechanism of action: Ephrin type-A receptor 2 inhibitor; action type: INHIBITOR; target: Ephrin type-A receptor 2\nChEMBL CHEMBL1421 DASATINIB ANHYDROUS (matched record name 'Dasatinib'; type Small molecule): mechanism of action: SRC inhibitor; action type: INHIBITOR; target: SRC\nChEMBL CHEMBL1421 DASATINIB ANHYDROUS (matched record name 'Dasatinib'; type Small molecule): mechanism of action: Bcr/Abl fusion protein inhibitor; action type: INHIBITOR; target: Bcr/Abl fusion protein\nChEMBL CHEMBL50 QUERCETIN (matched record name 'Quercetin'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT05423522": {
+  "names_tried": [
+   "NanoLithium\u00ae NP03"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05462106": {
+  "names_tried": [
+   "ACI-24.060 at Dose A in Study Part 1a",
+   "ACI-24.060 at Dose B in Study Part 1a",
+   "ACI-24.060 at Dose C in Study Part 1a",
+   "ACI-24.060",
+   "an additional adjuvant at Dose D in Study Part 1b",
+   "ACI-24.060 at Dose A in Study Part 2",
+   "ACI-24.060 at Dose B in Study Part 2",
+   "ACI-24.060 at Dose C in Study Part 2",
+   "an additional adjuvant at Dose E in Study Part 1b"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05463731": {
+  "names_tried": [
+   "Remternetug",
+   "LY3372993"
+  ],
+  "molecules": [
+   {
+    "query": "Remternetug",
+    "chembl_id": "CHEMBL5095484",
+    "pref_name": "REMTERNETUG",
+    "molecule_type": "Antibody",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL5095484 REMTERNETUG (matched record name 'Remternetug'; type Antibody): no mechanism annotated in ChEMBL"
+ },
+ "NCT05466422": {
+  "names_tried": [
+   "MK-2214"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05468073": {
+  "names_tried": [
+   "Proleukin",
+   "Interleukin 2",
+   "Sodium chloride solution"
+  ],
+  "molecules": [
+   {
+    "query": "Proleukin",
+    "chembl_id": "CHEMBL1201438",
+    "pref_name": "ALDESLEUKIN",
+    "molecule_type": "Protein",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Interleukin-2 receptor agonist",
+      "action_type": "AGONIST",
+      "target_chembl_id": "CHEMBL2364167",
+      "target_name": "Interleukin-2 receptor"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL1201438 ALDESLEUKIN (matched record name 'Proleukin'; type Protein): mechanism of action: Interleukin-2 receptor agonist; action type: AGONIST; target: Interleukin-2 receptor"
+ },
+ "NCT05469360": {
+  "names_tried": [
+   "NIO752"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05476783": {
+  "names_tried": [
+   "TB006",
+   "oloctinebart"
+  ],
+  "molecules": [
+   {
+    "query": "oloctinebart",
+    "chembl_id": "CHEMBL5314759",
+    "pref_name": "OLOCTINEBART",
+    "molecule_type": "Antibody",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL5314759 OLOCTINEBART (matched record name 'oloctinebart'; type Antibody): no mechanism annotated in ChEMBL"
+ },
+ "NCT05478031": {
+  "names_tried": [
+   "REM0046127 High Dose",
+   "REM0046127 Low Dose"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05508789": {
+  "names_tried": [
+   "Donanemab"
+  ],
+  "molecules": [
+   {
+    "query": "Donanemab",
+    "chembl_id": "CHEMBL4297245",
+    "pref_name": "DONANEMAB",
+    "molecule_type": "Antibody",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Amyloid-beta A4 protein disrupting agent",
+      "action_type": "DISRUPTING AGENT",
+      "target_chembl_id": "CHEMBL2487",
+      "target_name": "Amyloid-beta precursor protein"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL4297245 DONANEMAB (matched record name 'Donanemab'; type Antibody): mechanism of action: Amyloid-beta A4 protein disrupting agent; action type: DISRUPTING AGENT; target: Amyloid-beta precursor protein"
+ },
+ "NCT05511363": {
+  "names_tried": [
+   "KarXT"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05522387": {
+  "names_tried": [
+   "XPro1595",
+   "INB03",
+   "XPro\u2122",
+   "XENP1595",
+   "DN-TNF"
+  ],
+  "molecules": [
+   {
+    "query": "XPro1595",
+    "chembl_id": "CHEMBL4802208",
+    "pref_name": "PEGIPANERMIN",
+    "molecule_type": "Protein",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL4802208 PEGIPANERMIN (matched record name 'XPro1595'; type Protein): no mechanism annotated in ChEMBL"
+ },
+ "NCT05531526": {
+  "names_tried": [
+   "AR1001"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05531656": {
+  "names_tried": [
+   "CT1812",
+   "Study Drug Active"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05538507": {
+  "names_tried": [
+   "smart soup",
+   "traditional chinese medicine",
+   "Donepezil",
+   "donepezil pill",
+   "Memantine",
+   "Memantine Pill"
+  ],
+  "molecules": [
+   {
+    "query": "Donepezil",
+    "chembl_id": "CHEMBL502",
+    "pref_name": "DONEPEZIL",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   },
+   {
+    "query": "Memantine",
+    "chembl_id": "CHEMBL807",
+    "pref_name": "MEMANTINE",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL502 DONEPEZIL (matched record name 'Donepezil'; type Small molecule): no mechanism annotated in ChEMBL\nChEMBL CHEMBL807 MEMANTINE (matched record name 'Memantine'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT05543681": {
+  "names_tried": [
+   "IGC-AD1-Active",
+   "Active"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05551741": {
+  "names_tried": [
+   "IBC-Ab002"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05552157": {
+  "names_tried": [
+   "Remternetug"
+  ],
+  "molecules": [
+   {
+    "query": "Remternetug",
+    "chembl_id": "CHEMBL5095484",
+    "pref_name": "REMTERNETUG",
+    "molecule_type": "Antibody",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL5095484 REMTERNETUG (matched record name 'Remternetug'; type Antibody): no mechanism annotated in ChEMBL"
+ },
+ "NCT05557409": {
+  "names_tried": [
+   "AXS-05"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05564169": {
+  "names_tried": [
+   "Masitinib",
+   "AB1010"
+  ],
+  "molecules": [
+   {
+    "query": "Masitinib",
+    "chembl_id": "CHEMBL1908391",
+    "pref_name": "MASITINIB",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Fibroblast growth factor receptor 3 inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL2742",
+      "target_name": "Fibroblast growth factor receptor 3"
+     },
+     {
+      "mechanism_of_action": "Stem cell growth factor receptor inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL1936",
+      "target_name": "Mast/stem cell growth factor receptor Kit"
+     },
+     {
+      "mechanism_of_action": "Platelet-derived growth factor receptor inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL2095189",
+      "target_name": "Platelet-derived growth factor receptor"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL1908391 MASITINIB (matched record name 'Masitinib'; type Small molecule): mechanism of action: Fibroblast growth factor receptor 3 inhibitor; action type: INHIBITOR; target: Fibroblast growth factor receptor 3\nChEMBL CHEMBL1908391 MASITINIB (matched record name 'Masitinib'; type Small molecule): mechanism of action: Stem cell growth factor receptor inhibitor; action type: INHIBITOR; target: Mast/stem cell growth factor receptor Kit\nChEMBL CHEMBL1908391 MASITINIB (matched record name 'Masitinib'; type Small molecule): mechanism of action: Platelet-derived growth factor receptor inhibitor; action type: INHIBITOR; target: Platelet-derived growth factor receptor"
+ },
+ "NCT05575076": {
+  "names_tried": [
+   "Simufilam",
+   "PTI-125"
+  ],
+  "molecules": [
+   {
+    "query": "Simufilam",
+    "chembl_id": "CHEMBL4650230",
+    "pref_name": "SIMUFILAM",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Filamin-A positive modulator",
+      "action_type": "POSITIVE MODULATOR",
+      "target_chembl_id": "CHEMBL4804243",
+      "target_name": "Filamin-A"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL4650230 SIMUFILAM (matched record name 'Simufilam'; type Small molecule): mechanism of action: Filamin-A positive modulator; action type: POSITIVE MODULATOR; target: Filamin-A"
+ },
+ "NCT05578443": {
+  "names_tried": [],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05591027": {
+  "names_tried": [
+   "Centella asiatica product",
+   "CAP"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05592678": {
+  "names_tried": [],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05606341": {
+  "names_tried": [
+   "CpG1018"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05607615": {
+  "names_tried": [
+   "Hydroxypropyl Beta Cyclodextrin",
+   "Trappsol Cyclo"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05617508": {
+  "names_tried": [],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05619692": {
+  "names_tried": [
+   "SAGE-718"
+  ],
+  "molecules": [
+   {
+    "query": "SAGE-718",
+    "chembl_id": "CHEMBL5095095",
+    "pref_name": "DALZANEMDOR",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL5095095 DALZANEMDOR (matched record name 'SAGE-718'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT05642429": {
+  "names_tried": [
+   "AV-1959D"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05644977": {
+  "names_tried": [
+   "Emraclidine",
+   "CVL-231",
+   "PF-06852231"
+  ],
+  "molecules": [
+   {
+    "query": "Emraclidine",
+    "chembl_id": "CHEMBL5314557",
+    "pref_name": "EMRACLIDINE",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL5314557 EMRACLIDINE (matched record name 'Emraclidine'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT05647473": {
+  "names_tried": [
+   "add-on low dose Astragalus",
+   "add-on high dose Astragalus"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05670912": {
+  "names_tried": [
+   "Wei Li Bai capsules"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05686044": {
+  "names_tried": [
+   "Buntanetap",
+   "Posiphen",
+   "Posiphen Tartrate"
+  ],
+  "molecules": [
+   {
+    "query": "Buntanetap",
+    "chembl_id": "CHEMBL4297417",
+    "pref_name": "BUNTANETAP",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL4297417 BUNTANETAP (matched record name 'Buntanetap'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT05696483": {
+  "names_tried": [
+   "OLX-07010 Active"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05738486": {
+  "names_tried": [
+   "Donanemab",
+   "LY3002813",
+   "Dexamethasone"
+  ],
+  "molecules": [
+   {
+    "query": "Donanemab",
+    "chembl_id": "CHEMBL4297245",
+    "pref_name": "DONANEMAB",
+    "molecule_type": "Antibody",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Amyloid-beta A4 protein disrupting agent",
+      "action_type": "DISRUPTING AGENT",
+      "target_chembl_id": "CHEMBL2487",
+      "target_name": "Amyloid-beta precursor protein"
+     }
+    ]
+   },
+   {
+    "query": "Dexamethasone",
+    "chembl_id": "CHEMBL384467",
+    "pref_name": "DEXAMETHASONE",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Glucocorticoid receptor agonist",
+      "action_type": "AGONIST",
+      "target_chembl_id": "CHEMBL2034",
+      "target_name": "Glucocorticoid receptor"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL4297245 DONANEMAB (matched record name 'Donanemab'; type Antibody): mechanism of action: Amyloid-beta A4 protein disrupting agent; action type: DISRUPTING AGENT; target: Amyloid-beta precursor protein\nChEMBL CHEMBL384467 DEXAMETHASONE (matched record name 'Dexamethasone'; type Small molecule): mechanism of action: Glucocorticoid receptor agonist; action type: AGONIST; target: Glucocorticoid receptor"
+ },
+ "NCT05744401": {
+  "names_tried": [
+   "AL002"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05771428": {
+  "names_tried": [
+   "ABBV-552"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05804383": {
+  "names_tried": [
+   "BMS-984923",
+   "Active",
+   "Inactive"
+  ],
+  "molecules": [
+   {
+    "query": "BMS-984923",
+    "chembl_id": "CHEMBL4571075",
+    "pref_name": "BMS-984923",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL4571075 BMS-984923 (matched record name 'BMS-984923'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT05809908": {
+  "names_tried": [
+   "Tricaprilin"
+  ],
+  "molecules": [
+   {
+    "query": "Tricaprilin",
+    "chembl_id": "CHEMBL1406148",
+    "pref_name": "TRICAPRILIN",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL1406148 TRICAPRILIN (matched record name 'Tricaprilin'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT05811000": {
+  "names_tried": [
+   "PM012",
+   "Donepezil"
+  ],
+  "molecules": [
+   {
+    "query": "Donepezil",
+    "chembl_id": "CHEMBL502",
+    "pref_name": "DONEPEZIL",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL502 DONEPEZIL (matched record name 'Donepezil'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT05811442": {
+  "names_tried": [
+   "50561 high dose",
+   "50561 low dose"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05817643": {
+  "names_tried": [
+   "BMS-984923"
+  ],
+  "molecules": [
+   {
+    "query": "BMS-984923",
+    "chembl_id": "CHEMBL4571075",
+    "pref_name": "BMS-984923",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL4571075 BMS-984923 (matched record name 'BMS-984923'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT05822362": {
+  "names_tried": [
+   "Cannabidiol",
+   "CBD"
+  ],
+  "molecules": [
+   {
+    "query": "Cannabidiol",
+    "chembl_id": "CHEMBL190461",
+    "pref_name": "CANNABIDIOL",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Cannabinoid CB1 receptor negative allosteric modulator",
+      "action_type": "NEGATIVE ALLOSTERIC MODULATOR",
+      "target_chembl_id": "CHEMBL218",
+      "target_name": "Cannabinoid receptor 1"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL190461 CANNABIDIOL (matched record name 'Cannabidiol'; type Small molecule): mechanism of action: Cannabinoid CB1 receptor negative allosteric modulator; action type: NEGATIVE ALLOSTERIC MODULATOR; target: Cannabinoid receptor 1"
+ },
+ "NCT05834296": {
+  "names_tried": [
+   "ALZN002 (autologous DCs pulsed",
+   "E22W mutant peptide)"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05880849": {
+  "names_tried": [
+   "Choline",
+   "Choline Bitartrate",
+   "VitaCholine"
+  ],
+  "molecules": [
+   {
+    "query": "Choline",
+    "chembl_id": "CHEMBL920",
+    "pref_name": "CHOLINE",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   },
+   {
+    "query": "Choline Bitartrate",
+    "chembl_id": "CHEMBL2105935",
+    "pref_name": "CHOLINE BITARTRATE",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL920 CHOLINE (matched record name 'Choline'; type Small molecule): no mechanism annotated in ChEMBL\nChEMBL CHEMBL2105935 CHOLINE BITARTRATE (matched record name 'Choline Bitartrate'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT05891496": {
+  "names_tried": [
+   "Semaglutide"
+  ],
+  "molecules": [
+   {
+    "query": "Semaglutide",
+    "chembl_id": "CHEMBL2108724",
+    "pref_name": "SEMAGLUTIDE",
+    "molecule_type": "Protein",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Glucagon-like peptide 1 receptor agonist",
+      "action_type": "AGONIST",
+      "target_chembl_id": "CHEMBL1784",
+      "target_name": "Glucagon-like peptide 1 receptor"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL2108724 SEMAGLUTIDE (matched record name 'Semaglutide'; type Protein): mechanism of action: Glucagon-like peptide 1 receptor agonist; action type: AGONIST; target: Glucagon-like peptide 1 receptor"
+ },
+ "NCT05899764": {
+  "names_tried": [
+   "Brivaracetam",
+   "Briviact",
+   "Brivajoy"
+  ],
+  "molecules": [
+   {
+    "query": "Brivaracetam",
+    "chembl_id": "CHEMBL607400",
+    "pref_name": "BRIVARACETAM",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Synaptic vesicle glycoprotein 2A modulator",
+      "action_type": "MODULATOR",
+      "target_chembl_id": "CHEMBL1998",
+      "target_name": "Synaptic vesicle glycoprotein 2A"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL607400 BRIVARACETAM (matched record name 'Brivaracetam'; type Small molecule): mechanism of action: Synaptic vesicle glycoprotein 2A modulator; action type: MODULATOR; target: Synaptic vesicle glycoprotein 2A"
+ },
+ "NCT05965414": {
+  "names_tried": [
+   "CS6253 Solution for Injection"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05980949": {
+  "names_tried": [
+   "KarXT"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT05986721": {
+  "names_tried": [
+   "AGB101",
+   "levetiracetam",
+   "keppra"
+  ],
+  "molecules": [
+   {
+    "query": "levetiracetam",
+    "chembl_id": "CHEMBL1286",
+    "pref_name": "LEVETIRACETAM",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Synaptic vesicle glycoprotein 2A modulator",
+      "action_type": "MODULATOR",
+      "target_chembl_id": "CHEMBL1998",
+      "target_name": "Synaptic vesicle glycoprotein 2A"
+     },
+     {
+      "mechanism_of_action": "Voltage-gated N-type calcium channel alpha-1B subunit blocker",
+      "action_type": "BLOCKER",
+      "target_chembl_id": "CHEMBL4478",
+      "target_name": "Voltage-dependent N-type calcium channel subunit alpha-1B"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL1286 LEVETIRACETAM (matched record name 'levetiracetam'; type Small molecule): mechanism of action: Synaptic vesicle glycoprotein 2A modulator; action type: MODULATOR; target: Synaptic vesicle glycoprotein 2A\nChEMBL CHEMBL1286 LEVETIRACETAM (matched record name 'levetiracetam'; type Small molecule): mechanism of action: Voltage-gated N-type calcium channel alpha-1B subunit blocker; action type: BLOCKER; target: Voltage-dependent N-type calcium channel subunit alpha-1B"
+ },
+ "NCT06014424": {
+  "names_tried": [
+   "CBD"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06022068": {
+  "names_tried": [
+   "Sirolimus",
+   "Rapamycin"
+  ],
+  "molecules": [
+   {
+    "query": "Sirolimus",
+    "chembl_id": "CHEMBL413",
+    "pref_name": "SIROLIMUS",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "FK506-binding protein 1A inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL1902",
+      "target_name": "Peptidyl-prolyl cis-trans isomerase FKBP1A"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL413 SIROLIMUS (matched record name 'Sirolimus'; type Small molecule): mechanism of action: FK506-binding protein 1A inhibitor; action type: INHIBITOR; target: Peptidyl-prolyl cis-trans isomerase FKBP1A"
+ },
+ "NCT06052163": {
+  "names_tried": [
+   "Bumetanide",
+   "Bumex"
+  ],
+  "molecules": [
+   {
+    "query": "Bumetanide",
+    "chembl_id": "CHEMBL1072",
+    "pref_name": "BUMETANIDE",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Sodium-(potassium)-chloride cotransporter 2 inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL1874",
+      "target_name": "Solute carrier family 12 member 1"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL1072 BUMETANIDE (matched record name 'Bumetanide'; type Small molecule): mechanism of action: Sodium-(potassium)-chloride cotransporter 2 inhibitor; action type: INHIBITOR; target: Solute carrier family 12 member 1"
+ },
+ "NCT06052254": {
+  "names_tried": [
+   "12 cm2 - 2 Active DMTS Patches"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06078891": {
+  "names_tried": [
+   "BCG vaccine"
+  ],
+  "molecules": [
+   {
+    "query": "BCG vaccine",
+    "chembl_id": "CHEMBL2108905",
+    "pref_name": "BCG VACCINE",
+    "molecule_type": "Vaccine component",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL2108905 BCG VACCINE (matched record name 'BCG vaccine'; type Vaccine component): no mechanism annotated in ChEMBL"
+ },
+ "NCT06079190": {
+  "names_tried": [
+   "GSK4527226"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06096090": {
+  "names_tried": [
+   "Interleukin-2"
+  ],
+  "molecules": [
+   {
+    "query": "Interleukin-2",
+    "chembl_id": "CHEMBL1201438",
+    "pref_name": "ALDESLEUKIN",
+    "molecule_type": "Protein",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Interleukin-2 receptor agonist",
+      "action_type": "AGONIST",
+      "target_chembl_id": "CHEMBL2364167",
+      "target_name": "Interleukin-2 receptor"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL1201438 ALDESLEUKIN (matched record name 'Interleukin-2'; type Protein): mechanism of action: Interleukin-2 receptor agonist; action type: AGONIST; target: Interleukin-2 receptor"
+ },
+ "NCT06114745": {
+  "names_tried": [
+   "SHR-1707 injection"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06125951": {
+  "names_tried": [
+   "Xanamem",
+   "UE2343"
+  ],
+  "molecules": [
+   {
+    "query": "Xanamem",
+    "chembl_id": "CHEMBL6068050",
+    "pref_name": "EMESTEDASTAT",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL6068050 EMESTEDASTAT (matched record name 'Xanamem'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT06126224": {
+  "names_tried": [
+   "KarXT"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06127368": {
+  "names_tried": [
+   "GB-5001A",
+   "GB-5001D",
+   "Oral cohort"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06159673": {
+  "names_tried": [
+   "ACP-204"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06177028": {
+  "names_tried": [
+   "Lenalidomide",
+   "Lenalid"
+  ],
+  "molecules": [
+   {
+    "query": "Lenalidomide",
+    "chembl_id": "CHEMBL848",
+    "pref_name": "LENALIDOMIDE",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "CRL4(CRBN) E3 ubiquitin ligase inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL3833061",
+      "target_name": "CRL4(CRBN) E3 ubiquitin ligase"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL848 LENALIDOMIDE (matched record name 'Lenalidomide'; type Small molecule): mechanism of action: CRL4(CRBN) E3 ubiquitin ligase inhibitor; action type: INHIBITOR; target: CRL4(CRBN) E3 ubiquitin ligase"
+ },
+ "NCT06181513": {
+  "names_tried": [
+   "Probiotic Blend Capsule",
+   "Ultrabiotique Equilibre 30 Vitavea"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06182085": {
+  "names_tried": [
+   "PRI-002",
+   "Contraloid"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06185543": {
+  "names_tried": [
+   "PrimeC"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06194799": {
+  "names_tried": [
+   "ACP-204"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06199037": {
+  "names_tried": [
+   "SHR-1707"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06206824": {
+  "names_tried": [
+   "Leucettinib-21"
+  ],
+  "molecules": [
+   {
+    "query": "Leucettinib-21",
+    "chembl_id": "CHEMBL5426285",
+    "pref_name": "5-(6-BENZOTHIAZOLYLMETHYLENE)-3,5-DIHYDRO-2-(((1S)-1-(METHOXYMETHYL)-3-METHYLBUTYL)AMINO)-4H-IMIDAZOL-4-ONE, (5Z)-",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL5426285 5-(6-BENZOTHIAZOLYLMETHYLENE)-3,5-DIHYDRO-2-(((1S)-1-(METHOXYMETHYL)-3-METHYLBUTYL)AMINO)-4H-IMIDAZOL-4-ONE, (5Z)- (matched record name 'Leucettinib-21'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT06223360": {
+  "names_tried": [
+   "Low Dose Benfotiamine",
+   "High Dose Benfotiamine"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06234436": {
+  "names_tried": [
+   "Plasma exchenge"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06247345": {
+  "names_tried": [
+   "ADEL-Y01 - healty participants",
+   "ADEL-Y01 - MCI"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06268886": {
+  "names_tried": [
+   "BMS-986446"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06274528": {
+  "names_tried": [
+   "Lemborexant",
+   "DAYVIGO"
+  ],
+  "molecules": [
+   {
+    "query": "Lemborexant",
+    "chembl_id": "CHEMBL3545367",
+    "pref_name": "LEMBOREXANT",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Orexin receptor 1 antagonist",
+      "action_type": "ANTAGONIST",
+      "target_chembl_id": "CHEMBL5113",
+      "target_name": "Orexin/Hypocretin receptor type 1"
+     },
+     {
+      "mechanism_of_action": "Orexin receptor 2 antagonist",
+      "action_type": "ANTAGONIST",
+      "target_chembl_id": "CHEMBL4792",
+      "target_name": "Orexin receptor type 2"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL3545367 LEMBOREXANT (matched record name 'Lemborexant'; type Small molecule): mechanism of action: Orexin receptor 1 antagonist; action type: ANTAGONIST; target: Orexin/Hypocretin receptor type 1\nChEMBL CHEMBL3545367 LEMBOREXANT (matched record name 'Lemborexant'; type Small molecule): mechanism of action: Orexin receptor 2 antagonist; action type: ANTAGONIST; target: Orexin receptor type 2"
+ },
+ "NCT06292351": {
+  "names_tried": [
+   "DMB-I"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06297590": {
+  "names_tried": [
+   "LY3954068",
+   "Flortaucipir F18"
+  ],
+  "molecules": [
+   {
+    "query": "Flortaucipir F18",
+    "chembl_id": "CHEMBL3546271",
+    "pref_name": "FLORTAUCIPIR",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL3546271 FLORTAUCIPIR (matched record name 'Flortaucipir F18'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT06304883": {
+  "names_tried": [
+   "Experimental: ALZ-801"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06335173": {
+  "names_tried": [
+   "sabirnetug"
+  ],
+  "molecules": [
+   {
+    "query": "sabirnetug",
+    "chembl_id": "CHEMBL5314772",
+    "pref_name": "SABIRNETUG",
+    "molecule_type": "Antibody",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL5314772 SABIRNETUG (matched record name 'sabirnetug'; type Antibody): no mechanism annotated in ChEMBL"
+ },
+ "NCT06343636": {
+  "names_tried": [
+   "VG-3927"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06362707": {
+  "names_tried": [
+   "Fasudil"
+  ],
+  "molecules": [
+   {
+    "query": "Fasudil",
+    "chembl_id": "CHEMBL38380",
+    "pref_name": "FASUDIL",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Rho-associated protein kinase inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL2111459",
+      "target_name": "Rho-associated protein kinase"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL38380 FASUDIL (matched record name 'Fasudil'; type Small molecule): mechanism of action: Rho-associated protein kinase inhibitor; action type: INHIBITOR; target: Rho-associated protein kinase"
+ },
+ "NCT06367426": {
+  "names_tried": [
+   "DDN-A-0101"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06372821": {
+  "names_tried": [
+   "NIO752"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06373094": {
+  "names_tried": [
+   "Donepezil Dihydroxynaphthalate for Injection",
+   "HHT201"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06384573": {
+  "names_tried": [
+   "lecanemab",
+   "BAN2401"
+  ],
+  "molecules": [
+   {
+    "query": "lecanemab",
+    "chembl_id": "CHEMBL3833321",
+    "pref_name": "LECANEMAB",
+    "molecule_type": "Antibody",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Amyloid-beta A4 protein inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL2487",
+      "target_name": "Amyloid-beta precursor protein"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL3833321 LECANEMAB (matched record name 'lecanemab'; type Antibody): mechanism of action: Amyloid-beta A4 protein inhibitor; action type: INHIBITOR; target: Amyloid-beta precursor protein"
+ },
+ "NCT06388551": {
+  "names_tried": [
+   "LY03017",
+   "LPM526000133 Fumarate Capsules"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06402838": {
+  "names_tried": [
+   "RO7269162"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06406348": {
+  "names_tried": [
+   "ALIA-1758"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06412185": {
+  "names_tried": [
+   "CM383"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06427668": {
+  "names_tried": [
+   "SPG302"
+  ],
+  "molecules": [
+   {
+    "query": "SPG302",
+    "chembl_id": "CHEMBL5314966",
+    "pref_name": "SPG-302",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL5314966 SPG-302 (matched record name 'SPG302'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT06432166": {
+  "names_tried": [
+   "2-hydroxybenzylamine acetate",
+   "2-HOBA"
+  ],
+  "molecules": [
+   {
+    "query": "2-hydroxybenzylamine acetate",
+    "chembl_id": "CHEMBL155572",
+    "pref_name": "2-(AMINOMETHYL)PHENOL",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL155572 2-(AMINOMETHYL)PHENOL (matched record name '2-hydroxybenzylamine acetate'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT06467539": {
+  "names_tried": [
+   "DAOIB"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06470061": {
+  "names_tried": [
+   "Resveratrol",
+   "Quercetin",
+   "and Curcumin",
+   "Curcumin"
+  ],
+  "molecules": [
+   {
+    "query": "Resveratrol",
+    "chembl_id": "CHEMBL165",
+    "pref_name": "RESVERATROL",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   },
+   {
+    "query": "Quercetin",
+    "chembl_id": "CHEMBL50",
+    "pref_name": "QUERCETIN",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   },
+   {
+    "query": "Curcumin",
+    "chembl_id": "CHEMBL140",
+    "pref_name": "CURCUMIN",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL165 RESVERATROL (matched record name 'Resveratrol'; type Small molecule): no mechanism annotated in ChEMBL\nChEMBL CHEMBL50 QUERCETIN (matched record name 'Quercetin'; type Small molecule): no mechanism annotated in ChEMBL\nChEMBL CHEMBL140 CURCUMIN (matched record name 'Curcumin'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT06489015": {
+  "names_tried": [
+   "Recombinant Human Serum Albumin"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06489548": {
+  "names_tried": [
+   "Foralumab TZLS-401"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06534723": {
+  "names_tried": [
+   "Wujia Yizhi granules"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06535308": {
+  "names_tried": [
+   "BnH-015B"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06538116": {
+  "names_tried": [
+   "Mevidalen",
+   "LY3154207"
+  ],
+  "molecules": [
+   {
+    "query": "Mevidalen",
+    "chembl_id": "CHEMBL3421729",
+    "pref_name": "MEVIDALEN",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Dopamine D1 receptor positive allosteric modulator",
+      "action_type": "POSITIVE ALLOSTERIC MODULATOR",
+      "target_chembl_id": "CHEMBL2056",
+      "target_name": "D(1A) dopamine receptor"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL3421729 MEVIDALEN (matched record name 'Mevidalen'; type Small molecule): mechanism of action: Dopamine D1 receptor positive allosteric modulator; action type: POSITIVE ALLOSTERIC MODULATOR; target: D(1A) dopamine receptor"
+ },
+ "NCT06540833": {
+  "names_tried": [
+   "ITI-1284"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06544616": {
+  "names_tried": [
+   "JNJ-64042056"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06546995": {
+  "names_tried": [
+   "NMRA-323511"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06556966": {
+  "names_tried": [
+   "LY03020",
+   "LPM787000048 Maleate sustained-release tablet"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06562114": {
+  "names_tried": [
+   "TML-6 Granules"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06582706": {
+  "names_tried": [
+   "microcrystalline cellulose tablets",
+   "Extended Release Niacin"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06585787": {
+  "names_tried": [
+   "KarXT",
+   "BMS-986510"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06597058": {
+  "names_tried": [
+   "MAR"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06602258": {
+  "names_tried": [
+   "E2814",
+   "Lecanemab",
+   "BAN2401",
+   "LEQEMBI"
+  ],
+  "molecules": [
+   {
+    "query": "E2814",
+    "chembl_id": "CHEMBL6068452",
+    "pref_name": "ETALANETUG",
+    "molecule_type": "Antibody",
+    "mechanisms": []
+   },
+   {
+    "query": "Lecanemab",
+    "chembl_id": "CHEMBL3833321",
+    "pref_name": "LECANEMAB",
+    "molecule_type": "Antibody",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Amyloid-beta A4 protein inhibitor",
+      "action_type": "INHIBITOR",
+      "target_chembl_id": "CHEMBL2487",
+      "target_name": "Amyloid-beta precursor protein"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL6068452 ETALANETUG (matched record name 'E2814'; type Antibody): no mechanism annotated in ChEMBL\nChEMBL CHEMBL3833321 LECANEMAB (matched record name 'Lecanemab'; type Antibody): mechanism of action: Amyloid-beta A4 protein inhibitor; action type: INHIBITOR; target: Amyloid-beta precursor protein"
+ },
+ "NCT06619613": {
+  "names_tried": [
+   "Alzheimer Disease"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06639282": {
+  "names_tried": [
+   "Siponimod",
+   "Mayzent"
+  ],
+  "molecules": [
+   {
+    "query": "Siponimod",
+    "chembl_id": "CHEMBL2336071",
+    "pref_name": "SIPONIMOD",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "Sphingosine 1-phosphate receptor Edg-1 agonist",
+      "action_type": "AGONIST",
+      "target_chembl_id": "CHEMBL4333",
+      "target_name": "Sphingosine 1-phosphate receptor 1"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL2336071 SIPONIMOD (matched record name 'Siponimod'; type Small molecule): mechanism of action: Sphingosine 1-phosphate receptor Edg-1 agonist; action type: AGONIST; target: Sphingosine 1-phosphate receptor 1"
+ },
+ "NCT06647498": {
+  "names_tried": [
+   "Remternetug",
+   "LY3372993"
+  ],
+  "molecules": [
+   {
+    "query": "Remternetug",
+    "chembl_id": "CHEMBL5095484",
+    "pref_name": "REMTERNETUG",
+    "molecule_type": "Antibody",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL5095484 REMTERNETUG (matched record name 'Remternetug'; type Antibody): no mechanism annotated in ChEMBL"
+ },
+ "NCT06651567": {
+  "names_tried": [
+   "ITI-1284"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06653153": {
+  "names_tried": [
+   "Remternetug",
+   "LY3372993"
+  ],
+  "molecules": [
+   {
+    "query": "Remternetug",
+    "chembl_id": "CHEMBL5095484",
+    "pref_name": "REMTERNETUG",
+    "molecule_type": "Antibody",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL5095484 REMTERNETUG (matched record name 'Remternetug'; type Antibody): no mechanism annotated in ChEMBL"
+ },
+ "NCT06657768": {
+  "names_tried": [
+   "LY4006895"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06673069": {
+  "names_tried": [
+   "ION269"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06677203": {
+  "names_tried": [
+   "ASN51"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06702124": {
+  "names_tried": [
+   "Rotigotine",
+   "24Hrs Patch"
+  ],
+  "molecules": [
+   {
+    "query": "Rotigotine",
+    "chembl_id": "CHEMBL1303",
+    "pref_name": "ROTIGOTINE",
+    "molecule_type": "Small molecule",
+    "mechanisms": [
+     {
+      "mechanism_of_action": "D2-like dopamine receptor agonist",
+      "action_type": "AGONIST",
+      "target_chembl_id": "CHEMBL2331075",
+      "target_name": "D2-like dopamine receptor"
+     }
+    ]
+   }
+  ],
+  "text": "ChEMBL CHEMBL1303 ROTIGOTINE (matched record name 'Rotigotine'; type Small molecule): mechanism of action: D2-like dopamine receptor agonist; action type: AGONIST; target: D2-like dopamine receptor"
+ },
+ "NCT06709014": {
+  "names_tried": [
+   "buntanetap",
+   "posiphen"
+  ],
+  "molecules": [
+   {
+    "query": "buntanetap",
+    "chembl_id": "CHEMBL4297417",
+    "pref_name": "BUNTANETAP",
+    "molecule_type": "Small molecule",
+    "mechanisms": []
+   }
+  ],
+  "text": "ChEMBL CHEMBL4297417 BUNTANETAP (matched record name 'buntanetap'; type Small molecule): no mechanism annotated in ChEMBL"
+ },
+ "NCT06718686": {
+  "names_tried": [
+   "Rifaximin SSD"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06721091": {
+  "names_tried": [
+   "VNA-318"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06721156": {
+  "names_tried": [
+   "MK-1167"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06736509": {
+  "names_tried": [
+   "AXS-05"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06745583": {
+  "names_tried": [
+   "EI-1071 tablet",
+   "oral"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ },
+ "NCT06750432": {
+  "names_tried": [
+   "PMN310"
+  ],
+  "molecules": [],
+  "text": "No ChEMBL match for the record's intervention names."
+ }
+}

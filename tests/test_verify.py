@@ -60,3 +60,12 @@ def test_sections_split_agent_from_eligibility():
     assert "SECTION A" in v3 and "SECTION B" in v3
     # v3 has the same record lines as v2, only regrouped under section headers
     assert set(record_text(_study()).split("\n")) <= set(v3.split("\n"))
+
+
+def test_v4_quotes_may_come_from_section_a_or_chembl_but_not_eligibility():
+    from verify import record_text_v4, verify_quote_in_a_or_c
+    chembl = "ChEMBL CHEMBL1 DRUG Z: mechanism of action: Microtubule-associated protein tau inhibitor; target: Tau"
+    assert verify_quote_in_a_or_c("Microtubule-associated protein tau inhibitor", _study(), chembl)
+    assert verify_quote_in_a_or_c("an anti-tau antibody", _study(), chembl)
+    assert not verify_quote_in_a_or_c("Amyloid positivity by PET", _study(), chembl)
+    assert "SECTION C" in record_text_v4(_study(), chembl)
