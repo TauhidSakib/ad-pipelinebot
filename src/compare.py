@@ -107,7 +107,7 @@ def main() -> None:
         ax.set_ylim(0, 105)
         ax.grid(axis="y", alpha=0.25)
     axes[0].set_ylabel("Agreement with report on accepted labels (%)")
-    axes[0].legend(fontsize=7, frameon=False, loc="upper right")
+    axes[1].legend(fontsize=7, frameon=False, loc="upper right")
     fig.suptitle("Agreement on auto-accepted labels (bars, 95% bootstrap CI); coverage printed in bars", fontsize=9)
     fig.tight_layout()
     fig.savefig(ROOT / "results/figures/comparison.png")

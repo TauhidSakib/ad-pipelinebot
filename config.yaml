@@ -1,4 +1,4 @@
-model: llama3.1:8b
+model: qwen2.5:7b   # primary model (llama3.1:8b is the comparison run)
 ollama_url: http://localhost:11434
 seed: 2025
 sampling:
@@ -17,5 +17,5 @@ paths:
   schema: data/gold/schema.json
   raw: data/raw
   cache: data/outputs/llm_cache
-  labels: data/outputs/labels_llama3.1-8b_v2.jsonl
+  labels: data/outputs/labels_qwen2.5-7b_v2.jsonl
   results: results

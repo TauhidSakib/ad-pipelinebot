@@ -1,0 +1,386 @@
+{
+  "expert_ceiling": {
+    "n_trials_in_both_reports": 120,
+    "fields": {
+      "phase": {
+        "n": 120,
+        "same_label_both_years": 0.9916666666666667
+      },
+      "therapeutic_purpose": {
+        "n": 119,
+        "same_label_both_years": 0.957983193277311
+      },
+      "molecule_type": {
+        "n": 87,
+        "same_label_both_years": 0.9425287356321839
+      },
+      "cadro": {
+        "n": 120,
+        "same_label_both_years": 0.925
+      }
+    }
+  },
+  "runs": {
+    "llama3.1-8b_v1": {
+      "2025_all": {
+        "n_trials": 182,
+        "fields": {
+          "phase": {
+            "coverage": 0.9835164835164835,
+            "accuracy_on_accepted": 0.9832402234636871,
+            "accuracy_all_abstain_wrong": 0.967032967032967,
+            "baseline_llm_no_abstention_accuracy": 0.978021978021978,
+            "baseline_majority_accuracy": 0.4725274725274725,
+            "baseline_rule_accuracy": null
+          },
+          "therapeutic_purpose": {
+            "coverage": 0.5865921787709497,
+            "accuracy_on_accepted": 0.3619047619047619,
+            "accuracy_all_abstain_wrong": 0.2122905027932961,
+            "baseline_llm_no_abstention_accuracy": 0.37988826815642457,
+            "baseline_majority_accuracy": 0.7206703910614525,
+            "baseline_rule_accuracy": 0.5921787709497207
+          },
+          "molecule_type": {
+            "coverage": 0.8778625954198473,
+            "accuracy_on_accepted": 0.782608695652174,
+            "accuracy_all_abstain_wrong": 0.6870229007633588,
+            "baseline_llm_no_abstention_accuracy": 0.7404580152671756,
+            "baseline_majority_accuracy": 0.549618320610687,
+            "baseline_rule_accuracy": null
+          },
+          "cadro": {
+            "coverage": 0.5586592178770949,
+            "accuracy_on_accepted": 0.44,
+            "accuracy_all_abstain_wrong": 0.24581005586592178,
+            "baseline_llm_no_abstention_accuracy": 0.41899441340782123,
+            "baseline_majority_accuracy": 0.22905027932960895,
+            "baseline_rule_accuracy": 0.3407821229050279
+          }
+        },
+        "pooled_excluding_phase": {
+          "n_cells": 489,
+          "coverage": 0.65439672801636,
+          "accuracy_on_accepted": 0.5375,
+          "flagged_for_review": 0.34560327198364005,
+          "bootstrap": {
+            "coverage_95ci": [
+              0.6109979633401222,
+              0.6960134419551933
+            ],
+            "accuracy_on_accepted_95ci": [
+              0.487012987012987,
+              0.5887893469411157
+            ],
+            "n_boot": 2000
+          }
+        },
+        "cadro_bootstrap": {
+          "coverage_95ci": [
+            0.48295454545454547,
+            0.6353591160220995
+          ],
+          "accuracy_on_accepted_95ci": [
+            0.3461448598130841,
+            0.5384615384615384
+          ],
+          "n_boot": 2000
+        },
+        "evidence": {
+          "n_field_samples": 2912,
+          "fraction_valid_label": 1.0,
+          "fraction_quote_verified": 0.8667582417582418,
+          "fraction_trials_all_4_samples_valid_json": 1.0
+        }
+      }
+    },
+    "llama3.1-8b_v2": {
+      "2025_all": {
+        "n_trials": 182,
+        "fields": {
+          "phase": {
+            "coverage": 0.9835164835164835,
+            "accuracy_on_accepted": 0.9888268156424581,
+            "accuracy_all_abstain_wrong": 0.9725274725274725,
+            "baseline_llm_no_abstention_accuracy": 0.978021978021978,
+            "baseline_majority_accuracy": 0.4725274725274725,
+            "baseline_rule_accuracy": null
+          },
+          "therapeutic_purpose": {
+            "coverage": 0.5865921787709497,
+            "accuracy_on_accepted": 0.6761904761904762,
+            "accuracy_all_abstain_wrong": 0.39664804469273746,
+            "baseline_llm_no_abstention_accuracy": 0.6424581005586593,
+            "baseline_majority_accuracy": 0.7206703910614525,
+            "baseline_rule_accuracy": 0.5921787709497207
+          },
+          "molecule_type": {
+            "coverage": 0.9083969465648855,
+            "accuracy_on_accepted": 0.7983193277310925,
+            "accuracy_all_abstain_wrong": 0.7251908396946565,
+            "baseline_llm_no_abstention_accuracy": 0.7786259541984732,
+            "baseline_majority_accuracy": 0.549618320610687,
+            "baseline_rule_accuracy": null
+          },
+          "cadro": {
+            "coverage": 0.6033519553072626,
+            "accuracy_on_accepted": 0.48148148148148145,
+            "accuracy_all_abstain_wrong": 0.2905027932960894,
+            "baseline_llm_no_abstention_accuracy": 0.45251396648044695,
+            "baseline_majority_accuracy": 0.22905027932960895,
+            "baseline_rule_accuracy": 0.3407821229050279
+          }
+        },
+        "pooled_excluding_phase": {
+          "n_cells": 489,
+          "coverage": 0.6789366053169734,
+          "accuracy_on_accepted": 0.6566265060240963,
+          "flagged_for_review": 0.3210633946830266,
+          "bootstrap": {
+            "coverage_95ci": [
+              0.6339454398439305,
+              0.723240946045824
+            ],
+            "accuracy_on_accepted_95ci": [
+              0.6039597007453554,
+              0.7080749829461818
+            ],
+            "n_boot": 2000
+          }
+        },
+        "cadro_bootstrap": {
+          "coverage_95ci": [
+            0.5277777777777778,
+            0.6722222222222223
+          ],
+          "accuracy_on_accepted_95ci": [
+            0.38981925903704817,
+            0.5775909961685823
+          ],
+          "n_boot": 2000
+        },
+        "evidence": {
+          "n_field_samples": 2912,
+          "fraction_valid_label": 1.0,
+          "fraction_quote_verified": 0.8770604395604396,
+          "fraction_trials_all_4_samples_valid_json": 1.0
+        }
+      },
+      "2024_heldout": {
+        "n_trials": 44,
+        "fields": {
+          "phase": {
+            "coverage": 0.9772727272727273,
+            "accuracy_on_accepted": 0.9767441860465116,
+            "accuracy_all_abstain_wrong": 0.9545454545454546,
+            "baseline_llm_no_abstention_accuracy": 0.9772727272727273,
+            "baseline_majority_accuracy": 0.7272727272727273,
+            "baseline_rule_accuracy": null
+          },
+          "therapeutic_purpose": {
+            "coverage": 0.5909090909090909,
+            "accuracy_on_accepted": 0.5769230769230769,
+            "accuracy_all_abstain_wrong": 0.3409090909090909,
+            "baseline_llm_no_abstention_accuracy": 0.5,
+            "baseline_majority_accuracy": 0.7954545454545454,
+            "baseline_rule_accuracy": 0.4090909090909091
+          },
+          "molecule_type": {
+            "coverage": 0.9142857142857143,
+            "accuracy_on_accepted": 0.78125,
+            "accuracy_all_abstain_wrong": 0.7142857142857143,
+            "baseline_llm_no_abstention_accuracy": 0.7428571428571429,
+            "baseline_majority_accuracy": 0.6285714285714286,
+            "baseline_rule_accuracy": null
+          },
+          "cadro": {
+            "coverage": 0.5681818181818182,
+            "accuracy_on_accepted": 0.24,
+            "accuracy_all_abstain_wrong": 0.13636363636363635,
+            "baseline_llm_no_abstention_accuracy": 0.25,
+            "baseline_majority_accuracy": 0.18181818181818182,
+            "baseline_rule_accuracy": 0.20454545454545456
+          }
+        },
+        "pooled_excluding_phase": {
+          "n_cells": 123,
+          "coverage": 0.6747967479674797,
+          "accuracy_on_accepted": 0.5542168674698795,
+          "flagged_for_review": 0.3252032520325203,
+          "bootstrap": {
+            "coverage_95ci": [
+              0.5905511811023622,
+              0.7559055118110236
+            ],
+            "accuracy_on_accepted_95ci": [
+              0.4523809523809524,
+              0.6585365853658537
+            ],
+            "n_boot": 2000
+          }
+        },
+        "cadro_bootstrap": {
+          "coverage_95ci": [
+            0.4090909090909091,
+            0.7045454545454546
+          ],
+          "accuracy_on_accepted_95ci": [
+            0.07692307692307693,
+            0.4166666666666667
+          ],
+          "n_boot": 2000
+        },
+        "evidence": {
+          "n_field_samples": 704,
+          "fraction_valid_label": 1.0,
+          "fraction_quote_verified": 0.8863636363636364,
+          "fraction_trials_all_4_samples_valid_json": 1.0
+        }
+      }
+    },
+    "qwen2.5-7b_v2": {
+      "2025_all": {
+        "n_trials": 182,
+        "fields": {
+          "phase": {
+            "coverage": 0.989010989010989,
+            "accuracy_on_accepted": 1.0,
+            "accuracy_all_abstain_wrong": 0.989010989010989,
+            "baseline_llm_no_abstention_accuracy": 1.0,
+            "baseline_majority_accuracy": 0.4725274725274725,
+            "baseline_rule_accuracy": null
+          },
+          "therapeutic_purpose": {
+            "coverage": 0.8938547486033519,
+            "accuracy_on_accepted": 0.8375,
+            "accuracy_all_abstain_wrong": 0.7486033519553073,
+            "baseline_llm_no_abstention_accuracy": 0.8212290502793296,
+            "baseline_majority_accuracy": 0.7206703910614525,
+            "baseline_rule_accuracy": 0.5921787709497207
+          },
+          "molecule_type": {
+            "coverage": 0.9236641221374046,
+            "accuracy_on_accepted": 0.9008264462809917,
+            "accuracy_all_abstain_wrong": 0.8320610687022901,
+            "baseline_llm_no_abstention_accuracy": 0.9007633587786259,
+            "baseline_majority_accuracy": 0.549618320610687,
+            "baseline_rule_accuracy": null
+          },
+          "cadro": {
+            "coverage": 0.6536312849162011,
+            "accuracy_on_accepted": 0.4358974358974359,
+            "accuracy_all_abstain_wrong": 0.2849162011173184,
+            "baseline_llm_no_abstention_accuracy": 0.329608938547486,
+            "baseline_majority_accuracy": 0.22905027932960895,
+            "baseline_rule_accuracy": 0.3407821229050279
+          }
+        },
+        "pooled_excluding_phase": {
+          "n_cells": 489,
+          "coverage": 0.8139059304703476,
+          "accuracy_on_accepted": 0.7386934673366834,
+          "flagged_for_review": 0.18609406952965235,
+          "bootstrap": {
+            "coverage_95ci": [
+              0.7811227013316424,
+              0.8470909996058826
+            ],
+            "accuracy_on_accepted_95ci": [
+              0.695,
+              0.7783442673283457
+            ],
+            "n_boot": 2000
+          }
+        },
+        "cadro_bootstrap": {
+          "coverage_95ci": [
+            0.5875706214689266,
+            0.7206703910614525
+          ],
+          "accuracy_on_accepted_95ci": [
+            0.34210526315789475,
+            0.5284670429348921
+          ],
+          "n_boot": 2000
+        },
+        "evidence": {
+          "n_field_samples": 2912,
+          "fraction_valid_label": 1.0,
+          "fraction_quote_verified": 0.9347527472527473,
+          "fraction_trials_all_4_samples_valid_json": 1.0
+        }
+      },
+      "2024_heldout": {
+        "n_trials": 44,
+        "fields": {
+          "phase": {
+            "coverage": 1.0,
+            "accuracy_on_accepted": 1.0,
+            "accuracy_all_abstain_wrong": 1.0,
+            "baseline_llm_no_abstention_accuracy": 1.0,
+            "baseline_majority_accuracy": 0.7272727272727273,
+            "baseline_rule_accuracy": null
+          },
+          "therapeutic_purpose": {
+            "coverage": 0.9545454545454546,
+            "accuracy_on_accepted": 0.7619047619047619,
+            "accuracy_all_abstain_wrong": 0.7272727272727273,
+            "baseline_llm_no_abstention_accuracy": 0.7272727272727273,
+            "baseline_majority_accuracy": 0.7954545454545454,
+            "baseline_rule_accuracy": 0.4090909090909091
+          },
+          "molecule_type": {
+            "coverage": 0.8857142857142857,
+            "accuracy_on_accepted": 0.9354838709677419,
+            "accuracy_all_abstain_wrong": 0.8285714285714286,
+            "baseline_llm_no_abstention_accuracy": 0.9714285714285714,
+            "baseline_majority_accuracy": 0.6285714285714286,
+            "baseline_rule_accuracy": null
+          },
+          "cadro": {
+            "coverage": 0.45454545454545453,
+            "accuracy_on_accepted": 0.35,
+            "accuracy_all_abstain_wrong": 0.1590909090909091,
+            "baseline_llm_no_abstention_accuracy": 0.25,
+            "baseline_majority_accuracy": 0.18181818181818182,
+            "baseline_rule_accuracy": 0.20454545454545456
+          }
+        },
+        "pooled_excluding_phase": {
+          "n_cells": 123,
+          "coverage": 0.7560975609756098,
+          "accuracy_on_accepted": 0.7311827956989247,
+          "flagged_for_review": 0.24390243902439024,
+          "bootstrap": {
+            "coverage_95ci": [
+              0.6829268292682927,
+              0.8225806451612904
+            ],
+            "accuracy_on_accepted_95ci": [
+              0.6590842245989305,
+              0.8023654810761511
+            ],
+            "n_boot": 2000
+          }
+        },
+        "cadro_bootstrap": {
+          "coverage_95ci": [
+            0.29545454545454547,
+            0.5909090909090909
+          ],
+          "accuracy_on_accepted_95ci": [
+            0.15,
+            0.5653726708074526
+          ],
+          "n_boot": 2000
+        },
+        "evidence": {
+          "n_field_samples": 704,
+          "fraction_valid_label": 1.0,
+          "fraction_quote_verified": 0.9360795454545454,
+          "fraction_trials_all_4_samples_valid_json": 1.0
+        }
+      }
+    }
+  }
+}

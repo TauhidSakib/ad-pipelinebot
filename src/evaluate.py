@@ -257,7 +257,8 @@ def main() -> None:
                 dis.append({"nct_id": r.nct_id, "agent": r.agent, "field": f, "gold_label": g, "model_label": p,
                             "votes": r[f"votes_{f}"], "evidence_quote": r[f"evidence_{f}"]})
     dis_df = pd.DataFrame(dis, columns=["nct_id", "agent", "field", "gold_label", "model_label", "votes", "evidence_quote"])
-    review = ROOT / "results/disagreements_review.csv"  # manual likely_cause annotations, kept across runs
+    run = labels_path.stem.removeprefix("labels_")
+    review = ROOT / "results/review" / f"{run}.csv"  # manual likely_cause annotations for this run
     if review.exists():
         rv = pd.read_csv(review, keep_default_na=False)[["nct_id", "field", "model_label", "likely_cause", "note"]]
         dis_df = dis_df.merge(rv, on=["nct_id", "field", "model_label"], how="left")
@@ -268,7 +269,7 @@ def main() -> None:
         rev = dis_df[dis_df.likely_cause.fillna("") != ""]
         metrics["disagreements"]["n_manually_reviewed"] = len(rev)
         metrics["disagreements"]["reviewed_likely_cause"] = rev.likely_cause.value_counts().to_dict()
-        lab = ROOT / "results/disagreements_review.csv"
+        lab = review
         n_lab = len(pd.read_csv(lab)) if lab.exists() else 0
         metrics["disagreements"]["review_rows_not_matched_in_this_run"] = n_lab - len(rev)
     json.dump(metrics, open(res / "metrics.json", "w"), indent=2)
