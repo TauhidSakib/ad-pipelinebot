@@ -1,0 +1,20 @@
+model: llama3.1:8b
+ollama_url: http://localhost:11434
+seed: 2025
+sampling:
+  n_hot: 3            # samples at temperature_hot
+  temperature_hot: 0.7
+  temperature_greedy: 0.0
+  min_agree: 3        # of 4 samples must agree to accept
+  max_retries: 2      # on invalid JSON
+  num_ctx: 8192
+schema_version: "2025.1"
+data:
+  condition_query: Alzheimer Disease
+paths:
+  gold: data/gold/gold_2025.csv
+  schema: data/gold/schema.json
+  raw: data/raw
+  cache: data/outputs/llm_cache
+  labels: data/outputs/labels.jsonl
+  results: results

@@ -1,0 +1,38 @@
+{
+  "schema_version": "2025.1",
+  "source": "Cummings J, et al. Alzheimer's disease drug development pipeline: 2025. Alzheimers Dement (N Y). 2025;11:e70098. PMC12131090. Definitions quoted from Section 2 (Methods); label strings as spelled in Tables S1-S3.",
+  "fields": {
+    "phase": {
+      "labels": ["Phase 1", "Phase 2", "Phase 3"],
+      "definition": "We include trials in Phase 1, Phase 1/2, Phase 2, Phase 2/3, and Phase 3. When a trial spans two phases, we use the higher number for our calculations.",
+      "source": "Methods (Section 2)"
+    },
+    "therapeutic_purpose": {
+      "labels": ["DTT", "Cognitive enhancement", "Neuropsychiatric symptom treatment"],
+      "definition": "Based on mechanistic and target information, we classify agents into Therapeutic Purpose categories as disease-targeted therapies (DTTs) or as symptomatic therapies depending on whether the declared therapeutic purpose is change in a specific aspect of the pathophysiology of AD with the intention of slowing clinical decline or if the intent is to improve symptoms present at baseline in the trial (e.g., improve cognition or reduce neuropsychiatric symptoms [NPS]). We divide symptomatic agents into those with putative cognition-enhancing properties and those intended to ameliorate NPS.",
+      "source": "Methods (Section 2); table strings 'DTT ...', 'Cognitive enhancer', 'Neuropsychiatric symptom treatment (...)'"
+    },
+    "molecule_type": {
+      "labels": ["biologic", "small molecule"],
+      "definition": "We divide DTTs into biologics (e.g., monoclonal antibodies, vaccines, antisense oligonucleotides [ASOs]) and small molecules (e.g., drugs typically taken orally and less than 500 Daltons in molecular weight).",
+      "applies_to": "DTT trials (gold available only where the report gives it)",
+      "source": "Methods (Section 2); table strings 'DTT biologic' / 'DTT small molecule'"
+    },
+    "cadro": {
+      "labels": [
+        "Amyloid beta", "Tau", "APOE, Lipids and Lipoprotein Receptors", "Neurotransmitter Receptors",
+        "Neurogenesis", "Inflammation", "Oxidative Stress", "Cell Death", "Proteostasis/Proteinopathies",
+        "Metabolism and Bioenergetics", "Vasculature", "Growth Factors and Hormones",
+        "Synaptic Plasticity/Neuroprotection", "Gut-Brain Axis", "Circadian Rhythm", "Environmental Factors",
+        "Epigenetic Regulators", "Multi-target", "Unknown Target", "Other"
+      ],
+      "definition": "We derive the target process of the agent in the trial based on the descriptive categories of the Common Alzheimer's Disease Research Ontology (CADRO). CADRO categories include Abeta; tau; apolipoprotein E (APOE), lipids, and lipoprotein receptors; transmitter receptors; neurogenesis; inflammation; oxidative stress; cell death; proteostasis/proteinopathies; metabolism and bioenergetics; vasculature; growth factors and hormones; synaptic plasticity/neuroprotection; gut-brain axis; circadian rhythm; environmental factors; epigenetic regulators; multitarget; unknown target; other.",
+      "source": "Methods (Section 2). The paper's sentence says '11 CADRO categories' but lists 20; all 20 listed are used here. 15 occur in the 2025 tables.",
+      "label_spelling_note": "Spellings of the 15 categories that occur in the tables follow the tables; the 5 that do not occur ('Cell Death', 'Environmental Factors', 'Epigenetic Regulators', 'Unknown Target', 'Other') are title-cased from the text."
+    }
+  },
+  "not_evaluated": {
+    "repurposed": "The report determines repurposing by comparison with DrugBank and reports only aggregate counts; Tables S1-S3 do not give a per-agent repurposed flag, so no per-trial gold exists.",
+    "nps_target": "Available in the tables for 26 NPS trials only; too few to evaluate meaningfully in this prototype."
+  }
+}

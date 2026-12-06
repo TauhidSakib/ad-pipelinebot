@@ -1,0 +1,193 @@
+"""Evaluate model labels against the 2025 report (gold).
+
+Per field: accuracy on all evaluable trials (abstentions counted wrong), coverage, and accuracy on
+accepted (non-abstained) trials; macro-F1 for CADRO. Baselines: (a) same LLM greedy, no abstention;
+(b) keyword rules for CADRO and therapeutic purpose; (c) majority class. Coverage-vs-accuracy curve
+from vote thresholds 1..4. Writes results/metrics.json and results/disagreements.csv.
+
+Gold cells that are NA (undisclosed in the report) are excluded from that field. For a trial whose
+report rows give several labels (MULTI:...; one trial, DIAN-TU), any listed label counts as correct.
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+import pandas as pd
+import yaml
+from sklearn.metrics import f1_score
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from label import ABSTAIN, load_snapshot  # noqa: E402
+from schema import FIELDS, load_schema  # noqa: E402
+from verify import record_text  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+
+# Keyword baseline for CADRO, checked in order on the lower-cased record text. Written from general
+# pharmacology vocabulary, not tuned on the gold labels.
+CADRO_RULES: list[tuple[str, str]] = [
+    (r"\btau\b|tauopathy|microtubule", "Tau"),
+    (r"amyloid|a[βb]eta|\bab42|\bbace|secretase|plaque", "Amyloid beta"),
+    (r"inflamm|microglia|cytokine|trem2|nlrp3|tnf|interleukin|immun", "Inflammation"),
+    (r"apoe|apolipoprotein|lipid|cholesterol", "APOE, Lipids and Lipoprotein Receptors"),
+    (r"oxidative|antioxidant|reactive oxygen|free radical", "Oxidative Stress"),
+    (r"insulin|glucose|mitochond|metabolic|ketone|bioenerget", "Metabolism and Bioenergetics"),
+    (r"blood flow|vascular|cerebrovascular|blood pressure", "Vasculature"),
+    (r"growth factor|hormone|estrogen|testosterone|bdnf|ngf", "Growth Factors and Hormones"),
+    (r"sleep|circadian|orexin|melatonin", "Circadian Rhythm"),
+    (r"microbiome|gut", "Gut-Brain Axis"),
+    (r"neurogenesis|stem cell", "Neurogenesis"),
+    (r"autophag|proteasome|proteostasis|aggregat", "Proteostasis/Proteinopathies"),
+    (r"synap|neuroprotect", "Synaptic Plasticity/Neuroprotection"),
+    (r"receptor|cholinergic|cholinesterase|serotonin|dopamin|glutamat|nmda|muscarinic|adrenergic|agitation|psychosis|antipsychotic|antidepress", "Neurotransmitter Receptors"),
+]
+PURPOSE_RULES = [
+    (r"agitation|psychosis|depress|apathy|sleep disturb|insomnia|neuropsychiatric|behavio", "Neuropsychiatric symptom treatment"),
+    (r"amyloid|tau|disease[- ]modif|slow(ing)? (of )?(clinical )?(decline|progression)|biomarker", "DTT"),
+]
+
+
+def rule_label(text: str, rules: list[tuple[str, str]], default: str) -> str:
+    """First matching keyword rule wins; `default` if none match."""
+    low = text.lower()
+    for pat, lab in rules:
+        if re.search(pat, low):
+            return lab
+    return default
+
+
+def gold_ok(gold: str, pred: str | None) -> bool:
+    """Correct if pred equals gold, or is one of the labels of a MULTI gold cell."""
+    if pred is None:
+        return False
+    if gold.startswith("MULTI:"):
+        return pred in gold[6:].split(" | ")
+    return pred == gold
+
+
+def evaluable(gold: str) -> bool:
+    return gold not in ("", "NA")
+
+
+def field_metrics(df: pd.DataFrame, field: str, labels: list[str]) -> dict:
+    """Metrics for one field over trials with evaluable gold."""
+    d = df[df[f"gold_{field}"].map(evaluable)]
+    n = len(d)
+    acc = d.apply(lambda r: r[f"pred_{field}"] != ABSTAIN and gold_ok(r[f"gold_{field}"], r[f"pred_{field}"]), axis=1)
+    covered = d[f"pred_{field}"] != ABSTAIN
+    greedy = d.apply(lambda r: gold_ok(r[f"gold_{field}"], r[f"greedy_{field}"]), axis=1)
+    out = {
+        "n_evaluable": int(n),
+        "coverage": float(covered.mean()),
+        "accuracy_all_abstain_wrong": float(acc.mean()),
+        "accuracy_on_accepted": float(acc[covered].mean()) if covered.any() else None,
+        "n_accepted": int(covered.sum()),
+        "baseline_llm_no_abstention_accuracy": float(greedy.mean()),
+        "majority_class": d[f"gold_{field}"].mode().iloc[0],
+        "baseline_majority_accuracy": float((d[f"gold_{field}"] == d[f"gold_{field}"].mode().iloc[0]).mean()),
+    }
+    if field in ("cadro", "therapeutic_purpose"):
+        out["baseline_rule_accuracy"] = float(d.apply(lambda r: gold_ok(r[f"gold_{field}"], r[f"rule_{field}"]), axis=1).mean())
+    if field == "cadro":
+        single = d[~d.gold_cadro.str.startswith("MULTI:")]
+        y = single.gold_cadro
+        def f1(pred: pd.Series) -> float:
+            return float(f1_score(y, pred.fillna("NONE"), labels=sorted(set(y)), average="macro", zero_division=0))
+        out["macro_f1_accepted_abstain_wrong"] = f1(single.pred_cadro)
+        out["macro_f1_llm_no_abstention"] = f1(single.greedy_cadro)
+        out["macro_f1_rule"] = f1(single.rule_cadro)
+        out["macro_f1_note"] = "over the gold classes present; MULTI trial excluded; ABSTAIN counts as wrong"
+    # coverage-vs-accuracy: accept if votes >= k (k=4..1), using the top verified label
+    curve = []
+    for k in (4, 3, 2, 1):
+        acc_k = d.apply(lambda r: r[f"votes_{field}"] >= k and gold_ok(r[f"gold_{field}"], r[f"top_{field}"]), axis=1)
+        cov_k = d[f"votes_{field}"] >= k
+        curve.append({"min_votes": k, "coverage": float(cov_k.mean()),
+                      "accuracy_on_accepted": float(acc_k[cov_k].mean()) if cov_k.any() else None})
+    out["coverage_accuracy_curve"] = curve
+    return out
+
+
+def main() -> None:
+    cfg = yaml.safe_load(open(ROOT / "config.yaml"))
+    schema = load_schema(ROOT / cfg["paths"]["schema"])
+    gold = pd.read_csv(ROOT / cfg["paths"]["gold"], keep_default_na=False).set_index("nct_id")
+    preds = [json.loads(l) for l in open(ROOT / cfg["paths"]["labels"])]
+    studies = load_snapshot()
+    rows = []
+    for p in preds:
+        g = gold.loc[p["nct_id"]]
+        text = record_text(studies[p["nct_id"]])
+        row = {"nct_id": p["nct_id"], "agent": g.agent,
+               "rule_cadro": rule_label(text, CADRO_RULES, "Neurotransmitter Receptors"),
+               "rule_therapeutic_purpose": rule_label(text, PURPOSE_RULES, "Cognitive enhancement")}
+        for f in FIELDS:
+            pf = p["fields"][f]
+            row.update({f"gold_{f}": g[f], f"pred_{f}": pf["label"], f"greedy_{f}": pf["greedy_label"],
+                        f"top_{f}": pf["top_label"], f"votes_{f}": pf["votes"], f"evidence_{f}": pf["evidence_quote"]})
+        rows.append(row)
+    df = pd.DataFrame(rows)
+    res = ROOT / cfg["paths"]["results"]
+    res.mkdir(exist_ok=True)
+    df.to_csv(res / "per_trial.csv", index=False)
+
+    metrics = {"model": cfg["model"], "n_trials_labelled": len(df), "schema_version": cfg["schema_version"],
+               "snapshot": (ROOT / "data/raw/SNAPSHOT").read_text().strip(), "fields": {}}
+    for f in FIELDS:
+        metrics["fields"][f] = field_metrics(df, f, list(schema[f].labels))
+
+    # Pooled headline over all (trial, field) cells with evaluable gold.
+    cells = [(r[f"gold_{f}"], r[f"pred_{f}"]) for _, r in df.iterrows() for f in FIELDS if evaluable(r[f"gold_{f}"])]
+    acc_cells = [(g, p) for g, p in cells if p != ABSTAIN]
+    metrics["pooled"] = {
+        "n_cells": len(cells),
+        "coverage": len(acc_cells) / len(cells),
+        "accuracy_on_accepted": sum(gold_ok(g, p) for g, p in acc_cells) / max(1, len(acc_cells)),
+        "flagged_for_review": 1 - len(acc_cells) / len(cells),
+    }
+    # Trials fully automatic: every evaluable field accepted.
+    def fully(r: pd.Series) -> bool:
+        return all(r[f"pred_{f}"] != ABSTAIN for f in FIELDS if evaluable(r[f"gold_{f}"]))
+    full = df[df.apply(fully, axis=1)]
+    full_ok = full.apply(lambda r: all(gold_ok(r[f"gold_{f}"], r[f"pred_{f}"]) for f in FIELDS if evaluable(r[f"gold_{f}"])), axis=1)
+    metrics["trial_level"] = {
+        "fraction_trials_all_fields_accepted": len(full) / len(df),
+        "fraction_of_those_with_all_fields_matching_report": float(full_ok.mean()) if len(full) else None,
+    }
+    m = metrics["fields"]["cadro"]
+    metrics["headline_cadro"] = (
+        f"On {m['coverage']:.0%} of trials the model labels the CADRO category automatically with "
+        f"{m['accuracy_on_accepted']:.0%} agreement with the expert report; the remaining "
+        f"{1 - m['coverage']:.0%} are flagged for human review.")
+    pm = metrics["pooled"]
+    metrics["headline_pooled"] = (
+        f"Across {len(FIELDS)} fields x {len(df)} trials, the model labels {pm['coverage']:.0%} of cells automatically "
+        f"with {pm['accuracy_on_accepted']:.0%} agreement with the expert report; the remaining "
+        f"{pm['flagged_for_review']:.0%} are flagged for human review.")
+    json.dump(metrics, open(res / "metrics.json", "w"), indent=2)
+
+    # Disagreements: accepted (confident) labels that differ from gold.
+    dis = []
+    for _, r in df.iterrows():
+        for f in FIELDS:
+            g, p = r[f"gold_{f}"], r[f"pred_{f}"]
+            if evaluable(g) and p != ABSTAIN and not gold_ok(g, p):
+                dis.append({"nct_id": r.nct_id, "agent": r.agent, "field": f, "gold_label": g, "model_label": p,
+                            "votes": r[f"votes_{f}"], "evidence_quote": r[f"evidence_{f}"]})
+    dis_df = pd.DataFrame(dis, columns=["nct_id", "agent", "field", "gold_label", "model_label", "votes", "evidence_quote"])
+    review = ROOT / "results/disagreements_review.csv"  # manual likely_cause annotations, kept across runs
+    if review.exists():
+        rv = pd.read_csv(review, keep_default_na=False)[["nct_id", "field", "model_label", "likely_cause", "note"]]
+        dis_df = dis_df.merge(rv, on=["nct_id", "field", "model_label"], how="left")
+    dis_df.to_csv(res / "disagreements.csv", index=False)
+    print(json.dumps({k: metrics[k] for k in ("headline_cadro", "headline_pooled", "trial_level")}, indent=1))
+    for f in FIELDS:
+        print(f, {k: v for k, v in metrics["fields"][f].items() if k != "coverage_accuracy_curve"})
+    print("disagreements:", len(dis_df))
+
+
+if __name__ == "__main__":
+    main()
