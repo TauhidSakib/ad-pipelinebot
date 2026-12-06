@@ -12,6 +12,7 @@ Every LLM call is cached on disk by sha256(model + prompt + options).
 from __future__ import annotations
 
 import argparse
+import concurrent.futures as cf
 import hashlib
 import json
 import sys
@@ -50,7 +51,7 @@ def build_prompt(text: str, schema: dict[str, Field]) -> str:
         f = schema[name]
         parts.append(f"## {name}\nAllowed labels: {json.dumps(list(f.labels))}\nDefinition: {f.definition}\n{hints[name]}\n")
     parts.append("TRIAL RECORD:\n<<<\n" + text + "\n>>>\n")
-    parts.append('Return JSON: {"phase": {"label": ..., "evidence_quote": ..., "confidence": 0-1}, '
+    parts.append('Return JSON: {"phase": {"evidence_quote": ..., "label": ..., "confidence": 0-1}, '
                  '"therapeutic_purpose": {...}, "molecule_type": {...}, "cadro": {...}}')
     return "\n".join(parts)
 
@@ -58,11 +59,13 @@ def build_prompt(text: str, schema: dict[str, Field]) -> str:
 def json_schema(schema: dict[str, Field]) -> dict:
     """Ollama structured-output schema: label constrained to the allowed enum."""
     def field(f: Field) -> dict:
+        # evidence_quote first: constrained decoding follows property order, so the model
+        # commits to evidence before choosing the label.
         return {"type": "object", "properties": {
-            "label": {"type": "string", "enum": list(f.labels)},
             "evidence_quote": {"type": "string"},
+            "label": {"type": "string", "enum": list(f.labels)},
             "confidence": {"type": "number"}},
-            "required": ["label", "evidence_quote", "confidence"]}
+            "required": ["evidence_quote", "label", "confidence"]}
     return {"type": "object", "properties": {n: field(schema[n]) for n in FIELDS}, "required": list(FIELDS)}
 
 
@@ -159,6 +162,7 @@ def load_snapshot() -> dict[str, dict]:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=None, help="label only the first N gold trials")
+    ap.add_argument("--workers", type=int, default=4, help="concurrent trials (match OLLAMA_NUM_PARALLEL)")
     args = ap.parse_args()
     cfg = yaml.safe_load(open(ROOT / "config.yaml"))
     schema = load_schema(ROOT / cfg["paths"]["schema"])
@@ -167,15 +171,20 @@ def main() -> None:
     studies = load_snapshot()
     llm = LLM(cfg, schema)
     out = ROOT / cfg["paths"]["labels"]
-    with open(out, "w") as f:
-        for i, nct in enumerate(ids, 1):
-            r = label_trial(studies[nct], llm, schema, cfg)
+    results: dict[str, dict] = {}
+    # Trials are independent; with OLLAMA_NUM_PARALLEL>1 the server batches concurrent requests.
+    # Results are identical to a sequential run (fixed seeds, per-call cache); output is sorted by NCT ID.
+    with cf.ThreadPoolExecutor(max_workers=args.workers) as ex:
+        futs = {ex.submit(label_trial, studies[n], llm, schema, cfg): n for n in ids}
+        for i, fut in enumerate(cf.as_completed(futs), 1):
+            r = fut.result()
             r["model"] = cfg["model"]
-            f.write(json.dumps(r) + "\n")
-            f.flush()
+            results[r["nct_id"]] = r
             summ = " ".join(f"{k}={v['label']}" for k, v in r["fields"].items())
-            print(f"[{i}/{len(ids)}] {nct} {summ} (calls={llm.calls} cache_hits={llm.hits})", flush=True)
-
+            print(f"[{i}/{len(ids)}] {r['nct_id']} {summ} (calls={llm.calls} cache_hits={llm.hits})", flush=True)
+    with open(out, "w") as f:
+        for n in ids:
+            f.write(json.dumps(results[n]) + "\n")
 
 if __name__ == "__main__":
     main()
