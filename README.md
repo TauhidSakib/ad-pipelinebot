@@ -117,7 +117,7 @@ ClinicalTrials.gov API v2 ──► dated snapshot (data/raw/2026-12-06)        
 ```bash
 make env          # Python 3.11+ venv from requirements.txt (tested on 3.15)
 make gold-source  # download the report's supporting tables (Europe PMC, open access)
-make all          # gold → labels (from committed cache) → metrics → figure → inclusion → tests
+make all          # gold → labels (from committed cache) → metrics → figure → tests (inclusion step runs only after `make data`)
 ```
 
 `make all` runs offline from the committed snapshot and LLM cache in under a minute; no GPU is needed. To recompute the labels
