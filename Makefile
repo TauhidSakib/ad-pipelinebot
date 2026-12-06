@@ -8,10 +8,10 @@ env:
 
 gold-source:                       ## download the 2025 report supporting tables (Europe PMC, open access)
 	mkdir -p data/gold/source/supp
-	curl -sL -o data/gold/source/supp.zip "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12131090/supplementaryFiles"
+	curl -sSfL --retry 3 --retry-delay 2 -o data/gold/source/supp.zip "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC12131090/supplementaryFiles"
 	unzip -o -q data/gold/source/supp.zip -d data/gold/source/supp
 	mkdir -p data/gold/source2024
-	curl -sL -o data/gold/source2024/jats.xml "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11040692/fullTextXML"
+	curl -sSfL --retry 3 --retry-delay 2 -o data/gold/source2024/jats.xml "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC11040692/fullTextXML"
 
 gold:
 	$(PY) src/build_gold.py --year 2025
