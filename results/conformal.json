@@ -1,0 +1,2520 @@
+{
+ "gate-llama3.1-8b_v3+qwen2.5-7b_v2_vgate": {
+  "alpha": 0.1,
+  "delta": 0.1,
+  "method": "fixed_sequence",
+  "calibration_set": "2025 report, all 182 trials",
+  "thresholds": {
+   "phase": 1.0,
+   "therapeutic_purpose": null,
+   "molecule_type": 1.0,
+   "cadro": null
+  },
+  "calibration": {
+   "phase": {
+    "threshold": 1.0,
+    "method": "fixed_sequence",
+    "n_grid": 32,
+    "per_test_level": 0.1,
+    "grid": [
+     {
+      "threshold": 8.9,
+      "n_accepted": 69,
+      "errors": 0,
+      "error_ucb": 0.032820135702455525
+     },
+     {
+      "threshold": 8.8,
+      "n_accepted": 69,
+      "errors": 0,
+      "error_ucb": 0.032820135702455525
+     },
+     {
+      "threshold": 8.5,
+      "n_accepted": 69,
+      "errors": 0,
+      "error_ucb": 0.032820135702455525
+     },
+     {
+      "threshold": 8.0,
+      "n_accepted": 69,
+      "errors": 0,
+      "error_ucb": 0.032820135702455525
+     },
+     {
+      "threshold": 7.9,
+      "n_accepted": 165,
+      "errors": 0,
+      "error_ucb": 0.01385814067117249
+     },
+     {
+      "threshold": 7.8,
+      "n_accepted": 165,
+      "errors": 0,
+      "error_ucb": 0.01385814067117249
+     },
+     {
+      "threshold": 7.5,
+      "n_accepted": 165,
+      "errors": 0,
+      "error_ucb": 0.01385814067117249
+     },
+     {
+      "threshold": 7.0,
+      "n_accepted": 165,
+      "errors": 0,
+      "error_ucb": 0.01385814067117249
+     },
+     {
+      "threshold": 6.9,
+      "n_accepted": 168,
+      "errors": 0,
+      "error_ucb": 0.013612365942630395
+     },
+     {
+      "threshold": 6.8,
+      "n_accepted": 168,
+      "errors": 0,
+      "error_ucb": 0.013612365942630395
+     },
+     {
+      "threshold": 6.5,
+      "n_accepted": 168,
+      "errors": 0,
+      "error_ucb": 0.013612365942630395
+     },
+     {
+      "threshold": 6.0,
+      "n_accepted": 168,
+      "errors": 0,
+      "error_ucb": 0.013612365942630395
+     },
+     {
+      "threshold": 5.9,
+      "n_accepted": 172,
+      "errors": 0,
+      "error_ucb": 0.013297913635119332
+     },
+     {
+      "threshold": 5.8,
+      "n_accepted": 172,
+      "errors": 0,
+      "error_ucb": 0.013297913635119332
+     },
+     {
+      "threshold": 5.5,
+      "n_accepted": 172,
+      "errors": 0,
+      "error_ucb": 0.013297913635119332
+     },
+     {
+      "threshold": 5.0,
+      "n_accepted": 172,
+      "errors": 0,
+      "error_ucb": 0.013297913635119332
+     },
+     {
+      "threshold": 4.9,
+      "n_accepted": 172,
+      "errors": 0,
+      "error_ucb": 0.013297913635119332
+     },
+     {
+      "threshold": 4.8,
+      "n_accepted": 172,
+      "errors": 0,
+      "error_ucb": 0.013297913635119332
+     },
+     {
+      "threshold": 4.5,
+      "n_accepted": 172,
+      "errors": 0,
+      "error_ucb": 0.013297913635119332
+     },
+     {
+      "threshold": 4.0,
+      "n_accepted": 172,
+      "errors": 0,
+      "error_ucb": 0.013297913635119332
+     },
+     {
+      "threshold": 3.9,
+      "n_accepted": 172,
+      "errors": 0,
+      "error_ucb": 0.013297913635119332
+     },
+     {
+      "threshold": 3.8,
+      "n_accepted": 172,
+      "errors": 0,
+      "error_ucb": 0.013297913635119332
+     },
+     {
+      "threshold": 3.5,
+      "n_accepted": 172,
+      "errors": 0,
+      "error_ucb": 0.013297913635119332
+     },
+     {
+      "threshold": 3.0,
+      "n_accepted": 172,
+      "errors": 0,
+      "error_ucb": 0.013297913635119332
+     },
+     {
+      "threshold": 2.9,
+      "n_accepted": 172,
+      "errors": 0,
+      "error_ucb": 0.013297913635119332
+     },
+     {
+      "threshold": 2.8,
+      "n_accepted": 172,
+      "errors": 0,
+      "error_ucb": 0.013297913635119332
+     },
+     {
+      "threshold": 2.5,
+      "n_accepted": 172,
+      "errors": 0,
+      "error_ucb": 0.013297913635119332
+     },
+     {
+      "threshold": 2.0,
+      "n_accepted": 172,
+      "errors": 0,
+      "error_ucb": 0.013297913635119332
+     },
+     {
+      "threshold": 1.9,
+      "n_accepted": 172,
+      "errors": 0,
+      "error_ucb": 0.013297913635119332
+     },
+     {
+      "threshold": 1.8,
+      "n_accepted": 172,
+      "errors": 0,
+      "error_ucb": 0.013297913635119332
+     },
+     {
+      "threshold": 1.5,
+      "n_accepted": 172,
+      "errors": 0,
+      "error_ucb": 0.013297913635119332
+     },
+     {
+      "threshold": 1.0,
+      "n_accepted": 172,
+      "errors": 0,
+      "error_ucb": 0.013297913635119332
+     }
+    ]
+   },
+   "therapeutic_purpose": {
+    "threshold": null,
+    "method": "fixed_sequence",
+    "n_grid": 32,
+    "per_test_level": 0.1,
+    "grid": [
+     {
+      "threshold": 8.9,
+      "n_accepted": 16,
+      "errors": 2,
+      "error_ucb": 0.29956404281862464
+     }
+    ]
+   },
+   "molecule_type": {
+    "threshold": 1.0,
+    "method": "fixed_sequence",
+    "n_grid": 32,
+    "per_test_level": 0.1,
+    "grid": [
+     {
+      "threshold": 8.9,
+      "n_accepted": 59,
+      "errors": 0,
+      "error_ucb": 0.038275128884703684
+     },
+     {
+      "threshold": 8.8,
+      "n_accepted": 66,
+      "errors": 0,
+      "error_ucb": 0.03428609470339516
+     },
+     {
+      "threshold": 8.5,
+      "n_accepted": 66,
+      "errors": 0,
+      "error_ucb": 0.03428609470339516
+     },
+     {
+      "threshold": 8.0,
+      "n_accepted": 66,
+      "errors": 0,
+      "error_ucb": 0.03428609470339516
+     },
+     {
+      "threshold": 7.9,
+      "n_accepted": 76,
+      "errors": 1,
+      "error_ucb": 0.050217309275610154
+     },
+     {
+      "threshold": 7.8,
+      "n_accepted": 80,
+      "errors": 1,
+      "error_ucb": 0.04775175835878865
+     },
+     {
+      "threshold": 7.5,
+      "n_accepted": 81,
+      "errors": 1,
+      "error_ucb": 0.04717273513822398
+     },
+     {
+      "threshold": 7.0,
+      "n_accepted": 81,
+      "errors": 1,
+      "error_ucb": 0.04717273513822398
+     },
+     {
+      "threshold": 6.9,
+      "n_accepted": 90,
+      "errors": 1,
+      "error_ucb": 0.04253117590822959
+     },
+     {
+      "threshold": 6.8,
+      "n_accepted": 92,
+      "errors": 1,
+      "error_ucb": 0.041621093194033384
+     },
+     {
+      "threshold": 6.5,
+      "n_accepted": 92,
+      "errors": 1,
+      "error_ucb": 0.041621093194033384
+     },
+     {
+      "threshold": 6.0,
+      "n_accepted": 92,
+      "errors": 1,
+      "error_ucb": 0.041621093194033384
+     },
+     {
+      "threshold": 5.9,
+      "n_accepted": 94,
+      "errors": 1,
+      "error_ucb": 0.040749138113991626
+     },
+     {
+      "threshold": 5.8,
+      "n_accepted": 95,
+      "errors": 1,
+      "error_ucb": 0.04032671752644432
+     },
+     {
+      "threshold": 5.5,
+      "n_accepted": 95,
+      "errors": 1,
+      "error_ucb": 0.04032671752644432
+     },
+     {
+      "threshold": 5.0,
+      "n_accepted": 95,
+      "errors": 1,
+      "error_ucb": 0.04032671752644432
+     },
+     {
+      "threshold": 4.9,
+      "n_accepted": 96,
+      "errors": 1,
+      "error_ucb": 0.03991296407219293
+     },
+     {
+      "threshold": 4.8,
+      "n_accepted": 96,
+      "errors": 1,
+      "error_ucb": 0.03991296407219293
+     },
+     {
+      "threshold": 4.5,
+      "n_accepted": 96,
+      "errors": 1,
+      "error_ucb": 0.03991296407219293
+     },
+     {
+      "threshold": 4.0,
+      "n_accepted": 96,
+      "errors": 1,
+      "error_ucb": 0.03991296407219293
+     },
+     {
+      "threshold": 3.9,
+      "n_accepted": 96,
+      "errors": 1,
+      "error_ucb": 0.03991296407219293
+     },
+     {
+      "threshold": 3.8,
+      "n_accepted": 96,
+      "errors": 1,
+      "error_ucb": 0.03991296407219293
+     },
+     {
+      "threshold": 3.5,
+      "n_accepted": 96,
+      "errors": 1,
+      "error_ucb": 0.03991296407219293
+     },
+     {
+      "threshold": 3.0,
+      "n_accepted": 96,
+      "errors": 1,
+      "error_ucb": 0.03991296407219293
+     },
+     {
+      "threshold": 2.9,
+      "n_accepted": 96,
+      "errors": 1,
+      "error_ucb": 0.03991296407219293
+     },
+     {
+      "threshold": 2.8,
+      "n_accepted": 96,
+      "errors": 1,
+      "error_ucb": 0.03991296407219293
+     },
+     {
+      "threshold": 2.5,
+      "n_accepted": 96,
+      "errors": 1,
+      "error_ucb": 0.03991296407219293
+     },
+     {
+      "threshold": 2.0,
+      "n_accepted": 96,
+      "errors": 1,
+      "error_ucb": 0.03991296407219293
+     },
+     {
+      "threshold": 1.9,
+      "n_accepted": 96,
+      "errors": 1,
+      "error_ucb": 0.03991296407219293
+     },
+     {
+      "threshold": 1.8,
+      "n_accepted": 96,
+      "errors": 1,
+      "error_ucb": 0.03991296407219293
+     },
+     {
+      "threshold": 1.5,
+      "n_accepted": 96,
+      "errors": 1,
+      "error_ucb": 0.03991296407219293
+     },
+     {
+      "threshold": 1.0,
+      "n_accepted": 96,
+      "errors": 1,
+      "error_ucb": 0.03991296407219293
+     }
+    ]
+   },
+   "cadro": {
+    "threshold": null,
+    "method": "fixed_sequence",
+    "n_grid": 32,
+    "per_test_level": 0.1,
+    "grid": [
+     {
+      "threshold": 8.9,
+      "n_accepted": 5,
+      "errors": 1,
+      "error_ucb": 0.583890374619529
+     }
+    ]
+   }
+  },
+  "test": {
+   "2026_all": {
+    "phase": {
+     "n": 192,
+     "coverage": 0.953125,
+     "accuracy_on_accepted": 1.0,
+     "n_accepted": 183
+    },
+    "therapeutic_purpose": {
+     "n": 191,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "molecule_type": {
+     "n": 134,
+     "coverage": 0.7686567164179104,
+     "accuracy_on_accepted": 0.941747572815534,
+     "n_accepted": 103
+    },
+    "cadro": {
+     "n": 188,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "pooled_excluding_phase": {
+     "coverage": 0.20077972709551656,
+     "accuracy_on_accepted": 0.941747572815534,
+     "n_accepted": 103,
+     "n_cells": 513
+    },
+    "workload": {
+     "n_trials": 192,
+     "trials_needing_expert_review": 192,
+     "fraction_trials_needing_review": 1.0
+    }
+   },
+   "2026_heldout": {
+    "phase": {
+     "n": 64,
+     "coverage": 0.96875,
+     "accuracy_on_accepted": 1.0,
+     "n_accepted": 62
+    },
+    "therapeutic_purpose": {
+     "n": 63,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "molecule_type": {
+     "n": 42,
+     "coverage": 0.8571428571428571,
+     "accuracy_on_accepted": 0.9166666666666666,
+     "n_accepted": 36
+    },
+    "cadro": {
+     "n": 64,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "pooled_excluding_phase": {
+     "coverage": 0.21301775147928995,
+     "accuracy_on_accepted": 0.9166666666666666,
+     "n_accepted": 36,
+     "n_cells": 169
+    },
+    "workload": {
+     "n_trials": 64,
+     "trials_needing_expert_review": 64,
+     "fraction_trials_needing_review": 1.0
+    }
+   },
+   "2024_heldout": {
+    "phase": {
+     "n": 44,
+     "coverage": 0.9545454545454546,
+     "accuracy_on_accepted": 1.0,
+     "n_accepted": 42
+    },
+    "therapeutic_purpose": {
+     "n": 44,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "molecule_type": {
+     "n": 35,
+     "coverage": 0.9142857142857143,
+     "accuracy_on_accepted": 0.9375,
+     "n_accepted": 32
+    },
+    "cadro": {
+     "n": 44,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "pooled_excluding_phase": {
+     "coverage": 0.2601626016260163,
+     "accuracy_on_accepted": 0.9375,
+     "n_accepted": 32,
+     "n_cells": 123
+    },
+    "workload": {
+     "n_trials": 44,
+     "trials_needing_expert_review": 44,
+     "fraction_trials_needing_review": 1.0
+    }
+   }
+  },
+  "calibration_fit": {
+   "phase": {
+    "n": 182,
+    "coverage": 0.945054945054945,
+    "accuracy_on_accepted": 1.0,
+    "n_accepted": 172
+   },
+   "therapeutic_purpose": {
+    "n": 179,
+    "coverage": 0.0,
+    "accuracy_on_accepted": null,
+    "n_accepted": 0
+   },
+   "molecule_type": {
+    "n": 131,
+    "coverage": 0.732824427480916,
+    "accuracy_on_accepted": 0.9895833333333334,
+    "n_accepted": 96
+   },
+   "cadro": {
+    "n": 179,
+    "coverage": 0.0,
+    "accuracy_on_accepted": null,
+    "n_accepted": 0
+   },
+   "pooled_excluding_phase": {
+    "coverage": 0.19631901840490798,
+    "accuracy_on_accepted": 0.9895833333333334,
+    "n_accepted": 96,
+    "n_cells": 489
+   },
+   "workload": {
+    "n_trials": 182,
+    "trials_needing_expert_review": 182,
+    "fraction_trials_needing_review": 1.0
+   }
+  },
+  "bonferroni_variant": {
+   "alpha": 0.1,
+   "delta": 0.1,
+   "method": "bonferroni",
+   "calibration_set": "2025 report, all 182 trials",
+   "thresholds": {
+    "phase": 1.0,
+    "therapeutic_purpose": null,
+    "molecule_type": 1.0,
+    "cadro": null
+   },
+   "test": {
+    "2026_all": {
+     "phase": {
+      "n": 192,
+      "coverage": 0.953125,
+      "accuracy_on_accepted": 1.0,
+      "n_accepted": 183
+     },
+     "therapeutic_purpose": {
+      "n": 191,
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0
+     },
+     "molecule_type": {
+      "n": 134,
+      "coverage": 0.7686567164179104,
+      "accuracy_on_accepted": 0.941747572815534,
+      "n_accepted": 103
+     },
+     "cadro": {
+      "n": 188,
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0
+     },
+     "pooled_excluding_phase": {
+      "coverage": 0.20077972709551656,
+      "accuracy_on_accepted": 0.941747572815534,
+      "n_accepted": 103,
+      "n_cells": 513
+     },
+     "workload": {
+      "n_trials": 192,
+      "trials_needing_expert_review": 192,
+      "fraction_trials_needing_review": 1.0
+     }
+    },
+    "2026_heldout": {
+     "phase": {
+      "n": 64,
+      "coverage": 0.96875,
+      "accuracy_on_accepted": 1.0,
+      "n_accepted": 62
+     },
+     "therapeutic_purpose": {
+      "n": 63,
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0
+     },
+     "molecule_type": {
+      "n": 42,
+      "coverage": 0.8571428571428571,
+      "accuracy_on_accepted": 0.9166666666666666,
+      "n_accepted": 36
+     },
+     "cadro": {
+      "n": 64,
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0
+     },
+     "pooled_excluding_phase": {
+      "coverage": 0.21301775147928995,
+      "accuracy_on_accepted": 0.9166666666666666,
+      "n_accepted": 36,
+      "n_cells": 169
+     },
+     "workload": {
+      "n_trials": 64,
+      "trials_needing_expert_review": 64,
+      "fraction_trials_needing_review": 1.0
+     }
+    },
+    "2024_heldout": {
+     "phase": {
+      "n": 44,
+      "coverage": 0.9545454545454546,
+      "accuracy_on_accepted": 1.0,
+      "n_accepted": 42
+     },
+     "therapeutic_purpose": {
+      "n": 44,
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0
+     },
+     "molecule_type": {
+      "n": 35,
+      "coverage": 0.9142857142857143,
+      "accuracy_on_accepted": 0.9375,
+      "n_accepted": 32
+     },
+     "cadro": {
+      "n": 44,
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0
+     },
+     "pooled_excluding_phase": {
+      "coverage": 0.2601626016260163,
+      "accuracy_on_accepted": 0.9375,
+      "n_accepted": 32,
+      "n_cells": 123
+     },
+     "workload": {
+      "n_trials": 44,
+      "trials_needing_expert_review": 44,
+      "fraction_trials_needing_review": 1.0
+     }
+    }
+   },
+   "calibration_fit": {
+    "phase": {
+     "n": 182,
+     "coverage": 0.945054945054945,
+     "accuracy_on_accepted": 1.0,
+     "n_accepted": 172
+    },
+    "therapeutic_purpose": {
+     "n": 179,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "molecule_type": {
+     "n": 131,
+     "coverage": 0.732824427480916,
+     "accuracy_on_accepted": 0.9895833333333334,
+     "n_accepted": 96
+    },
+    "cadro": {
+     "n": 179,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "pooled_excluding_phase": {
+     "coverage": 0.19631901840490798,
+     "accuracy_on_accepted": 0.9895833333333334,
+     "n_accepted": 96,
+     "n_cells": 489
+    },
+    "workload": {
+     "n_trials": 182,
+     "trials_needing_expert_review": 182,
+     "fraction_trials_needing_review": 1.0
+    }
+   }
+  }
+ },
+ "llama3.1-8b_v2": {
+  "alpha": 0.1,
+  "delta": 0.1,
+  "method": "fixed_sequence",
+  "calibration_set": "2025 report, all 182 trials",
+  "thresholds": {
+   "phase": 1.0,
+   "therapeutic_purpose": null,
+   "molecule_type": null,
+   "cadro": null
+  },
+  "calibration": {
+   "phase": {
+    "threshold": 1.0,
+    "method": "fixed_sequence",
+    "n_grid": 16,
+    "per_test_level": 0.1,
+    "grid": [
+     {
+      "threshold": 4.9,
+      "n_accepted": 154,
+      "errors": 1,
+      "error_ucb": 0.025022129615467133
+     },
+     {
+      "threshold": 4.8,
+      "n_accepted": 155,
+      "errors": 2,
+      "error_ucb": 0.03397122151148269
+     },
+     {
+      "threshold": 4.5,
+      "n_accepted": 156,
+      "errors": 2,
+      "error_ucb": 0.033755779952311625
+     },
+     {
+      "threshold": 4.0,
+      "n_accepted": 156,
+      "errors": 2,
+      "error_ucb": 0.033755779952311625
+     },
+     {
+      "threshold": 3.9,
+      "n_accepted": 179,
+      "errors": 2,
+      "error_ucb": 0.029458784747823426
+     },
+     {
+      "threshold": 3.8,
+      "n_accepted": 179,
+      "errors": 2,
+      "error_ucb": 0.029458784747823426
+     },
+     {
+      "threshold": 3.5,
+      "n_accepted": 179,
+      "errors": 2,
+      "error_ucb": 0.029458784747823426
+     },
+     {
+      "threshold": 3.0,
+      "n_accepted": 179,
+      "errors": 2,
+      "error_ucb": 0.029458784747823426
+     },
+     {
+      "threshold": 2.9,
+      "n_accepted": 180,
+      "errors": 3,
+      "error_ucb": 0.03673726179056338
+     },
+     {
+      "threshold": 2.8,
+      "n_accepted": 181,
+      "errors": 4,
+      "error_ucb": 0.04367759208624858
+     },
+     {
+      "threshold": 2.5,
+      "n_accepted": 182,
+      "errors": 5,
+      "error_ucb": 0.05036248521011993
+     },
+     {
+      "threshold": 2.0,
+      "n_accepted": 182,
+      "errors": 5,
+      "error_ucb": 0.05036248521011993
+     },
+     {
+      "threshold": 1.9,
+      "n_accepted": 182,
+      "errors": 5,
+      "error_ucb": 0.05036248521011993
+     },
+     {
+      "threshold": 1.8,
+      "n_accepted": 182,
+      "errors": 5,
+      "error_ucb": 0.05036248521011993
+     },
+     {
+      "threshold": 1.5,
+      "n_accepted": 182,
+      "errors": 5,
+      "error_ucb": 0.05036248521011993
+     },
+     {
+      "threshold": 1.0,
+      "n_accepted": 182,
+      "errors": 5,
+      "error_ucb": 0.05036248521011993
+     }
+    ]
+   },
+   "therapeutic_purpose": {
+    "threshold": null,
+    "method": "fixed_sequence",
+    "n_grid": 16,
+    "per_test_level": 0.1,
+    "grid": [
+     {
+      "threshold": 4.9,
+      "n_accepted": 10,
+      "errors": 2,
+      "error_ucb": 0.449603888673586
+     }
+    ]
+   },
+   "molecule_type": {
+    "threshold": null,
+    "method": "fixed_sequence",
+    "n_grid": 16,
+    "per_test_level": 0.1,
+    "grid": [
+     {
+      "threshold": 4.9,
+      "n_accepted": 47,
+      "errors": 3,
+      "error_ucb": 0.1366490985375009
+     }
+    ]
+   },
+   "cadro": {
+    "threshold": null,
+    "method": "fixed_sequence",
+    "n_grid": 16,
+    "per_test_level": 0.1,
+    "grid": [
+     {
+      "threshold": 4.9,
+      "n_accepted": 9,
+      "errors": 1,
+      "error_ucb": 0.3683623637899257
+     }
+    ]
+   }
+  },
+  "test": {
+   "2024_heldout": {
+    "phase": {
+     "n": 44,
+     "coverage": 1.0,
+     "accuracy_on_accepted": 0.9772727272727273,
+     "n_accepted": 44
+    },
+    "therapeutic_purpose": {
+     "n": 44,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "molecule_type": {
+     "n": 35,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "cadro": {
+     "n": 44,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "pooled_excluding_phase": {
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0,
+     "n_cells": 123
+    },
+    "workload": {
+     "n_trials": 44,
+     "trials_needing_expert_review": 44,
+     "fraction_trials_needing_review": 1.0
+    }
+   }
+  },
+  "calibration_fit": {
+   "phase": {
+    "n": 182,
+    "coverage": 1.0,
+    "accuracy_on_accepted": 0.9725274725274725,
+    "n_accepted": 182
+   },
+   "therapeutic_purpose": {
+    "n": 179,
+    "coverage": 0.0,
+    "accuracy_on_accepted": null,
+    "n_accepted": 0
+   },
+   "molecule_type": {
+    "n": 131,
+    "coverage": 0.0,
+    "accuracy_on_accepted": null,
+    "n_accepted": 0
+   },
+   "cadro": {
+    "n": 179,
+    "coverage": 0.0,
+    "accuracy_on_accepted": null,
+    "n_accepted": 0
+   },
+   "pooled_excluding_phase": {
+    "coverage": 0.0,
+    "accuracy_on_accepted": null,
+    "n_accepted": 0,
+    "n_cells": 489
+   },
+   "workload": {
+    "n_trials": 182,
+    "trials_needing_expert_review": 182,
+    "fraction_trials_needing_review": 1.0
+   }
+  },
+  "bonferroni_variant": {
+   "alpha": 0.1,
+   "delta": 0.1,
+   "method": "bonferroni",
+   "calibration_set": "2025 report, all 182 trials",
+   "thresholds": {
+    "phase": 1.0,
+    "therapeutic_purpose": null,
+    "molecule_type": null,
+    "cadro": null
+   },
+   "test": {
+    "2024_heldout": {
+     "phase": {
+      "n": 44,
+      "coverage": 1.0,
+      "accuracy_on_accepted": 0.9772727272727273,
+      "n_accepted": 44
+     },
+     "therapeutic_purpose": {
+      "n": 44,
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0
+     },
+     "molecule_type": {
+      "n": 35,
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0
+     },
+     "cadro": {
+      "n": 44,
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0
+     },
+     "pooled_excluding_phase": {
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0,
+      "n_cells": 123
+     },
+     "workload": {
+      "n_trials": 44,
+      "trials_needing_expert_review": 44,
+      "fraction_trials_needing_review": 1.0
+     }
+    }
+   },
+   "calibration_fit": {
+    "phase": {
+     "n": 182,
+     "coverage": 1.0,
+     "accuracy_on_accepted": 0.9725274725274725,
+     "n_accepted": 182
+    },
+    "therapeutic_purpose": {
+     "n": 179,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "molecule_type": {
+     "n": 131,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "cadro": {
+     "n": 179,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "pooled_excluding_phase": {
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0,
+     "n_cells": 489
+    },
+    "workload": {
+     "n_trials": 182,
+     "trials_needing_expert_review": 182,
+     "fraction_trials_needing_review": 1.0
+    }
+   }
+  }
+ },
+ "llama3.1-8b_v3": {
+  "alpha": 0.1,
+  "delta": 0.1,
+  "method": "fixed_sequence",
+  "calibration_set": "2025 report, all 182 trials",
+  "thresholds": {
+   "phase": 1.0,
+   "therapeutic_purpose": null,
+   "molecule_type": null,
+   "cadro": null
+  },
+  "calibration": {
+   "phase": {
+    "threshold": 1.0,
+    "method": "fixed_sequence",
+    "n_grid": 16,
+    "per_test_level": 0.1,
+    "grid": [
+     {
+      "threshold": 4.9,
+      "n_accepted": 72,
+      "errors": 1,
+      "error_ucb": 0.05295127552324029
+     },
+     {
+      "threshold": 4.8,
+      "n_accepted": 72,
+      "errors": 1,
+      "error_ucb": 0.05295127552324029
+     },
+     {
+      "threshold": 4.5,
+      "n_accepted": 72,
+      "errors": 1,
+      "error_ucb": 0.05295127552324029
+     },
+     {
+      "threshold": 4.0,
+      "n_accepted": 72,
+      "errors": 1,
+      "error_ucb": 0.05295127552324029
+     },
+     {
+      "threshold": 3.9,
+      "n_accepted": 168,
+      "errors": 1,
+      "error_ucb": 0.022954881725588898
+     },
+     {
+      "threshold": 3.8,
+      "n_accepted": 169,
+      "errors": 1,
+      "error_ucb": 0.02282021464615817
+     },
+     {
+      "threshold": 3.5,
+      "n_accepted": 169,
+      "errors": 1,
+      "error_ucb": 0.02282021464615817
+     },
+     {
+      "threshold": 3.0,
+      "n_accepted": 169,
+      "errors": 1,
+      "error_ucb": 0.02282021464615817
+     },
+     {
+      "threshold": 2.9,
+      "n_accepted": 170,
+      "errors": 1,
+      "error_ucb": 0.02268711837268198
+     },
+     {
+      "threshold": 2.8,
+      "n_accepted": 170,
+      "errors": 1,
+      "error_ucb": 0.02268711837268198
+     },
+     {
+      "threshold": 2.5,
+      "n_accepted": 170,
+      "errors": 1,
+      "error_ucb": 0.02268711837268198
+     },
+     {
+      "threshold": 2.0,
+      "n_accepted": 170,
+      "errors": 1,
+      "error_ucb": 0.02268711837268198
+     },
+     {
+      "threshold": 1.9,
+      "n_accepted": 173,
+      "errors": 1,
+      "error_ucb": 0.02229698428622894
+     },
+     {
+      "threshold": 1.8,
+      "n_accepted": 173,
+      "errors": 1,
+      "error_ucb": 0.02229698428622894
+     },
+     {
+      "threshold": 1.5,
+      "n_accepted": 173,
+      "errors": 1,
+      "error_ucb": 0.02229698428622894
+     },
+     {
+      "threshold": 1.0,
+      "n_accepted": 173,
+      "errors": 1,
+      "error_ucb": 0.02229698428622894
+     }
+    ]
+   },
+   "therapeutic_purpose": {
+    "threshold": null,
+    "method": "fixed_sequence",
+    "n_grid": 16,
+    "per_test_level": 0.1,
+    "grid": [
+     {
+      "threshold": 4.9,
+      "n_accepted": 36,
+      "errors": 4,
+      "error_ucb": 0.20988867511565426
+     }
+    ]
+   },
+   "molecule_type": {
+    "threshold": null,
+    "method": "fixed_sequence",
+    "n_grid": 16,
+    "per_test_level": 0.1,
+    "grid": [
+     {
+      "threshold": 4.9,
+      "n_accepted": 76,
+      "errors": 6,
+      "error_ucb": 0.13445903279637256
+     }
+    ]
+   },
+   "cadro": {
+    "threshold": null,
+    "method": "fixed_sequence",
+    "n_grid": 16,
+    "per_test_level": 0.1,
+    "grid": [
+     {
+      "threshold": 4.9,
+      "n_accepted": 15,
+      "errors": 2,
+      "error_ucb": 0.3172871108599544
+     }
+    ]
+   }
+  },
+  "test": {
+   "2026_all": {
+    "phase": {
+     "n": 192,
+     "coverage": 0.9583333333333334,
+     "accuracy_on_accepted": 0.9945652173913043,
+     "n_accepted": 184
+    },
+    "therapeutic_purpose": {
+     "n": 191,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "molecule_type": {
+     "n": 134,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "cadro": {
+     "n": 188,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "pooled_excluding_phase": {
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0,
+     "n_cells": 513
+    },
+    "workload": {
+     "n_trials": 192,
+     "trials_needing_expert_review": 192,
+     "fraction_trials_needing_review": 1.0
+    }
+   },
+   "2026_heldout": {
+    "phase": {
+     "n": 64,
+     "coverage": 0.96875,
+     "accuracy_on_accepted": 1.0,
+     "n_accepted": 62
+    },
+    "therapeutic_purpose": {
+     "n": 63,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "molecule_type": {
+     "n": 42,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "cadro": {
+     "n": 64,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "pooled_excluding_phase": {
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0,
+     "n_cells": 169
+    },
+    "workload": {
+     "n_trials": 64,
+     "trials_needing_expert_review": 64,
+     "fraction_trials_needing_review": 1.0
+    }
+   },
+   "2024_heldout": {
+    "phase": {
+     "n": 44,
+     "coverage": 0.9545454545454546,
+     "accuracy_on_accepted": 1.0,
+     "n_accepted": 42
+    },
+    "therapeutic_purpose": {
+     "n": 44,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "molecule_type": {
+     "n": 35,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "cadro": {
+     "n": 44,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "pooled_excluding_phase": {
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0,
+     "n_cells": 123
+    },
+    "workload": {
+     "n_trials": 44,
+     "trials_needing_expert_review": 44,
+     "fraction_trials_needing_review": 1.0
+    }
+   }
+  },
+  "calibration_fit": {
+   "phase": {
+    "n": 182,
+    "coverage": 0.9505494505494505,
+    "accuracy_on_accepted": 0.9942196531791907,
+    "n_accepted": 173
+   },
+   "therapeutic_purpose": {
+    "n": 179,
+    "coverage": 0.0,
+    "accuracy_on_accepted": null,
+    "n_accepted": 0
+   },
+   "molecule_type": {
+    "n": 131,
+    "coverage": 0.0,
+    "accuracy_on_accepted": null,
+    "n_accepted": 0
+   },
+   "cadro": {
+    "n": 179,
+    "coverage": 0.0,
+    "accuracy_on_accepted": null,
+    "n_accepted": 0
+   },
+   "pooled_excluding_phase": {
+    "coverage": 0.0,
+    "accuracy_on_accepted": null,
+    "n_accepted": 0,
+    "n_cells": 489
+   },
+   "workload": {
+    "n_trials": 182,
+    "trials_needing_expert_review": 182,
+    "fraction_trials_needing_review": 1.0
+   }
+  },
+  "bonferroni_variant": {
+   "alpha": 0.1,
+   "delta": 0.1,
+   "method": "bonferroni",
+   "calibration_set": "2025 report, all 182 trials",
+   "thresholds": {
+    "phase": 1.0,
+    "therapeutic_purpose": null,
+    "molecule_type": null,
+    "cadro": null
+   },
+   "test": {
+    "2026_all": {
+     "phase": {
+      "n": 192,
+      "coverage": 0.9583333333333334,
+      "accuracy_on_accepted": 0.9945652173913043,
+      "n_accepted": 184
+     },
+     "therapeutic_purpose": {
+      "n": 191,
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0
+     },
+     "molecule_type": {
+      "n": 134,
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0
+     },
+     "cadro": {
+      "n": 188,
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0
+     },
+     "pooled_excluding_phase": {
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0,
+      "n_cells": 513
+     },
+     "workload": {
+      "n_trials": 192,
+      "trials_needing_expert_review": 192,
+      "fraction_trials_needing_review": 1.0
+     }
+    },
+    "2026_heldout": {
+     "phase": {
+      "n": 64,
+      "coverage": 0.96875,
+      "accuracy_on_accepted": 1.0,
+      "n_accepted": 62
+     },
+     "therapeutic_purpose": {
+      "n": 63,
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0
+     },
+     "molecule_type": {
+      "n": 42,
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0
+     },
+     "cadro": {
+      "n": 64,
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0
+     },
+     "pooled_excluding_phase": {
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0,
+      "n_cells": 169
+     },
+     "workload": {
+      "n_trials": 64,
+      "trials_needing_expert_review": 64,
+      "fraction_trials_needing_review": 1.0
+     }
+    },
+    "2024_heldout": {
+     "phase": {
+      "n": 44,
+      "coverage": 0.9545454545454546,
+      "accuracy_on_accepted": 1.0,
+      "n_accepted": 42
+     },
+     "therapeutic_purpose": {
+      "n": 44,
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0
+     },
+     "molecule_type": {
+      "n": 35,
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0
+     },
+     "cadro": {
+      "n": 44,
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0
+     },
+     "pooled_excluding_phase": {
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0,
+      "n_cells": 123
+     },
+     "workload": {
+      "n_trials": 44,
+      "trials_needing_expert_review": 44,
+      "fraction_trials_needing_review": 1.0
+     }
+    }
+   },
+   "calibration_fit": {
+    "phase": {
+     "n": 182,
+     "coverage": 0.9505494505494505,
+     "accuracy_on_accepted": 0.9942196531791907,
+     "n_accepted": 173
+    },
+    "therapeutic_purpose": {
+     "n": 179,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "molecule_type": {
+     "n": 131,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "cadro": {
+     "n": 179,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "pooled_excluding_phase": {
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0,
+     "n_cells": 489
+    },
+    "workload": {
+     "n_trials": 182,
+     "trials_needing_expert_review": 182,
+     "fraction_trials_needing_review": 1.0
+    }
+   }
+  }
+ },
+ "qwen2.5-7b_v2": {
+  "alpha": 0.1,
+  "delta": 0.1,
+  "method": "fixed_sequence",
+  "calibration_set": "2025 report, all 182 trials",
+  "thresholds": {
+   "phase": 1.0,
+   "therapeutic_purpose": null,
+   "molecule_type": 4.0,
+   "cadro": null
+  },
+  "calibration": {
+   "phase": {
+    "threshold": 1.0,
+    "method": "fixed_sequence",
+    "n_grid": 16,
+    "per_test_level": 0.1,
+    "grid": [
+     {
+      "threshold": 4.9,
+      "n_accepted": 176,
+      "errors": 0,
+      "error_ucb": 0.012997661101257644
+     },
+     {
+      "threshold": 4.8,
+      "n_accepted": 176,
+      "errors": 0,
+      "error_ucb": 0.012997661101257644
+     },
+     {
+      "threshold": 4.5,
+      "n_accepted": 176,
+      "errors": 0,
+      "error_ucb": 0.012997661101257644
+     },
+     {
+      "threshold": 4.0,
+      "n_accepted": 176,
+      "errors": 0,
+      "error_ucb": 0.012997661101257644
+     },
+     {
+      "threshold": 3.9,
+      "n_accepted": 180,
+      "errors": 0,
+      "error_ucb": 0.012710667759138455
+     },
+     {
+      "threshold": 3.8,
+      "n_accepted": 180,
+      "errors": 0,
+      "error_ucb": 0.012710667759138455
+     },
+     {
+      "threshold": 3.5,
+      "n_accepted": 180,
+      "errors": 0,
+      "error_ucb": 0.012710667759138455
+     },
+     {
+      "threshold": 3.0,
+      "n_accepted": 180,
+      "errors": 0,
+      "error_ucb": 0.012710667759138455
+     },
+     {
+      "threshold": 2.9,
+      "n_accepted": 181,
+      "errors": 0,
+      "error_ucb": 0.012640888813959724
+     },
+     {
+      "threshold": 2.8,
+      "n_accepted": 182,
+      "errors": 0,
+      "error_ucb": 0.01257187181958554
+     },
+     {
+      "threshold": 2.5,
+      "n_accepted": 182,
+      "errors": 0,
+      "error_ucb": 0.01257187181958554
+     },
+     {
+      "threshold": 2.0,
+      "n_accepted": 182,
+      "errors": 0,
+      "error_ucb": 0.01257187181958554
+     },
+     {
+      "threshold": 1.9,
+      "n_accepted": 182,
+      "errors": 0,
+      "error_ucb": 0.01257187181958554
+     },
+     {
+      "threshold": 1.8,
+      "n_accepted": 182,
+      "errors": 0,
+      "error_ucb": 0.01257187181958554
+     },
+     {
+      "threshold": 1.5,
+      "n_accepted": 182,
+      "errors": 0,
+      "error_ucb": 0.01257187181958554
+     },
+     {
+      "threshold": 1.0,
+      "n_accepted": 182,
+      "errors": 0,
+      "error_ucb": 0.01257187181958554
+     }
+    ]
+   },
+   "therapeutic_purpose": {
+    "threshold": null,
+    "method": "fixed_sequence",
+    "n_grid": 16,
+    "per_test_level": 0.1,
+    "grid": [
+     {
+      "threshold": 4.9,
+      "n_accepted": 36,
+      "errors": 2,
+      "error_ucb": 0.1411515651723444
+     }
+    ]
+   },
+   "molecule_type": {
+    "threshold": 4.0,
+    "method": "fixed_sequence",
+    "n_grid": 16,
+    "per_test_level": 0.1,
+    "grid": [
+     {
+      "threshold": 4.9,
+      "n_accepted": 73,
+      "errors": 1,
+      "error_ucb": 0.05224025560132451
+     },
+     {
+      "threshold": 4.8,
+      "n_accepted": 100,
+      "errors": 4,
+      "error_ucb": 0.07834752930811413
+     },
+     {
+      "threshold": 4.5,
+      "n_accepted": 102,
+      "errors": 4,
+      "error_ucb": 0.07684169323834199
+     },
+     {
+      "threshold": 4.0,
+      "n_accepted": 102,
+      "errors": 4,
+      "error_ucb": 0.07684169323834199
+     },
+     {
+      "threshold": 3.9,
+      "n_accepted": 115,
+      "errors": 8,
+      "error_ucb": 0.11054145536345795
+     }
+    ]
+   },
+   "cadro": {
+    "threshold": null,
+    "method": "fixed_sequence",
+    "n_grid": 16,
+    "per_test_level": 0.1,
+    "grid": [
+     {
+      "threshold": 4.9,
+      "n_accepted": 20,
+      "errors": 3,
+      "error_ucb": 0.3041868114074787
+     }
+    ]
+   }
+  },
+  "test": {
+   "2026_all": {
+    "phase": {
+     "n": 192,
+     "coverage": 1.0,
+     "accuracy_on_accepted": 1.0,
+     "n_accepted": 192
+    },
+    "therapeutic_purpose": {
+     "n": 191,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "molecule_type": {
+     "n": 134,
+     "coverage": 0.7388059701492538,
+     "accuracy_on_accepted": 0.9292929292929293,
+     "n_accepted": 99
+    },
+    "cadro": {
+     "n": 188,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "pooled_excluding_phase": {
+     "coverage": 0.19298245614035087,
+     "accuracy_on_accepted": 0.9292929292929293,
+     "n_accepted": 99,
+     "n_cells": 513
+    },
+    "workload": {
+     "n_trials": 192,
+     "trials_needing_expert_review": 192,
+     "fraction_trials_needing_review": 1.0
+    }
+   },
+   "2026_heldout": {
+    "phase": {
+     "n": 64,
+     "coverage": 1.0,
+     "accuracy_on_accepted": 1.0,
+     "n_accepted": 64
+    },
+    "therapeutic_purpose": {
+     "n": 63,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "molecule_type": {
+     "n": 42,
+     "coverage": 0.5952380952380952,
+     "accuracy_on_accepted": 0.88,
+     "n_accepted": 25
+    },
+    "cadro": {
+     "n": 64,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "pooled_excluding_phase": {
+     "coverage": 0.14792899408284024,
+     "accuracy_on_accepted": 0.88,
+     "n_accepted": 25,
+     "n_cells": 169
+    },
+    "workload": {
+     "n_trials": 64,
+     "trials_needing_expert_review": 64,
+     "fraction_trials_needing_review": 1.0
+    }
+   },
+   "2024_heldout": {
+    "phase": {
+     "n": 44,
+     "coverage": 1.0,
+     "accuracy_on_accepted": 1.0,
+     "n_accepted": 44
+    },
+    "therapeutic_purpose": {
+     "n": 44,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "molecule_type": {
+     "n": 35,
+     "coverage": 0.7428571428571429,
+     "accuracy_on_accepted": 0.9615384615384616,
+     "n_accepted": 26
+    },
+    "cadro": {
+     "n": 44,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "pooled_excluding_phase": {
+     "coverage": 0.21138211382113822,
+     "accuracy_on_accepted": 0.9615384615384616,
+     "n_accepted": 26,
+     "n_cells": 123
+    },
+    "workload": {
+     "n_trials": 44,
+     "trials_needing_expert_review": 44,
+     "fraction_trials_needing_review": 1.0
+    }
+   }
+  },
+  "calibration_fit": {
+   "phase": {
+    "n": 182,
+    "coverage": 1.0,
+    "accuracy_on_accepted": 1.0,
+    "n_accepted": 182
+   },
+   "therapeutic_purpose": {
+    "n": 179,
+    "coverage": 0.0,
+    "accuracy_on_accepted": null,
+    "n_accepted": 0
+   },
+   "molecule_type": {
+    "n": 131,
+    "coverage": 0.7786259541984732,
+    "accuracy_on_accepted": 0.9607843137254902,
+    "n_accepted": 102
+   },
+   "cadro": {
+    "n": 179,
+    "coverage": 0.0,
+    "accuracy_on_accepted": null,
+    "n_accepted": 0
+   },
+   "pooled_excluding_phase": {
+    "coverage": 0.2085889570552147,
+    "accuracy_on_accepted": 0.9607843137254902,
+    "n_accepted": 102,
+    "n_cells": 489
+   },
+   "workload": {
+    "n_trials": 182,
+    "trials_needing_expert_review": 182,
+    "fraction_trials_needing_review": 1.0
+   }
+  },
+  "bonferroni_variant": {
+   "alpha": 0.1,
+   "delta": 0.1,
+   "method": "bonferroni",
+   "calibration_set": "2025 report, all 182 trials",
+   "thresholds": {
+    "phase": 1.0,
+    "therapeutic_purpose": null,
+    "molecule_type": 4.9,
+    "cadro": null
+   },
+   "test": {
+    "2026_all": {
+     "phase": {
+      "n": 192,
+      "coverage": 1.0,
+      "accuracy_on_accepted": 1.0,
+      "n_accepted": 192
+     },
+     "therapeutic_purpose": {
+      "n": 191,
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0
+     },
+     "molecule_type": {
+      "n": 134,
+      "coverage": 0.5149253731343284,
+      "accuracy_on_accepted": 0.9855072463768116,
+      "n_accepted": 69
+     },
+     "cadro": {
+      "n": 188,
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0
+     },
+     "pooled_excluding_phase": {
+      "coverage": 0.13450292397660818,
+      "accuracy_on_accepted": 0.9855072463768116,
+      "n_accepted": 69,
+      "n_cells": 513
+     },
+     "workload": {
+      "n_trials": 192,
+      "trials_needing_expert_review": 192,
+      "fraction_trials_needing_review": 1.0
+     }
+    },
+    "2026_heldout": {
+     "phase": {
+      "n": 64,
+      "coverage": 1.0,
+      "accuracy_on_accepted": 1.0,
+      "n_accepted": 64
+     },
+     "therapeutic_purpose": {
+      "n": 63,
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0
+     },
+     "molecule_type": {
+      "n": 42,
+      "coverage": 0.38095238095238093,
+      "accuracy_on_accepted": 0.9375,
+      "n_accepted": 16
+     },
+     "cadro": {
+      "n": 64,
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0
+     },
+     "pooled_excluding_phase": {
+      "coverage": 0.09467455621301775,
+      "accuracy_on_accepted": 0.9375,
+      "n_accepted": 16,
+      "n_cells": 169
+     },
+     "workload": {
+      "n_trials": 64,
+      "trials_needing_expert_review": 64,
+      "fraction_trials_needing_review": 1.0
+     }
+    },
+    "2024_heldout": {
+     "phase": {
+      "n": 44,
+      "coverage": 1.0,
+      "accuracy_on_accepted": 1.0,
+      "n_accepted": 44
+     },
+     "therapeutic_purpose": {
+      "n": 44,
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0
+     },
+     "molecule_type": {
+      "n": 35,
+      "coverage": 0.5428571428571428,
+      "accuracy_on_accepted": 0.9473684210526315,
+      "n_accepted": 19
+     },
+     "cadro": {
+      "n": 44,
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0
+     },
+     "pooled_excluding_phase": {
+      "coverage": 0.15447154471544716,
+      "accuracy_on_accepted": 0.9473684210526315,
+      "n_accepted": 19,
+      "n_cells": 123
+     },
+     "workload": {
+      "n_trials": 44,
+      "trials_needing_expert_review": 44,
+      "fraction_trials_needing_review": 1.0
+     }
+    }
+   },
+   "calibration_fit": {
+    "phase": {
+     "n": 182,
+     "coverage": 1.0,
+     "accuracy_on_accepted": 1.0,
+     "n_accepted": 182
+    },
+    "therapeutic_purpose": {
+     "n": 179,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "molecule_type": {
+     "n": 131,
+     "coverage": 0.5572519083969466,
+     "accuracy_on_accepted": 0.9863013698630136,
+     "n_accepted": 73
+    },
+    "cadro": {
+     "n": 179,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "pooled_excluding_phase": {
+     "coverage": 0.1492842535787321,
+     "accuracy_on_accepted": 0.9863013698630136,
+     "n_accepted": 73,
+     "n_cells": 489
+    },
+    "workload": {
+     "n_trials": 182,
+     "trials_needing_expert_review": 182,
+     "fraction_trials_needing_review": 1.0
+    }
+   }
+  }
+ },
+ "qwen2.5-7b_v4": {
+  "alpha": 0.1,
+  "delta": 0.1,
+  "method": "fixed_sequence",
+  "calibration_set": "2025 report, all 182 trials",
+  "thresholds": {
+   "phase": 1.0,
+   "therapeutic_purpose": null,
+   "molecule_type": null,
+   "cadro": null
+  },
+  "calibration": {
+   "phase": {
+    "threshold": 1.0,
+    "method": "fixed_sequence",
+    "n_grid": 16,
+    "per_test_level": 0.1,
+    "grid": [
+     {
+      "threshold": 4.9,
+      "n_accepted": 177,
+      "errors": 1,
+      "error_ucb": 0.021797209020443988
+     },
+     {
+      "threshold": 4.8,
+      "n_accepted": 177,
+      "errors": 1,
+      "error_ucb": 0.021797209020443988
+     },
+     {
+      "threshold": 4.5,
+      "n_accepted": 177,
+      "errors": 1,
+      "error_ucb": 0.021797209020443988
+     },
+     {
+      "threshold": 4.0,
+      "n_accepted": 177,
+      "errors": 1,
+      "error_ucb": 0.021797209020443988
+     },
+     {
+      "threshold": 3.9,
+      "n_accepted": 178,
+      "errors": 1,
+      "error_ucb": 0.021675746276007154
+     },
+     {
+      "threshold": 3.8,
+      "n_accepted": 178,
+      "errors": 1,
+      "error_ucb": 0.021675746276007154
+     },
+     {
+      "threshold": 3.5,
+      "n_accepted": 178,
+      "errors": 1,
+      "error_ucb": 0.021675746276007154
+     },
+     {
+      "threshold": 3.0,
+      "n_accepted": 178,
+      "errors": 1,
+      "error_ucb": 0.021675746276007154
+     },
+     {
+      "threshold": 2.9,
+      "n_accepted": 182,
+      "errors": 1,
+      "error_ucb": 0.021203136529252674
+     },
+     {
+      "threshold": 2.8,
+      "n_accepted": 182,
+      "errors": 1,
+      "error_ucb": 0.021203136529252674
+     },
+     {
+      "threshold": 2.5,
+      "n_accepted": 182,
+      "errors": 1,
+      "error_ucb": 0.021203136529252674
+     },
+     {
+      "threshold": 2.0,
+      "n_accepted": 182,
+      "errors": 1,
+      "error_ucb": 0.021203136529252674
+     },
+     {
+      "threshold": 1.9,
+      "n_accepted": 182,
+      "errors": 1,
+      "error_ucb": 0.021203136529252674
+     },
+     {
+      "threshold": 1.8,
+      "n_accepted": 182,
+      "errors": 1,
+      "error_ucb": 0.021203136529252674
+     },
+     {
+      "threshold": 1.5,
+      "n_accepted": 182,
+      "errors": 1,
+      "error_ucb": 0.021203136529252674
+     },
+     {
+      "threshold": 1.0,
+      "n_accepted": 182,
+      "errors": 1,
+      "error_ucb": 0.021203136529252674
+     }
+    ]
+   },
+   "therapeutic_purpose": {
+    "threshold": null,
+    "method": "fixed_sequence",
+    "n_grid": 16,
+    "per_test_level": 0.1,
+    "grid": [
+     {
+      "threshold": 4.9,
+      "n_accepted": 71,
+      "errors": 9,
+      "error_ucb": 0.19271795115154386
+     }
+    ]
+   },
+   "molecule_type": {
+    "threshold": null,
+    "method": "fixed_sequence",
+    "n_grid": 16,
+    "per_test_level": 0.1,
+    "grid": [
+     {
+      "threshold": 4.9,
+      "n_accepted": 93,
+      "errors": 7,
+      "error_ucb": 0.12332434558412093
+     }
+    ]
+   },
+   "cadro": {
+    "threshold": null,
+    "method": "fixed_sequence",
+    "n_grid": 16,
+    "per_test_level": 0.1,
+    "grid": [
+     {
+      "threshold": 4.9,
+      "n_accepted": 33,
+      "errors": 7,
+      "error_ucb": 0.33090167938207954
+     }
+    ]
+   }
+  },
+  "test": {
+   "2026_all": {
+    "phase": {
+     "n": 192,
+     "coverage": 1.0,
+     "accuracy_on_accepted": 0.9947916666666666,
+     "n_accepted": 192
+    },
+    "therapeutic_purpose": {
+     "n": 191,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "molecule_type": {
+     "n": 134,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "cadro": {
+     "n": 188,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "pooled_excluding_phase": {
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0,
+     "n_cells": 513
+    },
+    "workload": {
+     "n_trials": 192,
+     "trials_needing_expert_review": 192,
+     "fraction_trials_needing_review": 1.0
+    }
+   },
+   "2026_heldout": {
+    "phase": {
+     "n": 64,
+     "coverage": 1.0,
+     "accuracy_on_accepted": 1.0,
+     "n_accepted": 64
+    },
+    "therapeutic_purpose": {
+     "n": 63,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "molecule_type": {
+     "n": 42,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "cadro": {
+     "n": 64,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "pooled_excluding_phase": {
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0,
+     "n_cells": 169
+    },
+    "workload": {
+     "n_trials": 64,
+     "trials_needing_expert_review": 64,
+     "fraction_trials_needing_review": 1.0
+    }
+   },
+   "2024_heldout": {
+    "phase": {
+     "n": 44,
+     "coverage": 1.0,
+     "accuracy_on_accepted": 1.0,
+     "n_accepted": 44
+    },
+    "therapeutic_purpose": {
+     "n": 44,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "molecule_type": {
+     "n": 35,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "cadro": {
+     "n": 44,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "pooled_excluding_phase": {
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0,
+     "n_cells": 123
+    },
+    "workload": {
+     "n_trials": 44,
+     "trials_needing_expert_review": 44,
+     "fraction_trials_needing_review": 1.0
+    }
+   }
+  },
+  "calibration_fit": {
+   "phase": {
+    "n": 182,
+    "coverage": 1.0,
+    "accuracy_on_accepted": 0.9945054945054945,
+    "n_accepted": 182
+   },
+   "therapeutic_purpose": {
+    "n": 179,
+    "coverage": 0.0,
+    "accuracy_on_accepted": null,
+    "n_accepted": 0
+   },
+   "molecule_type": {
+    "n": 131,
+    "coverage": 0.0,
+    "accuracy_on_accepted": null,
+    "n_accepted": 0
+   },
+   "cadro": {
+    "n": 179,
+    "coverage": 0.0,
+    "accuracy_on_accepted": null,
+    "n_accepted": 0
+   },
+   "pooled_excluding_phase": {
+    "coverage": 0.0,
+    "accuracy_on_accepted": null,
+    "n_accepted": 0,
+    "n_cells": 489
+   },
+   "workload": {
+    "n_trials": 182,
+    "trials_needing_expert_review": 182,
+    "fraction_trials_needing_review": 1.0
+   }
+  },
+  "bonferroni_variant": {
+   "alpha": 0.1,
+   "delta": 0.1,
+   "method": "bonferroni",
+   "calibration_set": "2025 report, all 182 trials",
+   "thresholds": {
+    "phase": 1.0,
+    "therapeutic_purpose": null,
+    "molecule_type": null,
+    "cadro": null
+   },
+   "test": {
+    "2026_all": {
+     "phase": {
+      "n": 192,
+      "coverage": 1.0,
+      "accuracy_on_accepted": 0.9947916666666666,
+      "n_accepted": 192
+     },
+     "therapeutic_purpose": {
+      "n": 191,
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0
+     },
+     "molecule_type": {
+      "n": 134,
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0
+     },
+     "cadro": {
+      "n": 188,
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0
+     },
+     "pooled_excluding_phase": {
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0,
+      "n_cells": 513
+     },
+     "workload": {
+      "n_trials": 192,
+      "trials_needing_expert_review": 192,
+      "fraction_trials_needing_review": 1.0
+     }
+    },
+    "2026_heldout": {
+     "phase": {
+      "n": 64,
+      "coverage": 1.0,
+      "accuracy_on_accepted": 1.0,
+      "n_accepted": 64
+     },
+     "therapeutic_purpose": {
+      "n": 63,
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0
+     },
+     "molecule_type": {
+      "n": 42,
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0
+     },
+     "cadro": {
+      "n": 64,
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0
+     },
+     "pooled_excluding_phase": {
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0,
+      "n_cells": 169
+     },
+     "workload": {
+      "n_trials": 64,
+      "trials_needing_expert_review": 64,
+      "fraction_trials_needing_review": 1.0
+     }
+    },
+    "2024_heldout": {
+     "phase": {
+      "n": 44,
+      "coverage": 1.0,
+      "accuracy_on_accepted": 1.0,
+      "n_accepted": 44
+     },
+     "therapeutic_purpose": {
+      "n": 44,
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0
+     },
+     "molecule_type": {
+      "n": 35,
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0
+     },
+     "cadro": {
+      "n": 44,
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0
+     },
+     "pooled_excluding_phase": {
+      "coverage": 0.0,
+      "accuracy_on_accepted": null,
+      "n_accepted": 0,
+      "n_cells": 123
+     },
+     "workload": {
+      "n_trials": 44,
+      "trials_needing_expert_review": 44,
+      "fraction_trials_needing_review": 1.0
+     }
+    }
+   },
+   "calibration_fit": {
+    "phase": {
+     "n": 182,
+     "coverage": 1.0,
+     "accuracy_on_accepted": 0.9945054945054945,
+     "n_accepted": 182
+    },
+    "therapeutic_purpose": {
+     "n": 179,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "molecule_type": {
+     "n": 131,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "cadro": {
+     "n": 179,
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0
+    },
+    "pooled_excluding_phase": {
+     "coverage": 0.0,
+     "accuracy_on_accepted": null,
+     "n_accepted": 0,
+     "n_cells": 489
+    },
+    "workload": {
+     "n_trials": 182,
+     "trials_needing_expert_review": 182,
+     "fraction_trials_needing_review": 1.0
+    }
+   }
+  }
+ }
+}
