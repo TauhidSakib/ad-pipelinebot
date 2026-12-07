@@ -17,7 +17,7 @@ def test_loads_all_fields():
 def test_gold_labels_are_in_schema():
     import pandas as pd
     s = load_schema()
-    for year in (2024, 2025):
+    for year in (2023, 2024, 2025, 2026):
         gold = pd.read_csv(Path(__file__).resolve().parents[1] / f"data/gold/gold_{year}.csv", keep_default_na=False)
         for f in FIELDS:
             for v in gold[f]:

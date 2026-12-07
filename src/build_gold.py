@@ -33,9 +33,14 @@ TABLES = {  # file -> (phase, table label in the paper)
 }
 NCT_RE = re.compile(r"NCT\d{8}")
 # 2024 report: Tables 1-3 are inline in the article (JATS XML from Europe PMC, PMC11040692).
-JATS_2024 = ROOT / "data/gold/source2024/jats.xml"
-TABLES_2024 = {"trc212465-tbl-0001": ("Phase 3", "Table 1"), "trc212465-tbl-0002": ("Phase 2", "Table 2"),
-               "trc212465-tbl-0003": ("Phase 1", "Table 3")}
+JATS = {  # report year -> (JATS file, {table id: (phase, label)}); 2023/2024/2026 tables are inline in the article
+    2024: (ROOT / "data/gold/source2024/jats.xml", {"trc212465-tbl-0001": ("Phase 3", "Table 1"),
+           "trc212465-tbl-0002": ("Phase 2", "Table 2"), "trc212465-tbl-0003": ("Phase 1", "Table 3")}),
+    2023: (ROOT / "data/gold/source2023/jats.xml", {"trc212385-tbl-0001": ("Phase 3", "Table 1"),
+           "trc212385-tbl-0002": ("Phase 2", "Table 2"), "trc212385-tbl-0003": ("Phase 1", "Table 3")}),
+    2026: (ROOT / "data/gold/source2026/jats.xml", {"trc270251-tbl-0001": ("Phase 3", "Table 1"),
+           "trc270251-tbl-0002": ("Phase 2", "Table 2"), "trc270251-tbl-0003": ("Phase 1", "Table 3")}),
+}
 
 
 def _clean(s: str) -> str:
@@ -46,16 +51,18 @@ def _clean(s: str) -> str:
     return " ".join(s.split())
 
 
-def read_jats_tables(path: Path) -> dict[str, list[list[list[str]]]]:
-    """Parse the 2024 inline tables into table id -> rows -> cells -> text parts."""
+def read_jats_tables(path: Path, table_ids) -> dict[str, list[list[list[str]]]]:
+    """Parse inline JATS tables into table id -> rows -> cells -> text parts."""
     t = path.read_text()
     out = {}
-    for tid in TABLES_2024:
-        seg = t[t.find(f'id="{tid}"'):]
+    for tid in table_ids:
+        m = re.search(rf'<table-wrap[^>]*\bid="{tid}"', t)  # anchor on the table element, not earlier mentions
+        seg = t[m.start():]
         seg = seg[: seg.find("</table-wrap>")]
         rows = []
         for tr in re.findall(r"<tr.*?</tr>", seg, re.S):
-            cells = re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", tr, re.S)
+            # keep empty self-closing cells (<td .../>): 2023 continuation rows use them for merged columns
+            cells = [m.group(1) or "" for m in re.finditer(r"<t[dh][^>]*?(?:/>|>(.*?)</t[dh]>)", tr, re.S)]
             rows.append([[x for x in (_clean(p) for p in re.split(r"<[^>]+>", c)) if x] for c in cells])
         out[tid] = rows
     return out
@@ -96,6 +103,25 @@ def split_purpose(purpose: str) -> tuple[str, str, str]:
     if low.startswith("disease-modifying") or low.startswith("disease modifying"):
         # MANUAL (2024): the 2024 report says 'Disease-modifying ...'; the 2025 report renamed DMT to DTT.
         low = "dtt" + low[len("disease-modifying"):]
+    if low.startswith("dm,") or low.startswith("dm "):
+        low = "dmt" + low[2:]  # MANUAL (2023): one cell reads 'DM, biologic' (typo for DMT)
+    if low.startswith("sx, cognition") or low.startswith("sx cognition"):
+        return "Cognitive enhancement", "", ""  # MANUAL (2023): 'Sx' = symptomatic
+    if low.startswith("sx, behavior") or low.startswith("sx behavior"):
+        return "Neuropsychiatric symptom treatment", "", ""
+    if low.startswith("stt"):
+        # MANUAL (2026): 'STT; cognition enhancer' / 'STT; neuropsychiatric (...)' / 'STT; other symptoms (...)'
+        parts = [x.strip() for x in re.split(r"stt;", low) if x.strip()]
+        cls = sorted({"Cognitive enhancement" if x.startswith("cognit") else
+                      "Neuropsychiatric symptom treatment" if x.startswith("neuropsych") else "NA" for x in parts})
+        nps = "; ".join(m for x in parts for m in re.findall(r"\(([^)]*)\)", x)) if "neuropsych" in low else ""
+        if cls == ["NA"]:
+            return "NA", "", ""  # MANUAL (2026): 'other symptoms (seizure)' has no matching purpose category
+        cls = [c for c in cls if c != "NA"]
+        return (cls[0] if len(cls) == 1 else "MULTI:" + " | ".join(cls)), "", nps
+    if low.startswith("dmt"):
+        # MANUAL (2023): 'DMT, biologic' / 'DMT, small molecule' -> DTT (same category, renamed in 2025).
+        low = "dtt" + low[3:]
     if low.startswith("dtt"):
         mol = "biologic" if "biologic" in low else "small molecule" if "small" in low else "UNSPECIFIED"
         return "DTT", mol, ""
@@ -115,12 +141,17 @@ CADRO_CANON = {
     "gut-brain axis": "Gut-Brain Axis",
     "multiple": "Multi-target",   # MANUAL: 'Multiple' (2 orexin antagonists) is not in the paper's list; merged with 'multitarget'
     "undisclosed": "NA",          # MANUAL: undisclosed mechanism -> not evaluable
+    "aβ": "Amyloid beta",         # MANUAL (2023): abbreviation used in the 2023 tables
+    "abeta": "Amyloid beta",
 }
 
 
 def canon_cadro(c: str) -> str:
     """Map a table CADRO string to its canonical form: CADRO_CANON, else a case-insensitive schema match."""
     key = _clean(c).lower()
+    # MANUAL (2023/2026): spacing/punctuation variants, e.g. 'Synaptic plasticity/ neuroprotection',
+    # 'APOE, lipids, and lipoprotein receptors', 'Amyloid-beta'
+    key = re.sub(r"\s*/\s*", "/", key).replace(", and ", " and ").replace("amyloid-beta", "amyloid beta")
     if key in CADRO_CANON:
         return CADRO_CANON[key]
     labels = json.loads((ROOT / "data/gold/schema.json").read_text())["fields"]["cadro"]["labels"]
@@ -135,9 +166,10 @@ def _tables(year: int):
     if year == 2025:
         for fname, (phase, label) in TABLES.items():
             yield phase, label, read_docx_table(SUPP / fname)
-    elif year == 2024:
-        parsed = read_jats_tables(JATS_2024)
-        for tid, (phase, label) in TABLES_2024.items():
+    elif year in JATS:
+        path, tables = JATS[year]
+        parsed = read_jats_tables(path, tables)
+        for tid, (phase, label) in tables.items():
             yield phase, label, parsed[tid]
     else:
         raise ValueError(year)
@@ -149,8 +181,18 @@ def build(year: int = 2025) -> tuple[pd.DataFrame, list]:
     for phase, label, rows in _tables(year):
         header = [" ".join(c).lower() for c in rows[0]]
         assert header[0] == "agent" and header[1] == "therapeutic purpose" and header[2].startswith("cadro") \
-            and header[4] == "clinical trial", header
+            and header[4].startswith("clinical trial"), header
+        prev = None
         for i, r in enumerate(rows[1:], start=2):
+            first = next((" ".join(c) for c in r if c), "")
+            if prev is not None and NCT_RE.match(first):
+                # MANUAL (2023): continuation row of a merged-cell agent block (first non-empty cell is an NCT ID,
+                # with 0-4 empty leading cells) -> inherit the agent's labels from the previous agent row
+                tail = [c for c in r if c]
+                r = [prev[0], prev[1], prev[2], prev[3]] + tail
+                log.append({"table": label, "row": i, "issue": "continuation row inherited agent labels", "agent": " ".join(r[0])})
+            elif len(r) >= 5 and r[0]:
+                prev = r
             if len(r) < 5 or not r[0]:
                 log.append({"table": label, "row": i, "issue": "empty or short row skipped", "cells": r})
                 continue
@@ -175,7 +217,7 @@ def build(year: int = 2025) -> tuple[pd.DataFrame, list]:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--year", type=int, default=2025, choices=[2024, 2025])
+    ap.add_argument("--year", type=int, default=2025, choices=[2023, 2024, 2025, 2026])
     year = ap.parse_args().year
     df, log = build(year)
     out = ROOT / "data/gold"
