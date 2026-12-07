@@ -218,7 +218,7 @@ def distribution(pred: pd.DataFrame, gold: pd.DataFrame) -> dict:
             gc[p] += 1 / len(parts)
     pc = Counter(v for v in pred.cadro if isinstance(v, str) and v != ABSTAIN)
     pc[ABSTAIN] = int(sum(not isinstance(v, str) or v == ABSTAIN for v in pred.cadro))
-    classes = sorted(set(gc) | set(pc), key=lambda c: (c == ABSTAIN, -gc.get(c, 0)))
+    classes = sorted(set(gc) | set(pc), key=lambda c: (c == ABSTAIN, -gc.get(c, 0), c))
     return {c: {"gold": round(gc.get(c, 0), 2), "predicted": pc.get(c, 0)} for c in classes}
 
 

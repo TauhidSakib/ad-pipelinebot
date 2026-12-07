@@ -313,8 +313,9 @@ def main() -> None:
             r["model"] = cfg["model"]
             r["prompt_version"] = cfg["prompt_version"]
             if cfg.get("examples"):
+                # the retrieved examples quote report tables (CC BY-NC-ND); they are rebuilt from the local gold
+                # files at run time and not stored with the labels
                 r["test_year"] = args.test_year
-                r["few_shot_examples"] = cfg["examples"][r["nct_id"]]
             results[r["nct_id"]] = r
             summ = " ".join(f"{k}={v['label']}" for k, v in r["fields"].items())
             print(f"[{i}/{len(ids)}] {r['nct_id']} {summ} (calls={llm.calls} cache_hits={llm.hits} timeouts={llm.timeouts})", flush=True)

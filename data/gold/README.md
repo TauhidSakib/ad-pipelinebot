@@ -1,8 +1,12 @@
+> **Not redistributed.** The pipeline reports are CC BY-NC (2023) or CC BY-NC-ND (2024–2026), so this repository ships
+> only the code and the documentation below. `make gold-source gold` rebuilds every `gold_*.csv` locally from the
+> open-access articles.
+
 # Gold set: 2025 AD drug development pipeline report
 
 **Source.** Cummings J, Zhou Y, Lee G, Zhong K, Fonseca J, Leisgang-Osse AM, Cheng F. *Alzheimer's disease drug
 development pipeline: 2025.* Alzheimer's Dement (N Y). 2025;11:e70098. doi:10.1002/trc2.70098 · PMC12131090 · PMID 40463637.
-Open access (CC BY). The supporting-information files were downloaded from Europe PMC
+Open access (CC BY-NC-ND 4.0). The supporting-information files were downloaded from Europe PMC
 (`/webservices/rest/PMC12131090/supplementaryFiles`). The source files live in `data/gold/source/`, which is not
 redistributed in git: run `make gold-source` to fetch them.
 
@@ -56,7 +60,7 @@ Note: the Methods sentence reads "11 CADRO categories include …" but goes on t
 # Gold set: 2024 report (held-out year)
 
 **Source.** Cummings J, Zhou Y, Lee G, Zhong K, Fonseca J, Cheng F. *Alzheimer's disease drug development pipeline: 2024.*
-Alzheimer's Dement (N Y). 2024;10(2):e12465. PMC11040692 · PMID 38659717. Open access. In this edition, Tables 1–3 (Phase 3/2/1)
+Alzheimer's Dement (N Y). 2024;10(2):e12465. PMC11040692 · PMID 38659717. Open access (CC BY-NC-ND 4.0). In this edition, Tables 1–3 (Phase 3/2/1)
 are inline in the article. They are parsed from the Europe PMC JATS XML (`make gold-source` saves it to `data/gold/source2024/jats.xml`).
 
 `python src/build_gold.py --year 2024` → `gold_2024.csv`.

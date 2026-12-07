@@ -14,6 +14,10 @@ def test_loads_all_fields():
     assert "Amyloid beta" in s["cadro"].labels
 
 
+GOLD = Path(__file__).resolve().parents[1] / "data/gold"
+
+
+@pytest.mark.skipif(not (GOLD / "gold_2025.csv").exists(), reason="gold sets not built: run `make gold-source gold`")
 def test_gold_labels_are_in_schema():
     import pandas as pd
     s = load_schema()

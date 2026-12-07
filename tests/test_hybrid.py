@@ -5,6 +5,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from hybrid import Retriever, aliases, amyloid_rule  # noqa: E402
 
 
+import pytest  # noqa: E402
+
+GOLD = Path(__file__).resolve().parents[1] / "data/gold"
+
+
+@pytest.mark.skipif(not (GOLD / "gold_2025_agent_trial.csv").exists(), reason="gold sets not built: run `make gold-source gold`")
 def test_retriever_uses_only_earlier_reports():
     r = Retriever([2023, 2024, 2025])
     assert r.rows.year.max() <= 2025 and r.rows.year.min() >= 2023

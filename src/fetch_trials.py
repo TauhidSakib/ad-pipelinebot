@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
 import time
 from pathlib import Path
 
@@ -30,6 +31,17 @@ def _get(url: str, params: dict) -> dict:
         time.sleep(2 ** attempt)
     r.raise_for_status()
     return {}
+
+
+EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+
+
+def strip_contacts(study: dict) -> dict:
+    """Drop contactsLocationsModule and results pointOfContact (names, e-mails, phones) and redact any e-mail address. It is not used by the pipeline, and
+    leaving it out keeps personal contact details out of the committed snapshot."""
+    study.get("protocolSection", {}).pop("contactsLocationsModule", None)
+    study.get("resultsSection", {}).get("moreInfoModule", {}).pop("pointOfContact", None)
+    return json.loads(EMAIL.sub("[email removed]", json.dumps(study)))
 
 
 def fetch_condition(cond: str) -> list[dict]:
@@ -63,7 +75,7 @@ def add_missing() -> None:
     missing = sorted(want - have)
     with open(path, "a") as f:
         for s in fetch_ids(missing):
-            f.write(json.dumps(s) + "\n")
+            f.write(json.dumps(strip_contacts(s)) + "\n")
     meta_p = ROOT / "data/raw" / snap / "snapshot_meta.json"
     meta = json.load(open(meta_p))
     meta.setdefault("appended", []).append({"date": dt.date.today().isoformat(), "n_records": len(missing),
@@ -83,12 +95,12 @@ def main() -> None:
     cond = fetch_condition(cfg["data"]["condition_query"])
     with open(out / "studies_cond.jsonl", "w") as f:
         for s in cond:
-            f.write(json.dumps(s) + "\n")
+            f.write(json.dumps(strip_contacts(s)) + "\n")
     gold_ids = sorted(pd.read_csv(ROOT / cfg["paths"]["gold"]).nct_id)
     gold = fetch_ids(gold_ids)
     with open(out / "studies_gold.jsonl", "w") as f:
         for s in gold:
-            f.write(json.dumps(s) + "\n")
+            f.write(json.dumps(strip_contacts(s)) + "\n")
     in_cond = {s["protocolSection"]["identificationModule"]["nctId"] for s in cond}
     meta = {"date": date, "api": API, "condition_query": cfg["data"]["condition_query"],
             "n_condition_studies": len(cond), "n_gold_fetched": len(gold),

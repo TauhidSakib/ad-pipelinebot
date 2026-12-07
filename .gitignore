@@ -1,9 +1,37 @@
+# --- environments, caches, OS files
 .venv/
 __pycache__/
+*.pyc
 .pytest_cache/
-data/gold/source/
 .DS_Store
+
+# --- secrets (none are used by this project; listed defensively)
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+secrets*
+
+# --- model weights (models are pulled with `ollama pull`, never committed)
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.ckpt
+models/
+
+# --- large files (> 50 MB): the condition-wide registry snapshot (~100 MB), rebuilt by `make data`
 data/raw/*/studies_cond.jsonl
-data/gold/source2024/
-data/gold/source2023/
-data/gold/source2026/
+
+# --- report-derived, row-level data. The pipeline reports are CC BY-NC / CC BY-NC-ND, so their tables and any
+#     per-trial copy of their labels are NOT redistributed. Rebuild locally: `make gold-source gold` (then `make all`).
+data/gold/source/
+data/gold/source20*/
+data/gold/gold_*.csv
+data/gold/build_log*.json
+results/**/per_trial.csv
+results/**/disagreements.csv
+results/hybrid_per_trial.csv
+data/outputs/new_drug_ids_*.txt

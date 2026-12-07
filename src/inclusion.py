@@ -74,7 +74,8 @@ def main() -> None:
     reasons: dict[str, int] = {}
     for line in open(ROOT / "data/raw" / snap / "studies_gold.jsonl"):
         st = json.loads(line)
-        if st["protocolSection"]["identificationModule"]["nctId"] in cands:
+        nct = st["protocolSection"]["identificationModule"]["nctId"]
+        if nct in cands or nct not in gold:  # the snapshot also holds other report years' trials
             continue
         r = miss_reason(st)
         reasons[r] = reasons.get(r, 0) + 1

@@ -4,6 +4,17 @@
 ClinicalTrials.gov records, with open local LLMs, verified evidence quotes, abstention, and a strict
 "only the past predicts the future" evaluation over four report years (2023–2026).**
 
+![Expert workload](results/figures/workload.png)
+
+*Left: share of all fields (4 per trial) that an expert must check. Right: share of all fields that were auto-accepted but
+disagree with the report. Source: `results/metrics.json` → `hybrid.<year>.setups.*.all.workload`.*
+
+![CADRO confusion on new drugs](results/figures/cadro_confusion_new_drugs.png)
+
+*CADRO on new drugs in the clean years (2024+2025, hybrid with prompt v5). Rows are the report's label and columns the
+model's auto-accepted label or ABSTAIN. Besides abstaining, the model's commonest failure is "Unknown Target",
+including for 6 drugs the report files under Amyloid beta.*
+
 ## Summary
 
 Each year the pipeline report labels every active AD trial: phase, therapeutic purpose, biologic vs small molecule, and
@@ -38,17 +49,6 @@ curation can be automated, and where expert time is still needed.
 **2026 is reported but is not a clean test for v5 or the amyloid rule.** The 2026 report was labelled once with
 prompts frozen beforehand (v2–v4). Prompt v5 and the amyloid rule were written after those 2026 results had been seen, so
 2026 numbers for them are marked *seen*. For the carry-over + Qwen v2 method, 2026 is clean: **88% agreement at 93% coverage, 5% of fields to check**.
-
-![Expert workload](results/figures/workload.png)
-
-*Left: share of all fields (4 per trial) that an expert must check. Right: share of all fields that were auto-accepted but
-disagree with the report. Source: `results/metrics.json` → `hybrid.<year>.setups.*.all.workload`.*
-
-![CADRO confusion on new drugs](results/figures/cadro_confusion_new_drugs.png)
-
-*CADRO on new drugs in the clean years (2024+2025, hybrid with prompt v5). Rows are the report's label and columns the
-model's auto-accepted label or ABSTAIN. Besides abstaining, the model's commonest failure is "Unknown Target",
-including for 6 drugs the report files under Amyloid beta.*
 
 ## Results
 
@@ -310,19 +310,20 @@ ClinicalTrials.gov API v2 ──► dated snapshot (data/raw/2026-12-06, 345 rec
 
 ```bash
 make env          # Python 3.11+ venv from requirements.txt
-make gold-source  # download the four reports' tables (Europe PMC, open access)
-make all          # gold → labels (cache) → metrics → gate → conformal → hybrid → comparison → figures → tests
+make gold-source  # download the four reports (Europe PMC, open access; not redistributed here)
+make all          # gold sets → labels (cache) → metrics → gate → conformal → hybrid → comparison → figures → tests
 ```
 
-`make all` runs offline from the committed snapshot and caches, needs no GPU, and reproduces `results/metrics.json`
-exactly from a fresh clone. To recompute labels: delete `data/outputs/llm_cache/`, `ollama pull qwen2.5:7b llama3.1:8b`, set
+After `make gold-source`, `make all` runs offline from the committed snapshot and caches, needs no GPU, and
+reproduces `results/metrics.json` exactly from a fresh clone. It also writes the per-trial files (`per_trial.csv`,
+`disagreements.csv`, `hybrid_per_trial.csv`), which contain report labels and are therefore not committed. To recompute labels: delete `data/outputs/llm_cache/`, `ollama pull qwen2.5:7b llama3.1:8b`, set
 `OLLAMA_NUM_PARALLEL=4`, then `make label-all label-v5`. Hardware used: Apple M6, 16 GB RAM. Measured examples: 42 min for Qwen v2 on 226
 trials, 60 min for Llama v3 on 226 trials. Parallel GPU batching is not bit-exact, so regenerated labels can differ slightly.
 
 ```
 src/      fetch_trials build_gold schema label verify mechanism evaluate gate conformal hybrid compare figures report_table inclusion
-data/     raw/<date>/ (snapshot) raw/chembl/  gold/ (2023–2026 gold, schema, logs)  outputs/ (labels per run, LLM cache)
-results/  metrics.json  hybrid.json  hybrid_per_trial.csv  conformal.json  summary.json  review/  runs/  figures/
+data/     raw/<date>/ (snapshot) raw/chembl/  gold/ (schema, build notes; gold CSVs are built locally)  outputs/ (labels per run, LLM cache)
+results/  metrics.json  hybrid.json  conformal.json  summary.json  review/  runs/  figures/
 tests/    test_verify.py  test_schema.py  test_hybrid.py   (15 tests)
 ```
 
@@ -352,12 +353,16 @@ tests/    test_verify.py  test_schema.py  test_hybrid.py   (15 tests)
 - Cummings J, Zhou Y, Lee G, Zhong K, Fonseca J, Cheng F. Alzheimer's disease drug development pipeline: 2023.
   *Alzheimer's Dement (N Y)*. 2023;9(2):e12385. doi:10.1002/trc2.12385 (open access, CC BY-NC 4.0).
 - Cummings J, Zhou Y, Lee G, Zhong K, Fonseca J, Cheng F. Alzheimer's disease drug development pipeline: 2024.
-  *Alzheimer's Dement (N Y)*. 2024;10(2):e12465. PMID 38659717 (open access).
+  *Alzheimer's Dement (N Y)*. 2024;10(2):e12465. PMID 38659717 (open access, CC BY-NC-ND 4.0).
 - Cummings J, Zhou Y, Lee G, Zhong K, Fonseca J, Leisgang-Osse AM, Cheng F. Alzheimer's disease drug development
-  pipeline: 2025. *Alzheimer's Dement (N Y)*. 2025;11:e70098. doi:10.1002/trc2.70098 (open access, CC BY).
+  pipeline: 2025. *Alzheimer's Dement (N Y)*. 2025;11:e70098. doi:10.1002/trc2.70098 (open access, CC BY-NC-ND 4.0).
 - Cummings JL, Zhou Y, Yang Y, Zhong K, Fonseca J, Osse AL, Cheng F. Alzheimer's disease drug development pipeline: 2026.
   *Alzheimer's Dement (N Y)*. 2026;12(2):e70251. doi:10.1002/trc2.70251 (open access, CC BY-NC-ND 4.0).
 - ClinicalTrials.gov API v2 (snapshot 2026-12-06) and the ChEMBL web services (EMBL-EBI, CC BY-SA 3.0).
-- The reports' source files are downloaded by `make gold-source` and not redistributed. `data/gold/gold_*.csv` are derived
-  tables of labels, with attribution. Check the licence terms of the 2023 (NC) and 2026 (NC-ND) reports before redistributing.
+- **Report data are not redistributed.** None of the four reports is CC BY (2023: CC BY-NC; 2024–2026: CC BY-NC-ND), so
+  this repository contains no gold labels: no report tables, no per-trial copies of their labels, and no retrieved
+  few-shot examples. `make gold-source gold` downloads the open-access articles from Europe PMC and rebuilds the gold sets
+  locally (`src/build_gold.py`; every parsing decision is documented in [`data/gold/README.md`](data/gold/README.md)).
+  Committed results contain only aggregate metrics, model outputs and NCT IDs.
+- The registry snapshot keeps the fields the pipeline uses; site contact blocks were removed and e-mail addresses redacted.
 - Code: MIT licence ([LICENSE](LICENSE)).
