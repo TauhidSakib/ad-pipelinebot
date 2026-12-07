@@ -19,3 +19,4 @@ paths:
   cache: data/outputs/llm_cache
   labels: data/outputs/labels_qwen2.5-7b_v2.jsonl
   results: results
+primary_run: qwen2.5-7b_v2   # setup used for metrics.json 'primary' and the confusion figure

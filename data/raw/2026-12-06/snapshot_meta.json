@@ -10,6 +10,11 @@
    "date": "2026-12-06",
    "n_records": 44,
    "reason": "gold IDs from additional report years"
+  },
+  {
+   "date": "2026-12-07",
+   "n_records": 119,
+   "reason": "gold IDs from additional report years"
   }
  ]
 }

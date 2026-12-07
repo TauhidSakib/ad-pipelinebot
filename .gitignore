@@ -5,3 +5,5 @@ data/gold/source/
 .DS_Store
 data/raw/*/studies_cond.jsonl
 data/gold/source2024/
+data/gold/source2023/
+data/gold/source2026/

@@ -258,6 +258,7 @@ def main() -> None:
     ap.add_argument("--prompt-version", type=int, default=None, help="override config prompt_version")
     ap.add_argument("--years", default="2025", help="comma-separated gold years whose trial IDs to label")
     ap.add_argument("--out", default=None, help="output jsonl (default: labels_<model>_v<pv>.jsonl)")
+    ap.add_argument("--exclude-year", type=int, default=None, help="skip trials listed in this year's gold (e.g. 2025 dev)")
     args = ap.parse_args()
     cfg = yaml.safe_load(open(ROOT / "config.yaml"))
     if args.model:
@@ -267,7 +268,10 @@ def main() -> None:
     schema = load_schema(ROOT / cfg["paths"]["schema"])
     ids = sorted({n for y in args.years.split(",")  # IDs only, never labels
                   for n in pd.read_csv(ROOT / f"data/gold/gold_{y}.csv", usecols=["nct_id"]).nct_id})
+    if args.exclude_year:
+        ids = sorted(set(ids) - set(pd.read_csv(ROOT / f"data/gold/gold_{args.exclude_year}.csv", usecols=["nct_id"]).nct_id))
     ids = ids[: args.limit] if args.limit else ids
+    print(f"MODEL={cfg['model']} PROMPT_VERSION={cfg['prompt_version']} N_TRIALS={len(ids)}", flush=True)
     studies = load_snapshot()
     llm = LLM(cfg, schema)
     out = Path(args.out) if args.out else ROOT / "data/outputs" / f"labels_{run_name(cfg['model'], cfg['prompt_version'])}.jsonl"
