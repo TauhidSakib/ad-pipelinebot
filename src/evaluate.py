@@ -136,7 +136,7 @@ def main() -> None:
     ap.add_argument("--labels", default=None, help="labels jsonl (default: config paths.labels)")
     ap.add_argument("--year", type=int, default=2025, help="gold report year")
     ap.add_argument("--subset", default="all", choices=["all", "heldout", "overlap"],
-                    help="heldout = trials of this year NOT in the other year's report (2024 only)")
+                    help="heldout = trials of this year NOT in the 2025 (development) report")
     ap.add_argument("--out", default=None, help="results dir (default: config paths.results)")
     args = ap.parse_args()
     cfg = yaml.safe_load(open(ROOT / "config.yaml"))
@@ -144,7 +144,8 @@ def main() -> None:
     gold = pd.read_csv(ROOT / f"data/gold/gold_{args.year}.csv", keep_default_na=False).set_index("nct_id")
     keep = set(gold.index)
     if args.subset != "all":
-        other = set(pd.read_csv(ROOT / f"data/gold/gold_{2025 if args.year == 2024 else 2024}.csv").nct_id)
+        # heldout = trials NOT in the 2025 report (the development set); for 2025 itself: not in 2024.
+        other = set(pd.read_csv(ROOT / f"data/gold/gold_{2024 if args.year == 2025 else 2025}.csv").nct_id)
         keep = keep - other if args.subset == "heldout" else keep & other
     labels_path = Path(args.labels) if args.labels else ROOT / cfg["paths"]["labels"]
     preds = [p for p in (json.loads(l) for l in open(labels_path)) if p["nct_id"] in keep]
@@ -210,6 +211,18 @@ def main() -> None:
             "n_trials": len(sub), "coverage": len(acc) / max(1, len(cells)),
             "accuracy_on_accepted": sum(gold_ok(g, p) for g, p in acc) / max(1, len(acc))}
     metrics["registry_drift_stratified_excluding_phase"] = by_upd
+    # Workload: how many trials still need an expert (any field abstained), vs reviewing every trial.
+    need = df.apply(lambda r: any(r[f"pred_{f}"] == ABSTAIN for f in FIELDS), axis=1)
+    wrong_auto = sum(1 for _, r in df.iterrows() for f in FIELDS
+                     if evaluable(r[f"gold_{f}"]) and r[f"pred_{f}"] != ABSTAIN and not gold_ok(r[f"gold_{f}"], r[f"pred_{f}"]))
+    n_cells_abstained = sum(1 for _, r in df.iterrows() for f in FIELDS if r[f"pred_{f}"] == ABSTAIN)
+    metrics["workload"] = {
+        "n_trials": len(df), "trials_needing_expert_review": int(need.sum()),
+        "fraction_trials_needing_review": float(need.mean()),
+        "fields_needing_review": n_cells_abstained, "fields_total": len(df) * len(FIELDS),
+        "fraction_fields_needing_review": n_cells_abstained / (len(df) * len(FIELDS)),
+        "auto_accepted_fields_disagreeing_with_report": wrong_auto,
+        "note": "baseline workload = all trials reviewed by an expert (fraction 1.0)"}
     # Trials fully automatic: every evaluable field accepted.
     def fully(r: pd.Series) -> bool:
         return all(r[f"pred_{f}"] != ABSTAIN for f in FIELDS if evaluable(r[f"gold_{f}"]))

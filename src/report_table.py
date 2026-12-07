@@ -18,6 +18,7 @@ def pct(x: float | None) -> str:
 
 def main() -> None:
     m = json.load(open(ROOT / "results/metrics.json"))
+    m = m.get("primary", m)
     print("| Field | n | Coverage | Agreement on accepted | Agreement, all (abstain = wrong) | LLM, no abstention | Keyword rules | Majority class |")
     print("|---|---|---|---|---|---|---|---|")
     for f, v in m["fields"].items():
