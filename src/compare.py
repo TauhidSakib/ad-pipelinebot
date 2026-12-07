@@ -20,7 +20,10 @@ import pandas as pd  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ("phase", "therapeutic_purpose", "molecule_type", "cadro")
 NAMES = {"phase": "Phase", "therapeutic_purpose": "Purpose", "molecule_type": "Biologic/small mol.", "cadro": "CADRO"}
-SETS = [("2025_all", 2025, "all", "2025 report (dev, n=182)"), ("2024_heldout", 2024, "heldout", "2024-only (held-out, n=44)")]
+# (key, year, subset, figure label). heldout = trials not in the 2025 (development) report.
+SETS = [("2025_all", 2025, "all", "2025 (dev, n=182)"), ("2024_heldout", 2024, "heldout", "2024 held-out (n=44)"),
+        ("2026_heldout", 2026, "heldout", "2026 test, untouched (n=64)")]
+EXTRA_SETS = [("2026_all", 2026, "all")]  # 2023 gold set is used only for expert cross-year consistency
 
 
 def runs() -> list[tuple[str, Path]]:
@@ -41,23 +44,27 @@ def evaluate(run: str, path: Path, year: int, subset: str) -> dict | None:
     return json.load(open(out / "metrics.json"))
 
 
-def expert_ceiling() -> dict:
-    """Agreement of the report with itself across years, on trials present in both the 2024 and 2025 reports."""
-    a = pd.read_csv(ROOT / "data/gold/gold_2024.csv", keep_default_na=False).set_index("nct_id")
-    b = pd.read_csv(ROOT / "data/gold/gold_2025.csv", keep_default_na=False).set_index("nct_id")
+def expert_ceiling(y1: int = 2024, y2: int = 2025) -> dict:
+    """Agreement of the report with itself across two years, on trials present in both reports."""
+    a = pd.read_csv(ROOT / f"data/gold/gold_{y1}.csv", keep_default_na=False).set_index("nct_id")
+    b = pd.read_csv(ROOT / f"data/gold/gold_{y2}.csv", keep_default_na=False).set_index("nct_id")
     both = a.index.intersection(b.index)
-    out = {"n_trials_in_both_reports": len(both), "fields": {}}
+    out = {"years": [y1, y2], "n_trials_in_both_reports": len(both), "fields": {}}
     for f in FIELDS:
         pairs = [(a.loc[n, f], b.loc[n, f]) for n in both if a.loc[n, f] not in ("", "NA") and b.loc[n, f] not in ("", "NA")]
-        out["fields"][f] = {"n": len(pairs), "same_label_both_years": sum(x == y for x, y in pairs) / len(pairs)}
+        out["fields"][f] = {"n": len(pairs), "same_label_both_years": sum(x == y for x, y in pairs) / len(pairs) if pairs else None}
     return out
 
 
 def main() -> None:
-    summary = {"expert_ceiling": expert_ceiling(), "runs": {}}
+    summary = {"expert_ceiling": expert_ceiling(2024, 2025),
+               "expert_consistency_all_pairs": {f"{a}-{b}": expert_ceiling(a, b) for a, b in
+                                                [(2023, 2024), (2024, 2025), (2025, 2026)]
+                                                if (ROOT / f"data/gold/gold_{a}.csv").exists() and (ROOT / f"data/gold/gold_{b}.csv").exists()},
+               "runs": {}}
     for run, path in runs():
         summary["runs"][run] = {}
-        for key, year, subset, _ in SETS:
+        for key, year, subset, *_ in SETS + EXTRA_SETS:
             m = evaluate(run, path, year, subset)
             if m is None:
                 continue
@@ -70,9 +77,41 @@ def main() -> None:
                 "pooled_excluding_phase": m["pooled_excluding_phase"],
                 "cadro_bootstrap": m["fields"]["cadro"]["bootstrap"],
                 "evidence": m["evidence"],
+                "workload": m["workload"],
+                "fields_full": {f: {k: v for k, v in m["fields"][f].items() if k != "coverage_accuracy_curve"} for f in FIELDS},
             }
     (ROOT / "results").mkdir(exist_ok=True)
+    cpath = ROOT / "results/conformal.json"
+    if cpath.exists():
+        summary["conformal"] = json.load(open(cpath))
+    mpath = ROOT / "data/raw/chembl/mechanisms.json"
+    if mpath.exists():
+        mech = json.load(open(mpath))
+        summary["chembl"] = {"n_trials": len(mech), "n_with_molecule_match": sum(bool(v["molecules"]) for v in mech.values()),
+                             "n_with_annotated_mechanism": sum(any(f["mechanisms"] for f in v["molecules"]) for v in mech.values())}
+        # Step 1 ablation: same model (Qwen 2.5 7B), prompt v3 (no ChEMBL) vs v4 (+ ChEMBL Section C).
+        abl = {}
+        for key, year, subset in [("2024_heldout", 2024, "heldout"), ("2026_heldout", 2026, "heldout")]:
+            g = pd.read_csv(ROOT / f"data/gold/gold_{year}.csv")
+            ids = set(g.nct_id) - set(pd.read_csv(ROOT / "data/gold/gold_2025.csv").nct_id)
+            row = {"n_trials": len(ids),
+                   "n_with_chembl_mechanism": sum(any(f["mechanisms"] for f in mech[n]["molecules"]) for n in ids if n in mech)}
+            for r in ("qwen2.5-7b_v2", "qwen2.5-7b_v3", "qwen2.5-7b_v4"):
+                s = summary["runs"].get(r, {}).get(key)
+                if s:
+                    c = s["fields_full"]["cadro"]
+                    row[r] = {k: c.get(k) for k in ("n_evaluable", "coverage", "accuracy_on_accepted",
+                                                    "accuracy_all_abstain_wrong", "baseline_llm_no_abstention_accuracy",
+                                                    "macro_f1_accepted_abstain_wrong")} | {
+                        "accuracy_on_accepted_95ci": c["bootstrap"].get("accuracy_on_accepted_95ci")}
+            abl[key] = row
+        summary["chembl_ablation_cadro"] = abl
     json.dump(summary, open(ROOT / "results/summary.json", "w"), indent=2)
+    # Single source of truth for the README: fold the comparison into results/metrics.json.
+    mp = ROOT / "results/metrics.json"
+    primary = json.load(open(mp)) if mp.exists() else {}
+    primary = primary.get("primary", primary)
+    json.dump({"primary": primary, **summary}, open(mp, "w"), indent=2)
 
     # Figure: agreement on accepted labels (bars) and coverage (text), per run and set, CADRO + pooled-excl-phase.
     names = [r for r in summary["runs"] if all(k in summary["runs"][r] for k, *_ in SETS)]

@@ -189,6 +189,16 @@
       "accuracy_on_accepted": 0.751412429378531
     }
   },
+  "workload": {
+    "n_trials": 182,
+    "trials_needing_expert_review": 84,
+    "fraction_trials_needing_review": 0.46153846153846156,
+    "fields_needing_review": 100,
+    "fields_total": 728,
+    "fraction_fields_needing_review": 0.13736263736263737,
+    "auto_accepted_fields_disagreeing_with_report": 104,
+    "note": "baseline workload = all trials reviewed by an expert (fraction 1.0)"
+  },
   "trial_level": {
     "fraction_trials_all_fields_accepted": 0.5604395604395604,
     "fraction_of_those_with_all_fields_matching_report": 0.4019607843137255
