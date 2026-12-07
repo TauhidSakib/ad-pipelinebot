@@ -150,8 +150,9 @@ def main() -> None:
         name = p.stem.removeprefix("labels_")
         if name.endswith("_v1"):
             continue
-        if table(p, 2025).empty:
-            print(name, "skipped: no 2025 calibration labels")
+        cal = table(p, 2025)
+        if cal.empty or cal.nct_id.nunique() < len(pd.read_csv(ROOT / "data/gold/gold_2025.csv")):
+            print(name, "skipped: does not label all 2025 calibration trials")
             continue
         res[name] = run(p, 8 if "gate" in name else 4, tests)
         res[name]["bonferroni_variant"] = run(p, 8 if "gate" in name else 4, tests, "bonferroni")
