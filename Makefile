@@ -1,9 +1,9 @@
 PY := .venv/bin/python
 EPMC := https://www.ebi.ac.uk/europepmc/webservices/rest
 CURL := curl -sSfL --retry 3 --retry-delay 2
-.PHONY: all env gold-source gold data mechanism label label10 label-all eval gate conformal compare figures inclusion test
+.PHONY: hybrid label-v5 all env gold-source gold data mechanism label label10 label-all eval gate conformal compare figures inclusion test
 
-all: gold eval gate conformal compare figures inclusion test   ## offline rebuild from snapshot + committed caches (no GPU)
+all: gold eval gate conformal hybrid compare figures inclusion test   ## offline rebuild from snapshot + committed caches (no GPU)
 
 env:
 	python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
@@ -50,6 +50,14 @@ gate:                              ## Llama v3 + Qwen v2 agreement gate (no mode
 
 conformal:                         ## Learn-then-Test thresholds calibrated on 2025 -> results/conformal.json
 	$(PY) src/conformal.py
+
+hybrid:                            ## carry-over baseline, hybrid (carry-over + v5 few-shot), amyloid rule -> results/hybrid.json
+	$(PY) src/hybrid.py --years 2026,2025,2024
+
+label-v5:                          ## prompt v5 on new-drug trials only (examples from earlier reports only; needs Ollama)
+	for y in 2026 2025 2024; do $(PY) src/hybrid.py --write-new-ids $$y && \
+	  $(PY) src/label.py --model qwen2.5:7b --prompt-version 5 --test-year $$y --ids-file data/outputs/new_drug_ids_$$y.txt \
+	    --out data/outputs/labels_qwen2.5-7b_v5_t$$y.jsonl; done
 
 compare:                           ## every setup x evaluation set -> results/metrics.json, figures/comparison.png
 	$(PY) src/compare.py

@@ -106,6 +106,9 @@ def main() -> None:
                         "accuracy_on_accepted_95ci": c["bootstrap"].get("accuracy_on_accepted_95ci")}
             abl[key] = row
         summary["chembl_ablation_cadro"] = abl
+    hpath = ROOT / "results/hybrid.json"
+    if hpath.exists():
+        summary["hybrid"] = json.load(open(hpath))
     json.dump(summary, open(ROOT / "results/summary.json", "w"), indent=2)
     # Single source of truth for the README: fold the comparison into results/metrics.json.
     mp = ROOT / "results/metrics.json"

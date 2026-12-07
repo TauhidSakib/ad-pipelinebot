@@ -85,6 +85,19 @@ V4_RULES = (
     "the drug. The evidence_quote must be copied character-for-character; never paraphrase. Put any reasoning or "
     "knowledge in 'rationale' (max 25 words). For phase, quote the Phase line.\n"
 )
+# Prompt v5 (added 2026-12-07, AFTER the 2026 results of v2-v4 were seen; not frozen with prompts-frozen):
+# v4 + SECTION D, labelled agents from earlier pipeline reports retrieved by mechanism-text similarity
+# (src/hybrid.py; only report years before the test year), + an amyloid rule. Evidence rules are unchanged:
+# quotes must come from SECTION A or C, never from SECTION D.
+V5_RULES = (
+    "SECTION D lists agents labelled by the experts in EARLIER annual pipeline reports whose mechanism text is "
+    "most similar to this trial's agent. Use them as calibration for how the experts map mechanisms to cadro, "
+    "therapeutic_purpose and molecule_type. Never quote SECTION D. "
+    "AMYLOID RULE: choose cadro 'Amyloid beta' only if SECTION A or SECTION C states that the agent targets amyloid "
+    "(e.g. amyloid, A-beta, BACE/secretase for amyloid production); amyloid-positive participants or amyloid PET "
+    "outcomes are not evidence of an amyloid-targeting drug.\n"
+)
+SECTION_D = "### SECTION D - LABELLED EXAMPLES FROM EARLIER REPORTS (calibration only; never quote)"
 _CHEMBL: dict | None = None
 
 
@@ -96,7 +109,7 @@ def chembl_text(nct: str) -> str:
     return _CHEMBL.get(nct, {}).get("text", "No ChEMBL match for the record's intervention names.")
 
 
-def build_prompt(text: str, schema: dict[str, Field], prompt_version: int = 2) -> str:
+def build_prompt(text: str, schema: dict[str, Field], prompt_version: int = 2, examples: str = "") -> str:
     """Prompt = field definitions + allowed labels + the record. Contains no gold information."""
     parts = ["FIELDS TO LABEL (choose exactly one allowed label per field):\n"]
     hints = {
@@ -110,9 +123,13 @@ def build_prompt(text: str, schema: dict[str, Field], prompt_version: int = 2) -
         parts.append(f"## {name}\nAllowed labels: {json.dumps(list(f.labels))}\nDefinition: {f.definition}\n{hints[name]}\n")
     if prompt_version >= 4:
         parts.append(V4_RULES)
+        if prompt_version >= 5:
+            parts.append(V5_RULES)
     elif prompt_version >= 3:
         parts.append(V3_RULES)
     parts.append("TRIAL RECORD:\n<<<\n" + text + "\n>>>\n")
+    if prompt_version >= 5:
+        parts.append(SECTION_D + "\n" + examples + "\n")
     if prompt_version >= 3:
         parts.append('Return JSON: {"phase": {"evidence_quote": ..., "rationale": ..., "label": ..., "confidence": 0-1}, '
                      '"therapeutic_purpose": {...}, "molecule_type": {...}, "cadro": {...}}')
@@ -198,7 +215,7 @@ def label_trial(study: dict, llm: LLM, schema: dict[str, Field], cfg: dict) -> d
     nct = study["protocolSection"]["identificationModule"]["nctId"]
     ctext = chembl_text(nct) if pv >= 4 else ""
     text = record_text_v4(study, ctext) if pv >= 4 else record_text_v3(study) if pv >= 3 else record_text(study)
-    prompt = build_prompt(text, schema, pv)
+    prompt = build_prompt(text, schema, pv, cfg.get("examples", {}).get(nct, ""))
     plan = [(s["temperature_greedy"], cfg["seed"])] + [(s["temperature_hot"], cfg["seed"] + 1 + i) for i in range(s["n_hot"])]
     samples = []
     for temp, seed in plan:
@@ -258,6 +275,8 @@ def main() -> None:
     ap.add_argument("--prompt-version", type=int, default=None, help="override config prompt_version")
     ap.add_argument("--years", default="2025", help="comma-separated gold years whose trial IDs to label")
     ap.add_argument("--out", default=None, help="output jsonl (default: labels_<model>_v<pv>.jsonl)")
+    ap.add_argument("--ids-file", default=None, help="label exactly these NCT IDs (one per line)")
+    ap.add_argument("--test-year", type=int, default=None, help="v5: retrieve examples only from reports before this year")
     ap.add_argument("--exclude-year", type=int, default=None, help="skip trials listed in this year's gold (e.g. 2025 dev)")
     args = ap.parse_args()
     cfg = yaml.safe_load(open(ROOT / "config.yaml"))
@@ -270,9 +289,18 @@ def main() -> None:
                   for n in pd.read_csv(ROOT / f"data/gold/gold_{y}.csv", usecols=["nct_id"]).nct_id})
     if args.exclude_year:
         ids = sorted(set(ids) - set(pd.read_csv(ROOT / f"data/gold/gold_{args.exclude_year}.csv", usecols=["nct_id"]).nct_id))
+    if args.ids_file:
+        ids = sorted(l.strip() for l in open(args.ids_file) if l.strip())
     ids = ids[: args.limit] if args.limit else ids
     print(f"MODEL={cfg['model']} PROMPT_VERSION={cfg['prompt_version']} N_TRIALS={len(ids)}", flush=True)
     studies = load_snapshot()
+    if cfg["prompt_version"] >= 5:
+        if not args.test_year:
+            raise SystemExit("prompt v5 needs --test-year (examples come only from earlier reports)")
+        from hybrid import Retriever, drug_description
+        chem = json.loads((ROOT / "data/raw/chembl/mechanisms.json").read_text())
+        ret = Retriever(list(range(2023, args.test_year)))
+        cfg["examples"] = {n: ret.examples(drug_description(studies[n], chem)) for n in ids}
     llm = LLM(cfg, schema)
     out = Path(args.out) if args.out else ROOT / "data/outputs" / f"labels_{run_name(cfg['model'], cfg['prompt_version'])}.jsonl"
     results: dict[str, dict] = {}
@@ -284,6 +312,9 @@ def main() -> None:
             r = fut.result()
             r["model"] = cfg["model"]
             r["prompt_version"] = cfg["prompt_version"]
+            if cfg.get("examples"):
+                r["test_year"] = args.test_year
+                r["few_shot_examples"] = cfg["examples"][r["nct_id"]]
             results[r["nct_id"]] = r
             summ = " ".join(f"{k}={v['label']}" for k, v in r["fields"].items())
             print(f"[{i}/{len(ids)}] {r['nct_id']} {summ} (calls={llm.calls} cache_hits={llm.hits} timeouts={llm.timeouts})", flush=True)
