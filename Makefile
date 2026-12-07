@@ -1,6 +1,6 @@
 PY := .venv/bin/python
 EPMC := https://www.ebi.ac.uk/europepmc/webservices/rest
-CURL := curl -sSfL --retry 3 --retry-delay 2
+CURL := curl -sSfL --retry 6 --retry-delay 10 --retry-all-errors
 .PHONY: hybrid label-v5 all env gold-source gold data mechanism label label10 label-all eval gate conformal compare figures inclusion test
 
 all: gold eval gate conformal hybrid compare figures inclusion test   ## offline rebuild from snapshot + committed caches (no GPU)
