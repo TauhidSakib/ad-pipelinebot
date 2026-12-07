@@ -21,8 +21,8 @@ ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ("phase", "therapeutic_purpose", "molecule_type", "cadro")
 NAMES = {"phase": "Phase", "therapeutic_purpose": "Purpose", "molecule_type": "Biologic/small mol.", "cadro": "CADRO"}
 # (key, year, subset, figure label). heldout = trials not in the 2025 (development) report.
-SETS = [("2025_all", 2025, "all", "2025 (dev, n=182)"), ("2024_heldout", 2024, "heldout", "2024 held-out (n=44)"),
-        ("2026_heldout", 2026, "heldout", "2026 test, untouched (n=64)")]
+SETS = [("2025_all", 2025, "all", "2025 dev\n(n=182)"), ("2024_heldout", 2024, "heldout", "2024 held-out\n(n=44)"),
+        ("2026_heldout", 2026, "heldout", "2026 test, new trials\n(n=64; untouched for v2–v4)")]
 EXTRA_SETS = [("2026_all", 2026, "all")]  # 2023 gold set is used only for expert cross-year consistency
 
 

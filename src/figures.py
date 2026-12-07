@@ -57,6 +57,13 @@ def cadro_confusion(run: str | None = None, sets: tuple[str, ...] = ("2024_heldo
     if not frames:
         return
     d = pd.concat(frames).drop_duplicates("nct_id")
+    _confusion(d, f"CADRO confusion, {run}, trials outside the 2025 dev set", "cadro_confusion.png")
+
+
+def _confusion(d, title: str, fname: str) -> None:
+    """Row-normalised confusion (report label x auto-accepted label / ABSTAIN), counts printed.
+    d needs columns gold_cadro and pred_cadro."""
+    import pandas as pd
     d = d[~d.gold_cadro.isin(["", "NA"]) & ~d.gold_cadro.str.startswith("MULTI:")]
     rows = d.gold_cadro.value_counts().index.tolist()
     cols = [c for c in rows] + sorted(set(d.pred_cadro) - set(rows) - {"ABSTAIN"}) + ["ABSTAIN"]
@@ -76,12 +83,58 @@ def cadro_confusion(run: str | None = None, sets: tuple[str, ...] = ("2024_heldo
     ax.set_xlabel("Model output (auto-accepted label, or ABSTAIN = flagged for review)")
     ax.set_ylabel("Report CADRO label")
     acc = (d.pred_cadro == d.gold_cadro).sum()
-    ax.set_title(f"CADRO confusion, {run}, trials outside the 2025 dev set (n={len(d)}; "
-                 f"{acc} correct auto-labels, {(d.pred_cadro == 'ABSTAIN').sum()} abstained)", fontsize=9)
+    ax.set_title(f"{title} (n={len(d)}; {acc} correct auto-labels, {(d.pred_cadro == 'ABSTAIN').sum()} abstained)", fontsize=9)
     fig.tight_layout()
-    fig.savefig(ROOT / "results/figures/cadro_confusion.png")
-    print("wrote", ROOT / "results/figures/cadro_confusion.png")
+    fig.savefig(ROOT / "results/figures" / fname)
+    plt.close(fig)
+    print("wrote", ROOT / "results/figures" / fname)
+
+
+def hybrid_figures() -> None:
+    """Workload per setup and year (results/metrics.json 'hybrid') + CADRO confusion of the hybrid on new drugs
+    in the clean test years 2024+2025 (results/hybrid_per_trial.csv)."""
+    import pandas as pd
+    m = json.load(open(ROOT / "results/metrics.json")).get("hybrid")
+    pt = ROOT / "results/hybrid_per_trial.csv"
+    if not m or not pt.exists():
+        return
+    setups = [("qwen2.5-7b_v2", "Qwen v2 alone"), ("carry_over+qwen_v2", "Carry-over + Qwen v2"),
+              ("hybrid_v5", "Carry-over + Qwen v5 (hybrid)")]
+    years = ["2024", "2025", "2026"]
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.2), dpi=150)
+    width = 0.8 / (len(setups) + 1)
+    for k, (key, title) in enumerate([("fraction_field_checks", "Fields needing an expert check"),
+                                      ("wrong_frac", "Auto-accepted fields that disagree with the report")]):
+        ax = axes[k]
+        bars = [("all", "Expert reviews everything")] + setups if k == 0 else setups
+        for i, (s, lab) in enumerate(bars):
+            vals = []
+            for y in years:
+                if s == "all":
+                    vals.append(1.0)
+                    continue
+                w = m[y]["setups"][s]["all"]["workload"]
+                vals.append(w["fraction_field_checks"] if k == 0 else w["auto_accepted_fields_disagreeing_with_report"] / w["fields_total"])
+            xs = [j + (i - (len(bars) - 1) / 2) * width for j in range(len(years))]
+            b = ax.bar(xs, [100 * v for v in vals], width, label=lab, color=["#bbbbbb", "#9ecae1", "#4292c6", "#08519c"][i + (0 if k == 0 else 1)])
+            for x, v in zip(xs, vals):
+                ax.text(x, 100 * v + (2 if k == 0 else 0.3), f"{100 * v:.0f}", ha="center", fontsize=7)
+        ax.set_xticks(range(len(years)), ["2024 (clean)", "2025 (clean)", "2026 (seen*)"])
+        ax.set_ylabel("% of all fields (4 per trial)")
+        ax.set_title(title, fontsize=9)
+        ax.set_ylim(0, 125 if k == 0 else 22)
+        ax.legend(fontsize=7, loc="upper center", ncol=2, frameon=False)
+    fig.suptitle("Expert workload and residual disagreement (*2026 was seen before prompt v5 / amyloid rule were written)", fontsize=9)
+    fig.tight_layout()
+    fig.savefig(ROOT / "results/figures/workload.png")
+    plt.close(fig)
+    print("wrote", ROOT / "results/figures/workload.png")
+    d = pd.read_csv(pt, keep_default_na=False)
+    d = d[(~d.known.astype(str).isin(["True"])) & d.year.isin([2024, 2025])]
+    d = d.assign(pred_cadro=d["hybrid_v5__cadro"].replace("", "ABSTAIN"))
+    _confusion(d, "CADRO confusion, hybrid (prompt v5) on NEW drugs, 2024+2025", "cadro_confusion_new_drugs.png")
 
 
 if __name__ == "__main__":
     main()
+    hybrid_figures()

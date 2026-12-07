@@ -274,6 +274,27 @@ def evaluate_year(year: int) -> dict:
             setups["carry_over+qwen_v2" + suf] = {
                 n: ({"phase": primary[n]["fields"]["phase"]["label"], **co[n]["labels"]} if co[n]["known"]
                     else model_pred(primary[n], desc[n], rule)) for n in gold.nct_id}
+    # amyloid-rule diagnostics (new-drug trials; model = prompt v5 and Qwen v2)
+    gc = gold.set_index("nct_id").cadro
+    is_am = lambda n: "Amyloid beta" in gc[n]  # noqa: E731
+    diag = {"gold_amyloid_trials": sum(map(is_am, gold.nct_id)),
+            "gold_amyloid_with_amyloid_term_in_drug_description": sum(bool(AMYLOID_RE.search(desc[n]["drug"])) for n in gold.nct_id if is_am(n)),
+            "gold_amyloid_with_amyloid_term_in_sectionA_or_chembl": sum(bool(AMYLOID_RE.search(desc[n]["sectionA"])) for n in gold.nct_id if is_am(n)),
+            "gold_non_amyloid_with_amyloid_term_in_sectionA_or_chembl": sum(bool(AMYLOID_RE.search(desc[n]["sectionA"])) for n in gold.nct_id if not is_am(n)),
+            "new_drug_gold_amyloid": sum(map(is_am, new))}
+    for k, L in (("qwen2.5-7b_v5", v5), ("qwen2.5-7b_v2", primary)):
+        if all(n in L for n in new):
+            pa = [n for n in new if L[n]["fields"]["cadro"]["label"] == "Amyloid beta"]
+            kept = [n for n in pa if AMYLOID_RE.search(desc[n]["drug"])]
+            diag[k] = {"new_drug_predicted_amyloid": len(pa), "correct": sum(map(is_am, pa)),
+                       "kept_by_rule": len(kept), "kept_correct": sum(map(is_am, kept))}
+    out["amyloid_rule_diagnostic"] = diag
+    keep = ["carry_over", "qwen2.5-7b_v2", "carry_over+qwen_v2", "hybrid_v5", "hybrid_v5+amyloid_rule"]
+    g = gold.set_index("nct_id")
+    out["_per_trial"] = [{"year": year, "nct_id": n, "known": co[n]["known"], "known_by": co[n]["how"],
+                          **{f"gold_{f}": g.loc[n, f] for f in FIELDS},
+                          **{f"{s}__{f}": setups[s][n][f] for s in keep if s in setups for f in FIELDS}}
+                         for n in gold.nct_id]
     out["setups"] = {}
     for name, P in setups.items():
         res = {}
@@ -296,6 +317,8 @@ def main() -> None:
         return
     res = {str(y): evaluate_year(int(y)) for y in args.years.split(",")}
     (ROOT / "results").mkdir(exist_ok=True)
+    pd.DataFrame([row for r in res.values() for row in r.pop("_per_trial")]).to_csv(
+        ROOT / "results/hybrid_per_trial.csv", index=False)
     json.dump(res, open(ROOT / "results/hybrid.json", "w"), indent=1)
     for y, r in res.items():
         print(y, "known", r["n_known"], "/", r["n_trials"], r["known_by"], r["diagnostic_known_by_report_agent_name"])

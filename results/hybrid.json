@@ -20,6 +20,25 @@
    "ours_only": 16,
    "report_only": 6
   },
+  "amyloid_rule_diagnostic": {
+   "gold_amyloid_trials": 34,
+   "gold_amyloid_with_amyloid_term_in_drug_description": 10,
+   "gold_amyloid_with_amyloid_term_in_sectionA_or_chembl": 22,
+   "gold_non_amyloid_with_amyloid_term_in_sectionA_or_chembl": 31,
+   "new_drug_gold_amyloid": 2,
+   "qwen2.5-7b_v5": {
+    "new_drug_predicted_amyloid": 5,
+    "correct": 1,
+    "kept_by_rule": 2,
+    "kept_correct": 1
+   },
+   "qwen2.5-7b_v2": {
+    "new_drug_predicted_amyloid": 8,
+    "correct": 1,
+    "kept_by_rule": 2,
+    "kept_correct": 1
+   }
+  },
   "setups": {
    "carry_over": {
     "known": {
@@ -5634,6 +5653,25 @@
    "ours_only": 37,
    "report_only": 4
   },
+  "amyloid_rule_diagnostic": {
+   "gold_amyloid_trials": 39,
+   "gold_amyloid_with_amyloid_term_in_drug_description": 11,
+   "gold_amyloid_with_amyloid_term_in_sectionA_or_chembl": 24,
+   "gold_non_amyloid_with_amyloid_term_in_sectionA_or_chembl": 23,
+   "new_drug_gold_amyloid": 10,
+   "qwen2.5-7b_v5": {
+    "new_drug_predicted_amyloid": 2,
+    "correct": 2,
+    "kept_by_rule": 0,
+    "kept_correct": 0
+   },
+   "qwen2.5-7b_v2": {
+    "new_drug_predicted_amyloid": 7,
+    "correct": 5,
+    "kept_by_rule": 0,
+    "kept_correct": 0
+   }
+  },
   "setups": {
    "carry_over": {
     "known": {
@@ -5911,25 +5949,25 @@
       "gold": 6.5,
       "predicted": 0
      },
-     "Vasculature": {
-      "gold": 5.0,
-      "predicted": 1
-     },
      "Growth Factors and Hormones": {
       "gold": 5.0,
       "predicted": 4
+     },
+     "Vasculature": {
+      "gold": 5.0,
+      "predicted": 1
      },
      "Proteostasis/Proteinopathies": {
       "gold": 3.0,
       "predicted": 5
      },
-     "Oxidative Stress": {
-      "gold": 3.0,
-      "predicted": 1
-     },
      "Neurogenesis": {
       "gold": 3.0,
       "predicted": 3
+     },
+     "Oxidative Stress": {
+      "gold": 3.0,
+      "predicted": 1
      },
      "APOE, Lipids and Lipoprotein Receptors": {
       "gold": 2.0,
@@ -6246,25 +6284,25 @@
       "gold": 6.5,
       "predicted": 1
      },
-     "Vasculature": {
-      "gold": 5.0,
-      "predicted": 1
-     },
      "Growth Factors and Hormones": {
       "gold": 5.0,
       "predicted": 0
+     },
+     "Vasculature": {
+      "gold": 5.0,
+      "predicted": 1
      },
      "Proteostasis/Proteinopathies": {
       "gold": 3.0,
       "predicted": 8
      },
-     "Oxidative Stress": {
-      "gold": 3.0,
-      "predicted": 1
-     },
      "Neurogenesis": {
       "gold": 3.0,
       "predicted": 12
+     },
+     "Oxidative Stress": {
+      "gold": 3.0,
+      "predicted": 1
      },
      "APOE, Lipids and Lipoprotein Receptors": {
       "gold": 2.0,
@@ -6282,13 +6320,13 @@
       "gold": 0,
       "predicted": 1
      },
-     "Unknown Target": {
-      "gold": 0,
-      "predicted": 20
-     },
      "Cell Death": {
       "gold": 0,
       "predicted": 1
+     },
+     "Unknown Target": {
+      "gold": 0,
+      "predicted": 20
      },
      "ABSTAIN": {
       "gold": 0,
@@ -6593,25 +6631,25 @@
       "gold": 6.5,
       "predicted": 1
      },
-     "Vasculature": {
-      "gold": 5.0,
-      "predicted": 1
-     },
      "Growth Factors and Hormones": {
       "gold": 5.0,
       "predicted": 0
+     },
+     "Vasculature": {
+      "gold": 5.0,
+      "predicted": 1
      },
      "Proteostasis/Proteinopathies": {
       "gold": 3.0,
       "predicted": 8
      },
-     "Oxidative Stress": {
-      "gold": 3.0,
-      "predicted": 1
-     },
      "Neurogenesis": {
       "gold": 3.0,
       "predicted": 12
+     },
+     "Oxidative Stress": {
+      "gold": 3.0,
+      "predicted": 1
      },
      "APOE, Lipids and Lipoprotein Receptors": {
       "gold": 2.0,
@@ -6629,13 +6667,13 @@
       "gold": 0,
       "predicted": 1
      },
-     "Unknown Target": {
-      "gold": 0,
-      "predicted": 20
-     },
      "Cell Death": {
       "gold": 0,
       "predicted": 1
+     },
+     "Unknown Target": {
+      "gold": 0,
+      "predicted": 20
      },
      "ABSTAIN": {
       "gold": 0,
@@ -6940,25 +6978,25 @@
       "gold": 6.5,
       "predicted": 1
      },
-     "Vasculature": {
-      "gold": 5.0,
-      "predicted": 1
-     },
      "Growth Factors and Hormones": {
       "gold": 5.0,
       "predicted": 0
+     },
+     "Vasculature": {
+      "gold": 5.0,
+      "predicted": 1
      },
      "Proteostasis/Proteinopathies": {
       "gold": 3.0,
       "predicted": 8
      },
-     "Oxidative Stress": {
-      "gold": 3.0,
-      "predicted": 1
-     },
      "Neurogenesis": {
       "gold": 3.0,
       "predicted": 12
+     },
+     "Oxidative Stress": {
+      "gold": 3.0,
+      "predicted": 1
      },
      "APOE, Lipids and Lipoprotein Receptors": {
       "gold": 2.0,
@@ -6976,13 +7014,13 @@
       "gold": 0,
       "predicted": 1
      },
-     "Unknown Target": {
-      "gold": 0,
-      "predicted": 20
-     },
      "Cell Death": {
       "gold": 0,
       "predicted": 1
+     },
+     "Unknown Target": {
+      "gold": 0,
+      "predicted": 20
      },
      "ABSTAIN": {
       "gold": 0,
@@ -7287,11 +7325,11 @@
       "gold": 6.5,
       "predicted": 0
      },
-     "Vasculature": {
+     "Growth Factors and Hormones": {
       "gold": 5.0,
       "predicted": 0
      },
-     "Growth Factors and Hormones": {
+     "Vasculature": {
       "gold": 5.0,
       "predicted": 0
      },
@@ -7299,13 +7337,13 @@
       "gold": 3.0,
       "predicted": 2
      },
-     "Oxidative Stress": {
-      "gold": 3.0,
-      "predicted": 0
-     },
      "Neurogenesis": {
       "gold": 3.0,
       "predicted": 8
+     },
+     "Oxidative Stress": {
+      "gold": 3.0,
+      "predicted": 0
      },
      "APOE, Lipids and Lipoprotein Receptors": {
       "gold": 2.0,
@@ -7323,13 +7361,13 @@
       "gold": 0,
       "predicted": 5
      },
-     "Unknown Target": {
-      "gold": 0,
-      "predicted": 21
-     },
      "Cell Death": {
       "gold": 0,
       "predicted": 1
+     },
+     "Unknown Target": {
+      "gold": 0,
+      "predicted": 21
      },
      "ABSTAIN": {
       "gold": 0,
@@ -7634,11 +7672,11 @@
       "gold": 6.5,
       "predicted": 0
      },
-     "Vasculature": {
+     "Growth Factors and Hormones": {
       "gold": 5.0,
       "predicted": 0
      },
-     "Growth Factors and Hormones": {
+     "Vasculature": {
       "gold": 5.0,
       "predicted": 0
      },
@@ -7646,13 +7684,13 @@
       "gold": 3.0,
       "predicted": 2
      },
-     "Oxidative Stress": {
-      "gold": 3.0,
-      "predicted": 0
-     },
      "Neurogenesis": {
       "gold": 3.0,
       "predicted": 8
+     },
+     "Oxidative Stress": {
+      "gold": 3.0,
+      "predicted": 0
      },
      "APOE, Lipids and Lipoprotein Receptors": {
       "gold": 2.0,
@@ -7670,13 +7708,13 @@
       "gold": 0,
       "predicted": 5
      },
-     "Unknown Target": {
-      "gold": 0,
-      "predicted": 21
-     },
      "Cell Death": {
       "gold": 0,
       "predicted": 1
+     },
+     "Unknown Target": {
+      "gold": 0,
+      "predicted": 21
      },
      "ABSTAIN": {
       "gold": 0,
@@ -7981,11 +8019,11 @@
       "gold": 6.5,
       "predicted": 0
      },
-     "Vasculature": {
+     "Growth Factors and Hormones": {
       "gold": 5.0,
       "predicted": 0
      },
-     "Growth Factors and Hormones": {
+     "Vasculature": {
       "gold": 5.0,
       "predicted": 0
      },
@@ -7993,13 +8031,13 @@
       "gold": 3.0,
       "predicted": 2
      },
-     "Oxidative Stress": {
-      "gold": 3.0,
-      "predicted": 0
-     },
      "Neurogenesis": {
       "gold": 3.0,
       "predicted": 8
+     },
+     "Oxidative Stress": {
+      "gold": 3.0,
+      "predicted": 0
      },
      "APOE, Lipids and Lipoprotein Receptors": {
       "gold": 2.0,
@@ -8017,13 +8055,13 @@
       "gold": 0,
       "predicted": 5
      },
-     "Unknown Target": {
-      "gold": 0,
-      "predicted": 21
-     },
      "Cell Death": {
       "gold": 0,
       "predicted": 1
+     },
+     "Unknown Target": {
+      "gold": 0,
+      "predicted": 21
      },
      "ABSTAIN": {
       "gold": 0,
@@ -8328,23 +8366,23 @@
       "gold": 6.5,
       "predicted": 0
      },
-     "Vasculature": {
-      "gold": 5.0,
-      "predicted": 1
-     },
      "Growth Factors and Hormones": {
       "gold": 5.0,
       "predicted": 0
+     },
+     "Vasculature": {
+      "gold": 5.0,
+      "predicted": 1
      },
      "Proteostasis/Proteinopathies": {
       "gold": 3.0,
       "predicted": 1
      },
-     "Oxidative Stress": {
+     "Neurogenesis": {
       "gold": 3.0,
       "predicted": 1
      },
-     "Neurogenesis": {
+     "Oxidative Stress": {
       "gold": 3.0,
       "predicted": 1
      },
@@ -8360,13 +8398,13 @@
       "gold": 1.0,
       "predicted": 0
      },
-     "Unknown Target": {
-      "gold": 0,
-      "predicted": 2
-     },
      "Cell Death": {
       "gold": 0,
       "predicted": 1
+     },
+     "Unknown Target": {
+      "gold": 0,
+      "predicted": 2
      },
      "ABSTAIN": {
       "gold": 0,
@@ -8671,23 +8709,23 @@
       "gold": 6.5,
       "predicted": 0
      },
-     "Vasculature": {
-      "gold": 5.0,
-      "predicted": 1
-     },
      "Growth Factors and Hormones": {
       "gold": 5.0,
       "predicted": 0
+     },
+     "Vasculature": {
+      "gold": 5.0,
+      "predicted": 1
      },
      "Proteostasis/Proteinopathies": {
       "gold": 3.0,
       "predicted": 1
      },
-     "Oxidative Stress": {
+     "Neurogenesis": {
       "gold": 3.0,
       "predicted": 1
      },
-     "Neurogenesis": {
+     "Oxidative Stress": {
       "gold": 3.0,
       "predicted": 1
      },
@@ -8703,13 +8741,13 @@
       "gold": 1.0,
       "predicted": 0
      },
-     "Unknown Target": {
-      "gold": 0,
-      "predicted": 2
-     },
      "Cell Death": {
       "gold": 0,
       "predicted": 1
+     },
+     "Unknown Target": {
+      "gold": 0,
+      "predicted": 2
      },
      "ABSTAIN": {
       "gold": 0,
@@ -9014,23 +9052,23 @@
       "gold": 6.5,
       "predicted": 0
      },
-     "Vasculature": {
-      "gold": 5.0,
-      "predicted": 1
-     },
      "Growth Factors and Hormones": {
       "gold": 5.0,
       "predicted": 0
+     },
+     "Vasculature": {
+      "gold": 5.0,
+      "predicted": 1
      },
      "Proteostasis/Proteinopathies": {
       "gold": 3.0,
       "predicted": 1
      },
-     "Oxidative Stress": {
+     "Neurogenesis": {
       "gold": 3.0,
       "predicted": 1
      },
-     "Neurogenesis": {
+     "Oxidative Stress": {
       "gold": 3.0,
       "predicted": 1
      },
@@ -9046,13 +9084,13 @@
       "gold": 1.0,
       "predicted": 0
      },
-     "Unknown Target": {
-      "gold": 0,
-      "predicted": 2
-     },
      "Cell Death": {
       "gold": 0,
       "predicted": 1
+     },
+     "Unknown Target": {
+      "gold": 0,
+      "predicted": 2
      },
      "ABSTAIN": {
       "gold": 0,
@@ -9357,16 +9395,12 @@
       "gold": 6.5,
       "predicted": 0
      },
-     "Vasculature": {
-      "gold": 5.0,
-      "predicted": 1
-     },
      "Growth Factors and Hormones": {
       "gold": 5.0,
       "predicted": 4
      },
-     "Oxidative Stress": {
-      "gold": 3.0,
+     "Vasculature": {
+      "gold": 5.0,
       "predicted": 1
      },
      "Neurogenesis": {
@@ -9377,25 +9411,29 @@
       "gold": 3.0,
       "predicted": 5
      },
-     "APOE, Lipids and Lipoprotein Receptors": {
-      "gold": 2.0,
-      "predicted": 2
+     "Oxidative Stress": {
+      "gold": 3.0,
+      "predicted": 1
      },
      "Gut-Brain Axis": {
       "gold": 2.0,
       "predicted": 1
      },
+     "APOE, Lipids and Lipoprotein Receptors": {
+      "gold": 2.0,
+      "predicted": 2
+     },
      "Circadian Rhythm": {
       "gold": 1.0,
       "predicted": 2
      },
-     "Unknown Target": {
-      "gold": 0,
-      "predicted": 13
-     },
      "Other": {
       "gold": 0,
       "predicted": 1
+     },
+     "Unknown Target": {
+      "gold": 0,
+      "predicted": 13
      },
      "ABSTAIN": {
       "gold": 0,
@@ -9700,16 +9738,12 @@
       "gold": 6.5,
       "predicted": 0
      },
-     "Vasculature": {
-      "gold": 5.0,
-      "predicted": 1
-     },
      "Growth Factors and Hormones": {
       "gold": 5.0,
       "predicted": 4
      },
-     "Oxidative Stress": {
-      "gold": 3.0,
+     "Vasculature": {
+      "gold": 5.0,
       "predicted": 1
      },
      "Neurogenesis": {
@@ -9720,25 +9754,29 @@
       "gold": 3.0,
       "predicted": 5
      },
-     "APOE, Lipids and Lipoprotein Receptors": {
-      "gold": 2.0,
-      "predicted": 2
+     "Oxidative Stress": {
+      "gold": 3.0,
+      "predicted": 1
      },
      "Gut-Brain Axis": {
       "gold": 2.0,
       "predicted": 1
      },
+     "APOE, Lipids and Lipoprotein Receptors": {
+      "gold": 2.0,
+      "predicted": 2
+     },
      "Circadian Rhythm": {
       "gold": 1.0,
       "predicted": 2
      },
-     "Unknown Target": {
-      "gold": 0,
-      "predicted": 13
-     },
      "Other": {
       "gold": 0,
       "predicted": 1
+     },
+     "Unknown Target": {
+      "gold": 0,
+      "predicted": 13
      },
      "ABSTAIN": {
       "gold": 0,
@@ -10043,16 +10081,12 @@
       "gold": 6.5,
       "predicted": 0
      },
-     "Vasculature": {
-      "gold": 5.0,
-      "predicted": 1
-     },
      "Growth Factors and Hormones": {
       "gold": 5.0,
       "predicted": 4
      },
-     "Oxidative Stress": {
-      "gold": 3.0,
+     "Vasculature": {
+      "gold": 5.0,
       "predicted": 1
      },
      "Neurogenesis": {
@@ -10063,25 +10097,29 @@
       "gold": 3.0,
       "predicted": 5
      },
-     "APOE, Lipids and Lipoprotein Receptors": {
-      "gold": 2.0,
-      "predicted": 2
+     "Oxidative Stress": {
+      "gold": 3.0,
+      "predicted": 1
      },
      "Gut-Brain Axis": {
       "gold": 2.0,
       "predicted": 1
      },
+     "APOE, Lipids and Lipoprotein Receptors": {
+      "gold": 2.0,
+      "predicted": 2
+     },
      "Circadian Rhythm": {
       "gold": 1.0,
       "predicted": 2
      },
-     "Unknown Target": {
-      "gold": 0,
-      "predicted": 13
-     },
      "Other": {
       "gold": 0,
       "predicted": 1
+     },
+     "Unknown Target": {
+      "gold": 0,
+      "predicted": 13
      },
      "ABSTAIN": {
       "gold": 0,
@@ -10386,25 +10424,25 @@
       "gold": 6.5,
       "predicted": 0
      },
-     "Vasculature": {
-      "gold": 5.0,
-      "predicted": 2
-     },
      "Growth Factors and Hormones": {
       "gold": 5.0,
       "predicted": 4
+     },
+     "Vasculature": {
+      "gold": 5.0,
+      "predicted": 2
      },
      "Proteostasis/Proteinopathies": {
       "gold": 3.0,
       "predicted": 8
      },
-     "Oxidative Stress": {
-      "gold": 3.0,
-      "predicted": 1
-     },
      "Neurogenesis": {
       "gold": 3.0,
       "predicted": 4
+     },
+     "Oxidative Stress": {
+      "gold": 3.0,
+      "predicted": 1
      },
      "APOE, Lipids and Lipoprotein Receptors": {
       "gold": 2.0,
@@ -10725,25 +10763,25 @@
       "gold": 6.5,
       "predicted": 0
      },
-     "Vasculature": {
-      "gold": 5.0,
-      "predicted": 2
-     },
      "Growth Factors and Hormones": {
       "gold": 5.0,
       "predicted": 4
+     },
+     "Vasculature": {
+      "gold": 5.0,
+      "predicted": 2
      },
      "Proteostasis/Proteinopathies": {
       "gold": 3.0,
       "predicted": 8
      },
-     "Oxidative Stress": {
-      "gold": 3.0,
-      "predicted": 1
-     },
      "Neurogenesis": {
       "gold": 3.0,
       "predicted": 4
+     },
+     "Oxidative Stress": {
+      "gold": 3.0,
+      "predicted": 1
      },
      "APOE, Lipids and Lipoprotein Receptors": {
       "gold": 2.0,
@@ -11064,25 +11102,25 @@
       "gold": 6.5,
       "predicted": 0
      },
-     "Vasculature": {
-      "gold": 5.0,
-      "predicted": 2
-     },
      "Growth Factors and Hormones": {
       "gold": 5.0,
       "predicted": 4
+     },
+     "Vasculature": {
+      "gold": 5.0,
+      "predicted": 2
      },
      "Proteostasis/Proteinopathies": {
       "gold": 3.0,
       "predicted": 8
      },
-     "Oxidative Stress": {
-      "gold": 3.0,
-      "predicted": 1
-     },
      "Neurogenesis": {
       "gold": 3.0,
       "predicted": 4
+     },
+     "Oxidative Stress": {
+      "gold": 3.0,
+      "predicted": 1
      },
      "APOE, Lipids and Lipoprotein Receptors": {
       "gold": 2.0,
@@ -11126,6 +11164,25 @@
    "ours_and_report": 131,
    "ours_only": 8,
    "report_only": 4
+  },
+  "amyloid_rule_diagnostic": {
+   "gold_amyloid_trials": 30,
+   "gold_amyloid_with_amyloid_term_in_drug_description": 15,
+   "gold_amyloid_with_amyloid_term_in_sectionA_or_chembl": 22,
+   "gold_non_amyloid_with_amyloid_term_in_sectionA_or_chembl": 21,
+   "new_drug_gold_amyloid": 5,
+   "qwen2.5-7b_v5": {
+    "new_drug_predicted_amyloid": 2,
+    "correct": 2,
+    "kept_by_rule": 1,
+    "kept_correct": 1
+   },
+   "qwen2.5-7b_v2": {
+    "new_drug_predicted_amyloid": 3,
+    "correct": 2,
+    "kept_by_rule": 1,
+    "kept_correct": 1
+   }
   },
   "setups": {
    "carry_over": {
@@ -11400,13 +11457,13 @@
       "gold": 8.0,
       "predicted": 9
      },
-     "Proteostasis/Proteinopathies": {
-      "gold": 5.0,
-      "predicted": 4
-     },
      "APOE, Lipids and Lipoprotein Receptors": {
       "gold": 5.0,
       "predicted": 3
+     },
+     "Proteostasis/Proteinopathies": {
+      "gold": 5.0,
+      "predicted": 4
      },
      "Growth Factors and Hormones": {
       "gold": 4.0,
@@ -11416,25 +11473,25 @@
       "gold": 3.0,
       "predicted": 3
      },
-     "Oxidative Stress": {
-      "gold": 3.0,
-      "predicted": 3
-     },
      "Neurogenesis": {
       "gold": 3.0,
       "predicted": 2
+     },
+     "Oxidative Stress": {
+      "gold": 3.0,
+      "predicted": 3
      },
      "Vasculature": {
       "gold": 2.0,
       "predicted": 2
      },
-     "Gut-Brain Axis": {
-      "gold": 1.0,
-      "predicted": 0
-     },
      "Epigenetic Regulators": {
       "gold": 1.0,
       "predicted": 1
+     },
+     "Gut-Brain Axis": {
+      "gold": 1.0,
+      "predicted": 0
      },
      "Other": {
       "gold": 0,
@@ -11739,13 +11796,13 @@
       "gold": 8.0,
       "predicted": 1
      },
-     "Proteostasis/Proteinopathies": {
-      "gold": 5.0,
-      "predicted": 6
-     },
      "APOE, Lipids and Lipoprotein Receptors": {
       "gold": 5.0,
       "predicted": 2
+     },
+     "Proteostasis/Proteinopathies": {
+      "gold": 5.0,
+      "predicted": 6
      },
      "Growth Factors and Hormones": {
       "gold": 4.0,
@@ -11755,23 +11812,23 @@
       "gold": 3.0,
       "predicted": 0
      },
-     "Oxidative Stress": {
-      "gold": 3.0,
-      "predicted": 2
-     },
      "Neurogenesis": {
       "gold": 3.0,
       "predicted": 11
+     },
+     "Oxidative Stress": {
+      "gold": 3.0,
+      "predicted": 2
      },
      "Vasculature": {
       "gold": 2.0,
       "predicted": 0
      },
-     "Gut-Brain Axis": {
+     "Epigenetic Regulators": {
       "gold": 1.0,
       "predicted": 0
      },
-     "Epigenetic Regulators": {
+     "Gut-Brain Axis": {
       "gold": 1.0,
       "predicted": 0
      },
@@ -11779,17 +11836,17 @@
       "gold": 0,
       "predicted": 1
      },
-     "Unknown Target": {
+     "Multi-target": {
       "gold": 0,
-      "predicted": 16
+      "predicted": 2
      },
      "Cell Death": {
       "gold": 0,
       "predicted": 2
      },
-     "Multi-target": {
+     "Unknown Target": {
       "gold": 0,
-      "predicted": 2
+      "predicted": 16
      },
      "ABSTAIN": {
       "gold": 0,
@@ -12090,13 +12147,13 @@
       "gold": 8.0,
       "predicted": 1
      },
-     "Proteostasis/Proteinopathies": {
-      "gold": 5.0,
-      "predicted": 6
-     },
      "APOE, Lipids and Lipoprotein Receptors": {
       "gold": 5.0,
       "predicted": 2
+     },
+     "Proteostasis/Proteinopathies": {
+      "gold": 5.0,
+      "predicted": 6
      },
      "Growth Factors and Hormones": {
       "gold": 4.0,
@@ -12106,23 +12163,23 @@
       "gold": 3.0,
       "predicted": 0
      },
-     "Oxidative Stress": {
-      "gold": 3.0,
-      "predicted": 2
-     },
      "Neurogenesis": {
       "gold": 3.0,
       "predicted": 11
+     },
+     "Oxidative Stress": {
+      "gold": 3.0,
+      "predicted": 2
      },
      "Vasculature": {
       "gold": 2.0,
       "predicted": 0
      },
-     "Gut-Brain Axis": {
+     "Epigenetic Regulators": {
       "gold": 1.0,
       "predicted": 0
      },
-     "Epigenetic Regulators": {
+     "Gut-Brain Axis": {
       "gold": 1.0,
       "predicted": 0
      },
@@ -12130,17 +12187,17 @@
       "gold": 0,
       "predicted": 1
      },
-     "Unknown Target": {
+     "Multi-target": {
       "gold": 0,
-      "predicted": 16
+      "predicted": 2
      },
      "Cell Death": {
       "gold": 0,
       "predicted": 2
      },
-     "Multi-target": {
+     "Unknown Target": {
       "gold": 0,
-      "predicted": 2
+      "predicted": 16
      },
      "ABSTAIN": {
       "gold": 0,
@@ -12441,13 +12498,13 @@
       "gold": 8.0,
       "predicted": 1
      },
-     "Proteostasis/Proteinopathies": {
-      "gold": 5.0,
-      "predicted": 6
-     },
      "APOE, Lipids and Lipoprotein Receptors": {
       "gold": 5.0,
       "predicted": 2
+     },
+     "Proteostasis/Proteinopathies": {
+      "gold": 5.0,
+      "predicted": 6
      },
      "Growth Factors and Hormones": {
       "gold": 4.0,
@@ -12457,23 +12514,23 @@
       "gold": 3.0,
       "predicted": 0
      },
-     "Oxidative Stress": {
-      "gold": 3.0,
-      "predicted": 2
-     },
      "Neurogenesis": {
       "gold": 3.0,
       "predicted": 11
+     },
+     "Oxidative Stress": {
+      "gold": 3.0,
+      "predicted": 2
      },
      "Vasculature": {
       "gold": 2.0,
       "predicted": 0
      },
-     "Gut-Brain Axis": {
+     "Epigenetic Regulators": {
       "gold": 1.0,
       "predicted": 0
      },
-     "Epigenetic Regulators": {
+     "Gut-Brain Axis": {
       "gold": 1.0,
       "predicted": 0
      },
@@ -12481,17 +12538,17 @@
       "gold": 0,
       "predicted": 1
      },
-     "Unknown Target": {
+     "Multi-target": {
       "gold": 0,
-      "predicted": 16
+      "predicted": 2
      },
      "Cell Death": {
       "gold": 0,
       "predicted": 2
      },
-     "Multi-target": {
+     "Unknown Target": {
       "gold": 0,
-      "predicted": 2
+      "predicted": 16
      },
      "ABSTAIN": {
       "gold": 0,
@@ -12792,13 +12849,13 @@
       "gold": 8.0,
       "predicted": 3
      },
-     "Proteostasis/Proteinopathies": {
-      "gold": 5.0,
-      "predicted": 4
-     },
      "APOE, Lipids and Lipoprotein Receptors": {
       "gold": 5.0,
       "predicted": 1
+     },
+     "Proteostasis/Proteinopathies": {
+      "gold": 5.0,
+      "predicted": 4
      },
      "Growth Factors and Hormones": {
       "gold": 4.0,
@@ -12808,23 +12865,23 @@
       "gold": 3.0,
       "predicted": 0
      },
-     "Oxidative Stress": {
-      "gold": 3.0,
-      "predicted": 0
-     },
      "Neurogenesis": {
       "gold": 3.0,
       "predicted": 5
+     },
+     "Oxidative Stress": {
+      "gold": 3.0,
+      "predicted": 0
      },
      "Vasculature": {
       "gold": 2.0,
       "predicted": 0
      },
-     "Gut-Brain Axis": {
+     "Epigenetic Regulators": {
       "gold": 1.0,
       "predicted": 0
      },
-     "Epigenetic Regulators": {
+     "Gut-Brain Axis": {
       "gold": 1.0,
       "predicted": 0
      },
@@ -12832,13 +12889,13 @@
       "gold": 0,
       "predicted": 6
      },
-     "Unknown Target": {
-      "gold": 0,
-      "predicted": 17
-     },
      "Cell Death": {
       "gold": 0,
       "predicted": 1
+     },
+     "Unknown Target": {
+      "gold": 0,
+      "predicted": 17
      },
      "ABSTAIN": {
       "gold": 0,
@@ -13139,13 +13196,13 @@
       "gold": 8.0,
       "predicted": 3
      },
-     "Proteostasis/Proteinopathies": {
-      "gold": 5.0,
-      "predicted": 4
-     },
      "APOE, Lipids and Lipoprotein Receptors": {
       "gold": 5.0,
       "predicted": 1
+     },
+     "Proteostasis/Proteinopathies": {
+      "gold": 5.0,
+      "predicted": 4
      },
      "Growth Factors and Hormones": {
       "gold": 4.0,
@@ -13155,23 +13212,23 @@
       "gold": 3.0,
       "predicted": 0
      },
-     "Oxidative Stress": {
-      "gold": 3.0,
-      "predicted": 0
-     },
      "Neurogenesis": {
       "gold": 3.0,
       "predicted": 5
+     },
+     "Oxidative Stress": {
+      "gold": 3.0,
+      "predicted": 0
      },
      "Vasculature": {
       "gold": 2.0,
       "predicted": 0
      },
-     "Gut-Brain Axis": {
+     "Epigenetic Regulators": {
       "gold": 1.0,
       "predicted": 0
      },
-     "Epigenetic Regulators": {
+     "Gut-Brain Axis": {
       "gold": 1.0,
       "predicted": 0
      },
@@ -13179,13 +13236,13 @@
       "gold": 0,
       "predicted": 6
      },
-     "Unknown Target": {
-      "gold": 0,
-      "predicted": 17
-     },
      "Cell Death": {
       "gold": 0,
       "predicted": 1
+     },
+     "Unknown Target": {
+      "gold": 0,
+      "predicted": 17
      },
      "ABSTAIN": {
       "gold": 0,
@@ -13486,13 +13543,13 @@
       "gold": 8.0,
       "predicted": 3
      },
-     "Proteostasis/Proteinopathies": {
-      "gold": 5.0,
-      "predicted": 4
-     },
      "APOE, Lipids and Lipoprotein Receptors": {
       "gold": 5.0,
       "predicted": 1
+     },
+     "Proteostasis/Proteinopathies": {
+      "gold": 5.0,
+      "predicted": 4
      },
      "Growth Factors and Hormones": {
       "gold": 4.0,
@@ -13502,23 +13559,23 @@
       "gold": 3.0,
       "predicted": 0
      },
-     "Oxidative Stress": {
-      "gold": 3.0,
-      "predicted": 0
-     },
      "Neurogenesis": {
       "gold": 3.0,
       "predicted": 5
+     },
+     "Oxidative Stress": {
+      "gold": 3.0,
+      "predicted": 0
      },
      "Vasculature": {
       "gold": 2.0,
       "predicted": 0
      },
-     "Gut-Brain Axis": {
+     "Epigenetic Regulators": {
       "gold": 1.0,
       "predicted": 0
      },
-     "Epigenetic Regulators": {
+     "Gut-Brain Axis": {
       "gold": 1.0,
       "predicted": 0
      },
@@ -13526,13 +13583,13 @@
       "gold": 0,
       "predicted": 6
      },
-     "Unknown Target": {
-      "gold": 0,
-      "predicted": 17
-     },
      "Cell Death": {
       "gold": 0,
       "predicted": 1
+     },
+     "Unknown Target": {
+      "gold": 0,
+      "predicted": 17
      },
      "ABSTAIN": {
       "gold": 0,
@@ -13833,13 +13890,13 @@
       "gold": 8.0,
       "predicted": 4
      },
-     "Proteostasis/Proteinopathies": {
-      "gold": 5.0,
-      "predicted": 1
-     },
      "APOE, Lipids and Lipoprotein Receptors": {
       "gold": 5.0,
       "predicted": 2
+     },
+     "Proteostasis/Proteinopathies": {
+      "gold": 5.0,
+      "predicted": 1
      },
      "Growth Factors and Hormones": {
       "gold": 4.0,
@@ -13849,11 +13906,11 @@
       "gold": 3.0,
       "predicted": 0
      },
-     "Oxidative Stress": {
+     "Neurogenesis": {
       "gold": 3.0,
       "predicted": 1
      },
-     "Neurogenesis": {
+     "Oxidative Stress": {
       "gold": 3.0,
       "predicted": 1
      },
@@ -13861,11 +13918,11 @@
       "gold": 2.0,
       "predicted": 0
      },
-     "Gut-Brain Axis": {
+     "Epigenetic Regulators": {
       "gold": 1.0,
       "predicted": 0
      },
-     "Epigenetic Regulators": {
+     "Gut-Brain Axis": {
       "gold": 1.0,
       "predicted": 0
      },
@@ -14172,13 +14229,13 @@
       "gold": 8.0,
       "predicted": 4
      },
-     "Proteostasis/Proteinopathies": {
-      "gold": 5.0,
-      "predicted": 1
-     },
      "APOE, Lipids and Lipoprotein Receptors": {
       "gold": 5.0,
       "predicted": 2
+     },
+     "Proteostasis/Proteinopathies": {
+      "gold": 5.0,
+      "predicted": 1
      },
      "Growth Factors and Hormones": {
       "gold": 4.0,
@@ -14188,11 +14245,11 @@
       "gold": 3.0,
       "predicted": 0
      },
-     "Oxidative Stress": {
+     "Neurogenesis": {
       "gold": 3.0,
       "predicted": 1
      },
-     "Neurogenesis": {
+     "Oxidative Stress": {
       "gold": 3.0,
       "predicted": 1
      },
@@ -14200,11 +14257,11 @@
       "gold": 2.0,
       "predicted": 0
      },
-     "Gut-Brain Axis": {
+     "Epigenetic Regulators": {
       "gold": 1.0,
       "predicted": 0
      },
-     "Epigenetic Regulators": {
+     "Gut-Brain Axis": {
       "gold": 1.0,
       "predicted": 0
      },
@@ -14511,13 +14568,13 @@
       "gold": 8.0,
       "predicted": 4
      },
-     "Proteostasis/Proteinopathies": {
-      "gold": 5.0,
-      "predicted": 1
-     },
      "APOE, Lipids and Lipoprotein Receptors": {
       "gold": 5.0,
       "predicted": 2
+     },
+     "Proteostasis/Proteinopathies": {
+      "gold": 5.0,
+      "predicted": 1
      },
      "Growth Factors and Hormones": {
       "gold": 4.0,
@@ -14527,11 +14584,11 @@
       "gold": 3.0,
       "predicted": 0
      },
-     "Oxidative Stress": {
+     "Neurogenesis": {
       "gold": 3.0,
       "predicted": 1
      },
-     "Neurogenesis": {
+     "Oxidative Stress": {
       "gold": 3.0,
       "predicted": 1
      },
@@ -14539,11 +14596,11 @@
       "gold": 2.0,
       "predicted": 0
      },
-     "Gut-Brain Axis": {
+     "Epigenetic Regulators": {
       "gold": 1.0,
       "predicted": 0
      },
-     "Epigenetic Regulators": {
+     "Gut-Brain Axis": {
       "gold": 1.0,
       "predicted": 0
      },
@@ -14862,7 +14919,7 @@
       "gold": 4.0,
       "predicted": 3
      },
-     "Oxidative Stress": {
+     "Circadian Rhythm": {
       "gold": 3.0,
       "predicted": 3
      },
@@ -14870,7 +14927,7 @@
       "gold": 3.0,
       "predicted": 2
      },
-     "Circadian Rhythm": {
+     "Oxidative Stress": {
       "gold": 3.0,
       "predicted": 3
      },
@@ -14886,13 +14943,13 @@
       "gold": 1.0,
       "predicted": 1
      },
-     "Unknown Target": {
-      "gold": 0,
-      "predicted": 7
-     },
      "Other": {
       "gold": 0,
       "predicted": 2
+     },
+     "Unknown Target": {
+      "gold": 0,
+      "predicted": 7
      },
      "ABSTAIN": {
       "gold": 0,
@@ -15205,7 +15262,7 @@
       "gold": 4.0,
       "predicted": 3
      },
-     "Oxidative Stress": {
+     "Circadian Rhythm": {
       "gold": 3.0,
       "predicted": 3
      },
@@ -15213,7 +15270,7 @@
       "gold": 3.0,
       "predicted": 2
      },
-     "Circadian Rhythm": {
+     "Oxidative Stress": {
       "gold": 3.0,
       "predicted": 3
      },
@@ -15229,13 +15286,13 @@
       "gold": 1.0,
       "predicted": 1
      },
-     "Unknown Target": {
-      "gold": 0,
-      "predicted": 7
-     },
      "Other": {
       "gold": 0,
       "predicted": 2
+     },
+     "Unknown Target": {
+      "gold": 0,
+      "predicted": 7
      },
      "ABSTAIN": {
       "gold": 0,
@@ -15548,7 +15605,7 @@
       "gold": 4.0,
       "predicted": 3
      },
-     "Oxidative Stress": {
+     "Circadian Rhythm": {
       "gold": 3.0,
       "predicted": 3
      },
@@ -15556,7 +15613,7 @@
       "gold": 3.0,
       "predicted": 2
      },
-     "Circadian Rhythm": {
+     "Oxidative Stress": {
       "gold": 3.0,
       "predicted": 3
      },
@@ -15572,13 +15629,13 @@
       "gold": 1.0,
       "predicted": 1
      },
-     "Unknown Target": {
-      "gold": 0,
-      "predicted": 7
-     },
      "Other": {
       "gold": 0,
       "predicted": 2
+     },
+     "Unknown Target": {
+      "gold": 0,
+      "predicted": 7
      },
      "ABSTAIN": {
       "gold": 0,
@@ -15891,7 +15948,7 @@
       "gold": 4.0,
       "predicted": 3
      },
-     "Oxidative Stress": {
+     "Circadian Rhythm": {
       "gold": 3.0,
       "predicted": 3
      },
@@ -15899,7 +15956,7 @@
       "gold": 3.0,
       "predicted": 4
      },
-     "Circadian Rhythm": {
+     "Oxidative Stress": {
       "gold": 3.0,
       "predicted": 3
      },
@@ -15915,13 +15972,13 @@
       "gold": 1.0,
       "predicted": 1
      },
-     "Unknown Target": {
-      "gold": 0,
-      "predicted": 4
-     },
      "Other": {
       "gold": 0,
       "predicted": 1
+     },
+     "Unknown Target": {
+      "gold": 0,
+      "predicted": 4
      },
      "ABSTAIN": {
       "gold": 0,
@@ -16234,7 +16291,7 @@
       "gold": 4.0,
       "predicted": 3
      },
-     "Oxidative Stress": {
+     "Circadian Rhythm": {
       "gold": 3.0,
       "predicted": 3
      },
@@ -16242,7 +16299,7 @@
       "gold": 3.0,
       "predicted": 4
      },
-     "Circadian Rhythm": {
+     "Oxidative Stress": {
       "gold": 3.0,
       "predicted": 3
      },
@@ -16258,13 +16315,13 @@
       "gold": 1.0,
       "predicted": 1
      },
-     "Unknown Target": {
-      "gold": 0,
-      "predicted": 4
-     },
      "Other": {
       "gold": 0,
       "predicted": 1
+     },
+     "Unknown Target": {
+      "gold": 0,
+      "predicted": 4
      },
      "ABSTAIN": {
       "gold": 0,
@@ -16577,7 +16634,7 @@
       "gold": 4.0,
       "predicted": 3
      },
-     "Oxidative Stress": {
+     "Circadian Rhythm": {
       "gold": 3.0,
       "predicted": 3
      },
@@ -16585,7 +16642,7 @@
       "gold": 3.0,
       "predicted": 4
      },
-     "Circadian Rhythm": {
+     "Oxidative Stress": {
       "gold": 3.0,
       "predicted": 3
      },
@@ -16601,13 +16658,13 @@
       "gold": 1.0,
       "predicted": 1
      },
-     "Unknown Target": {
-      "gold": 0,
-      "predicted": 4
-     },
      "Other": {
       "gold": 0,
       "predicted": 1
+     },
+     "Unknown Target": {
+      "gold": 0,
+      "predicted": 4
      },
      "ABSTAIN": {
       "gold": 0,

@@ -77,5 +77,40 @@ are inline in the article. They are parsed from the Europe PMC JATS XML (`make g
 Prompt v2 was frozen before the 2024 tables were parsed, and v3 was frozen before any 2024 evaluation.
 
 **Expert cross-year consistency.** On the 120 trials in both reports, the 2024 and 2025 labels agree for phase 99%, purpose 96%,
-molecule type 94% and CADRO 93% (`results/summary.json`). For example, sirolimus is *Proteostasis/Proteinopathies* in 2024 and
+molecule type 94% and CADRO 92.5% (`results/metrics.json`). For example, sirolimus is *Proteostasis/Proteinopathies* in 2024 and
 *Vasculature* in 2025. This gives a rough ceiling for automatic agreement, and shows that some category boundaries are genuinely ambiguous.
+
+# Gold sets: 2023 and 2026 reports
+
+**Sources.**
+- Cummings J, Zhou Y, Lee G, Zhong K, Fonseca J, Cheng F. *Alzheimer's disease drug development pipeline: 2023.*
+  Alzheimer's Dement (N Y). 2023;9(2):e12385. doi:10.1002/trc2.12385 · PMC10210334 · PMID 37251912. Open access (CC BY-NC 4.0).
+- Cummings JL, Zhou Y, Yang Y, Zhong K, Fonseca J, Osse AL, Cheng F. *Alzheimer's disease drug development pipeline: 2026.*
+  Alzheimer's Dement (N Y). 2026;12(2):e70251. doi:10.1002/trc2.70251 · PMC13140253 · PMID 42095064. Open access (CC BY-NC-ND 4.0).
+
+Both are parsed from the Europe PMC JATS XML, Tables 1–3 (`make gold-source` saves them to `data/gold/source2023/` and
+`source2026/`; not redistributed). `python src/build_gold.py --year 2023|2026`.
+
+**Sanity checks:** 2023 has **187 trials / 141 agents** (Phase 3 / 2 / 1 trials: 55 / 99 / 33). 2026 has **192 trials / 158 agents**
+(54 / 89 / 49). Both match the papers' counts.
+
+**Order of work.** The prompts were frozen (git tag `prompts-frozen`) before either table was parsed. 2026 was then labelled
+once with the frozen prompts v2–v4 as an untouched test year. Prompt v5 and the amyloid rule were written later, after
+the 2026 results had been seen (see the main README). 2023 is used for expert cross-year consistency and as a
+source of retrieval examples for later years. It was not labelled by the models.
+
+**Manual decisions (2023, 2026):**
+
+| # | Year | Decision | Why |
+|---|---|---|---|
+| 11 | 2023 | Table rows whose first non-empty cell is an NCT ID are continuation rows of the agent above. They inherit its labels (37 rows, all logged in `build_log_2023.json`) | the JATS tables use empty `<td/>` cells for the repeated agent columns |
+| 12 | 2023 | Purpose `DMT, biologic` / `DMT, small molecule` → `DTT` + molecule type; one `DM, biologic` read as `DMT` | DMT was renamed DTT in 2025; `DM` is a typo |
+| 13 | 2023 | `Sx, cognition` → Cognitive enhancement; `Sx, behavior` → Neuropsychiatric symptom treatment | `Sx` = symptomatic; same categories |
+| 14 | 2023 | CADRO `Aβ` → Amyloid beta; capitalisation and `, and` variants unified | spelling only |
+| 15 | 2026 | Purpose `STT; cognition enhancer` → Cognitive enhancement; `STT; neuropsychiatric (x)` → Neuropsychiatric symptom treatment (x kept as `nps_target`); agents with both → `MULTI:` (10 trials) | STT = symptomatic treatment; the 2026 edition splits it by target |
+| 16 | 2026 | `STT; other symptoms (seizure)` (levetiracetam) → purpose NA (not evaluable) | no matching purpose category in the schema |
+| 17 | 2026 | CADRO `Undisclosed` → NA; `Amyloid-beta`, slash spacing (`Synaptic plasticity/ neuroprotection`) and capitalisation unified | not evaluable / spelling only |
+| 18 | 2023, 2026 | Header check accepts `Clinical trial NCT#` as well as `Clinical trial` | column label wording differs between editions |
+
+**Expert cross-year consistency** (`results/metrics.json` → `expert_consistency_all_pairs`): trials listed in consecutive
+reports get the same CADRO label 98% (2023↔2024, n=128), 92.5% (2024↔2025, n=120) and 96% (2025↔2026, n=128) of the time.
